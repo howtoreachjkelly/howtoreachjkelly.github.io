@@ -1,6 +1,6 @@
 #!/bin/bash
 # Builds WordCount.app in this folder. Needs Xcode or the Command Line Tools
-# (install with: xcode-select --install). Requires macOS 13 or later.
+# (install with: xcode-select --install). Requires macOS 11 or later.
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -20,7 +20,7 @@ cat > "$APP/Contents/Info.plist" <<PLIST
     <key>CFBundleName</key><string>Word Count</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>1.0</string>
-    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>LSMinimumSystemVersion</key><string>11.0</string>
     <key>NSHighResolutionCapable</key><true/>
 </dict>
 </plist>
