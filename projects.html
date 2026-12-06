@@ -149,9 +149,7 @@ const CASE_STUDIES = [
         "Public AI-bio talk can raise concern without giving uplift. Test: expert review of every script.",
         "Claims stay inside the evidence: filtration is ready now, while far-UVC still lacks field evidence.",
         "Funders will back public education alongside direct policy work. Test: pre-submission inquiries."
-      ],
-      change: "If pilot sign-ups per event stay low, or message testing splits along party lines, I revise the frame or stop before scaling. If expert review finds a script can't avoid uplift, that content doesn't ship.",
-      status: "Message testing and partner conversations, winter 2026-27. Targets are provisional."
+      ]
     }
   },
   {
@@ -318,8 +316,10 @@ function renderToc(toc, img) {
   const ul = el("ul");
   toc.assumptions.forEach(t => ul.appendChild(el("li", "", t)));
   box.appendChild(ul);
-  box.appendChild(el("p", "scs-label", "What would change my mind"));
-  box.appendChild(el("p", "scs-text", toc.change));
+  if (toc.change) {
+    box.appendChild(el("p", "scs-label", "What would change my mind"));
+    box.appendChild(el("p", "scs-text", toc.change));
+  }
   if (toc.status) box.appendChild(el("p", "toc-status", "Status: " + toc.status));
   modalToc.appendChild(box);
 }
