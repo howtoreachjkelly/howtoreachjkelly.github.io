@@ -2,7 +2,7 @@ import AppKit
 
 final class AppDelegate: NSObject, NSApplicationDelegate, NSTextViewDelegate {
     var window: NSWindow!
-    let countLabel = NSTextField(labelWithString: "Words: 0")
+    let countLabel = NSTextField(labelWithString: "Words: 0    Characters: 0")
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         buildMenu()
@@ -49,8 +49,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSTextViewDelegate {
 
     func textDidChange(_ notification: Notification) {
         guard let textView = notification.object as? NSTextView else { return }
-        let count = textView.string.split(whereSeparator: { $0.isWhitespace || $0.isNewline }).count
-        countLabel.stringValue = "Words: \(count)"
+        let text = textView.string
+        let words = text.split(whereSeparator: { $0.isWhitespace || $0.isNewline }).count
+        let characters = text.count
+        countLabel.stringValue = "Words: \(words)    Characters: \(characters)"
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
