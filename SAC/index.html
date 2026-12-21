@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Shared Air Check</title>
-<meta name="claude:search" content="Campaign website for Shared Air Check, a volunteer community talk about indoor air. Visitors open a window and switch on a purifier in an illustrated classroom, read the evidence, and write a ready-to-send email asking for an air quality plan, a one-room pilot or a venue. Includes a full-screen presenter slide deck with speaker notes and timer. Deep teal, pale blue and amber with drifting circles.">
+<meta name="claude:search" content="Campaign website for Shared Air Check, a volunteer community talk about indoor air. Visitors open a window and switch on an air purifier in an illustrated classroom, read the evidence, and write a ready-to-send email asking for an air quality plan, a one-room trial or a venue. Includes a full-screen presenter slide deck with speaker notes and timer. Deep teal, pale blue and amber with drifting circles.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Atkinson;src:url(atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
@@ -27,7 +27,7 @@ a{color:inherit;text-underline-offset:3px}img{max-width:100%;display:block}
 </style>
 <header class="nav"><div class="in">
 <a class="logo" href="#top"><svg viewBox="0 0 42 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#1c6e78"/><circle cx="28" cy="15" r="13" fill="#9ad6df" opacity=".85"/><path d="M21.5 3.8a13 13 0 0 1 0 22.4 13 13 0 0 1 0-22.4z" fill="#f4bf4f"/></svg>Shared Air Check</a>
-<a class="opt" href="#why">Why it matters</a><a class="opt" href="#pilot">The pilot</a><a class="opt" href="#present">Give the talk</a>
+<a class="opt" href="#why">Why it matters</a><a class="opt" href="#pilot">Try it in one room</a><a class="opt" href="#present">Give the talk</a>
 <a class="btn" href="#next">What you can do</a></div></header>
 
 <main id="top">
@@ -48,10 +48,10 @@ a{color:inherit;text-underline-offset:3px}img{max-width:100%;display:block}
 </style>
 <section class="hero"><div class="in">
 <div><h1>What’s in the air we share?</h1>
-<p>We test our water and inspect our food. Almost nobody checks the air in the rooms where our kids learn and we work. Shared Air Check is a volunteer-run community talk about why that matters, and how to fix it one room at a time.</p>
-<div class="row"><a class="btn" href="#next">See what you can do</a><a class="btn line" href="#present">Open the talk</a></div></div>
+<p>We test our water and inspect our food. Almost nobody checks the air in the rooms where our kids learn and we work. Shared Air Check is a free community talk, given by volunteers, about why indoor air matters and how to clean it up, one room at a time.</p>
+<div class="row"><a class="btn" href="#next">See what you can do</a><a class="btn line" href="#present">See the slides</a></div></div>
 <div class="room">
-<svg viewBox="0 0 700 400" role="img" aria-label="A classroom with children at desks. Circles of shared breath fill the room and thin out when the window opens or the purifier runs.">
+<svg viewBox="0 0 700 400" role="img" aria-label="A classroom with children at desks. Circles of shared breath fill the room and thin out when the window opens or the air purifier runs.">
 <rect width="700" height="400" fill="#d9ebe9"/><path d="M0 0h700v26H0z" fill="#bcdcdc"/><path d="M0 322h700v78H0z" fill="#c4a872"/><path d="M0 314h700v10H0z" fill="#f6f2e6"/>
 <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6fc0d0"/><stop offset="1" stop-color="#d4eef0"/></linearGradient><clipPath id="w"><path d="M48 62h176v158H48z"/></clipPath></defs>
 <g clip-path="url(#w)"><path d="M48 62h176v158H48z" fill="url(#g)"/><circle cx="184" cy="98" r="19" fill="#f4bf4f"/><path d="M40 196q46-46 92-14t100-10v60H40z" fill="#4b8f7c"/><path d="M40 208q70-22 190 2v20H40z" fill="#2f6f62"/></g>
@@ -62,10 +62,10 @@ a{color:inherit;text-underline-offset:3px}img{max-width:100%;display:block}
 <ellipse cx="634" cy="350" rx="48" ry="8" fill="#8f7747"/><rect x="598" y="226" width="72" height="122" rx="14" fill="#fffefa"/><path d="M648 226h8a14 14 0 0 1 14 14v94a14 14 0 0 1-14 14h-8z" fill="#c9dcdb"/><path d="M610 238h38" stroke="#12343b" stroke-width="6" stroke-linecap="round"/><path d="M612 282h34M612 294h34M612 306h34M612 318h34" stroke="#7fa9ab" stroke-width="4" stroke-linecap="round"/><circle id="led" cx="629" cy="260" r="6"/>
 <g id="flow" fill="none" stroke="#fffefa" stroke-width="6" stroke-linecap="round"><path d="M614 214q-10-12 0-24t0-24M636 214q-10-12 0-24t0-24M658 214q-10-12 0-24t0-24"/></g>
 <g id="kids"></g><g id="breath"></g></svg>
-<div class="panel"><button class="sw" id="win" aria-pressed="false"><i></i>Open the window</button><button class="sw" id="pur" aria-pressed="false"><i></i>Run the purifier</button>
-<div class="read"><b id="co2"></b>CO2, parts per million</div><div class="read"><b id="ach"></b>clean air changes an hour (goal: 5)</div>
+<div class="panel"><button class="sw" id="win" aria-pressed="false"><i></i>Open the window</button><button class="sw" id="pur" aria-pressed="false"><i></i>Run the air purifier</button>
+<div class="read"><b id="co2"></b>CO2, the gas we breathe out (parts per million)</div><div class="read"><b id="ach"></b>times an hour the room’s air is replaced or filtered (goal: 5)</div>
 <p class="say" id="say" aria-live="polite"></p>
-<p class="fine">Simplified estimate for 25 children in an 8,000 cubic foot classroom. The window adds 2.5 air changes an hour, the purifier 3.5. Real rooms vary, which is why you measure.</p></div>
+<p class="fine">Simplified estimate for 25 children in a classroom about 30 by 30 feet. The open window replaces the room’s air 2.5 more times an hour, and the air purifier filters it 3.5 times. Real rooms vary, which is why you measure.</p></div>
 </div></div></section>
 
 <style>
@@ -76,10 +76,10 @@ a{color:inherit;text-underline-offset:3px}img{max-width:100%;display:block}
 </style>
 <section class="band why" id="why"><div class="in">
 <div class="lead"><h2>We spend about 90% of our time indoors</h2><p>When we share a room, we share the air. Every breath out mixes into it and lingers, like smoke, until fresh air or a filter clears it.</p></div>
-<div class="day" role="img" aria-label="About 90 percent of time is indoors and 10 percent outdoors"><div>Indoors</div><div></div></div><p class="src">The amber sliver is time outdoors. Source: US Environmental Protection Agency</p>
+<div class="day" role="img" aria-label="About 90 percent of time is indoors and 10 percent outdoors"><div>Indoors</div><div></div></div><p class="src">The small yellow part is time outdoors. Source: US Environmental Protection Agency</p>
 <div class="three">
-<div><h3>Healthier rooms</h3><div class="big">12.5%</div><p>fewer absences in one trial that put purifiers in some of 95 Italian classrooms. Trials in Los Angeles and Nebraska did not find that drop. What holds up is that purifiers clean the air, so measure first.</p><p class="src">Bonan et al., Resources for the Future, 2025</p></div>
-<div><h3>Clearer thinking</h3><div class="big">2x</div><p>the decision-making scores, roughly, for office workers in a lab when the air had fewer pollutants and plenty of fresh air. Gains in real buildings are likely smaller.</p><p class="src">Allen et al., Environmental Health Perspectives, 2016</p></div>
+<div><h3>Healthier rooms</h3><div class="big">12.5%</div><p>fewer missed school days in a study of 95 classrooms in Italy, where some rooms got air purifiers. Studies in Los Angeles and Nebraska did not see fewer absences. What is consistent: air purifiers clean the air.</p><p class="src">Bonan et al., Resources for the Future, 2025</p></div>
+<div><h3>Clearer thinking</h3><div class="big">2x</div><p>About double the scores on decision-making tests when office workers in a lab breathed cleaner, fresher air. Real buildings likely see smaller gains.</p><p class="src">Allen et al., Environmental Health Perspectives, 2016</p></div>
 <div><h3>Ready for what’s next</h3><div class="big">1 in 50</div><p>estimated chance each year of a pandemic as serious as COVID. Clean air works on germs that spread through the air, old or new.</p><p class="src">Marani et al., PNAS, 2021</p></div>
 </div></div></section>
 
@@ -88,7 +88,7 @@ a{color:inherit;text-underline-offset:3px}img{max-width:100%;display:block}
 .la svg{width:100%;display:block}
 @media(max-width:820px){.la .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band la"><div class="in"><div><h2>In LA, we already measure the air outside our schools</h2><p>LA Unified runs about 200 outdoor sensors, so every school is within about a mile and a half of one. Anyone can see the readings on a live map.</p><p><strong>There is no public map of the air inside the classrooms.</strong> Shouldn’t there be an indoor version?</p><p class="src">Source: LAUSD Office of Environmental Health and Safety, Know Your Air Network</p></div>
+<section class="band la"><div class="in"><div><h2>In LA, we already measure the air outside our schools</h2><p>LA’s school district runs about 200 outdoor sensors, so every school is within about a mile and a half of one. Anyone can see the readings on a live map.</p><p><strong>There is no public map of the air inside the classrooms.</strong> Shouldn’t there be an indoor version?</p><p class="src">Source: LAUSD Office of Environmental Health and Safety, Know Your Air Network</p></div>
 <svg viewBox="0 0 620 330" role="img" aria-label="A school with a working air sensor outside and a question mark inside every classroom"><circle cx="560" cy="60" r="42" fill="#fffefa" opacity=".55"/><path d="M0 296h620v34H0z" fill="#12343b"/><path d="M170 96h400v200H170z" fill="#fffefa"/><path d="M500 96h70v200h-70z" fill="#e3efed"/><path d="M158 80h424v20H158z" fill="#1c6e78"/>
 <g fill="#12343b"><path d="M196 124h76v66h-76zM292 124h76v66h-76zM388 124h76v66h-76zM196 212h76v66h-76zM388 212h76v66h-76z"/></g><path d="M300 216h60v80h-60z" fill="#1c6e78"/><circle cx="350" cy="258" r="4" fill="#f4bf4f"/><g fill="#f4bf4f" font-family="Atkinson,sans-serif" font-weight="750" font-size="44" text-anchor="middle"><text x="234" y="172">?</text><text x="330" y="172">?</text><text x="426" y="172">?</text><text x="234" y="260">?</text><text x="426" y="260">?</text></g>
 <path d="M76 296V160" stroke="#12343b" stroke-width="9"/><rect x="42" y="116" width="68" height="52" rx="10" fill="#fffefa"/><path d="M60 142l11 11 21-23" fill="none" stroke="#1c6e78" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 98q26-22 52 0M38 80q38-34 76 0" fill="none" stroke="#12343b" stroke-width="6" stroke-linecap="round"/></svg></div></section>
@@ -100,13 +100,13 @@ a{color:inherit;text-underline-offset:3px}img{max-width:100%;display:block}
 @media(max-width:820px){.steps,.can{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band pilot" id="pilot"><div class="in">
-<div class="lead"><h2>Start with one room</h2><div><div class="cost">$200 to $350</div><p>for a CO2 monitor and one portable HEPA purifier. Large or full rooms may need more, and the pilot tells you before anyone spends real money.</p></div></div>
+<div class="lead"><h2>Start with one room</h2><div><div class="cost">$200 to $350</div><p>for a one-room trial, or pilot: a CO2 monitor, plus one portable air purifier with a HEPA filter (the kind that traps tiny particles). Bigger or fuller rooms may need a second air purifier. Testing first shows what the room needs before anyone commits a bigger budget.</p></div></div>
 <ol class="steps">
-<li><img src="img/monitor.jpg" alt="A small CO2 monitor with a glowing screen on a desk"><h3>Measure</h3><p>Put a CO2 monitor in the room for 2 to 4 weeks. Outdoor air reads around 420. The higher it climbs, the more used air you’re breathing.</p></li>
-<li><img src="img/purifier.jpg" style="object-fit:contain;background:#f7f2ab" alt="A tall white portable air purifier"><h3>Fix</h3><p>Where the numbers run high, bring in fresh air and add a purifier: true HEPA, sized for the room, quiet enough to leave on, and no ozone.</p></li>
-<li><img src="img/classroom.jpg" alt="A teacher helping students gathered around a laptop"><h3>Share</h3><p>Compare before and after, and show the person in charge. CO2 shows fresh air, not filtration, so also note purifier size and hours run.</p></li></ol>
-<div class="can"><div><h3>What clean air can do</h3><ul><li>Cut the germs floating in the air</li><li>Pull out wildfire smoke, pollen and mold spores</li><li>Make a room feel fresher and easier to focus in</li></ul></div><div><h3>What it can’t do</h3><ul><li>Stop every illness; some spread by touch or up close</li><li>Replace staying home when sick or washing hands</li><li>Work if the unit is switched off because it’s too loud</li></ul></div></div>
-<p class="src" style="margin-top:16px">Photos: Tim Witzdam, VBreathe and Rewired Digital, Unsplash</p>
+<li><img src="img/monitor.jpg" alt="A small CO2 monitor with a glowing screen on a desk"><h3>Measure</h3><p>A CO2 monitor is a phone-sized gadget that shows how much breathed-out air is in a room. Leave it there for 2 to 4 weeks. Outdoor air reads around 420. Below 800 is a common target for good fresh air. Above 1,100, California says a classroom needs attention.</p></li>
+<li><img src="img/purifier.jpg" style="object-fit:contain;background:#f7f2ab" alt="A tall white portable air purifier"><h3>Fix</h3><p>If readings often top 800, bring in more fresh air and add a portable air purifier. Look for four things: a true HEPA filter, the right size for the room, quiet enough to leave on, and no ozone (skip “ionizers”).</p></li>
+<li><img src="img/classroom.jpg" alt="A teacher helping students gathered around a laptop"><h3>Share</h3><p>Show the person in charge what you measured and what you changed. One catch: an air purifier cleans the air without lowering CO2, so also write down its size and how many hours it ran.</p></li></ol>
+<div class="can"><div><h3>What clean air can do</h3><ul><li>Cut the germs floating in the air</li><li>Pull out wildfire smoke, pollen and mold spores</li><li>Make a room feel fresher and easier to focus in</li></ul></div><div><h3>What it can’t do</h3><ul><li>Stop every illness; some spread by touch or up close</li><li>Replace staying home when sick or washing hands</li><li>Work if the air purifier is switched off because it’s too loud</li></ul></div></div>
+<p class="src" style="margin-top:16px">CO2 levels: <a href="https://www.cdc.gov/niosh/ventilation/faq/index.html">CDC/NIOSH ventilation FAQ</a> (800) and <a href="https://codes.findlaw.com/ca/public-utilities-code/puc-sect-1625/">California Public Utilities Code 1625</a> (1,100). Photos: Tim Witzdam, VBreathe and Rewired Digital, Unsplash</p>
 </div></section>
 
 <style>
@@ -120,16 +120,16 @@ fieldset{border:0;padding:0;margin:0 0 20px;display:grid;gap:10px}legend{padding
 <section class="band next" id="next"><div class="in"><div><h2>What you can do next</h2><p>Pick one. We’ll write the email, and you send it to someone who can say yes.</p>
 <fieldset id="acts"><legend>I’ll…</legend>
 <label class="pick"><input type="radio" name="act" id="act-ask" value="ask" checked><span><b>Ask one question</b>“What’s our indoor air quality plan?” Takes a minute.</span></label>
-<label class="pick"><input type="radio" name="act" id="act-pilot" value="pilot"><span><b>Start a one-room pilot</b>Measure, fix and share in a room you can get into.</span></label>
+<label class="pick"><input type="radio" name="act" id="act-pilot" value="pilot"><span><b>Try it in one room</b>Run a small pilot: measure, fix and share in a room you already use.</span></label>
 <label class="pick"><input type="radio" name="act" id="act-host" value="host"><span><b>Host the talk</b>Ask a library, school or workplace for a room.</span></label></fieldset>
-<div class="f"><label>Who it’s going to<input id="to" autocomplete="off" placeholder="Principal Rivera"></label><label>School, workplace or venue<input id="place" autocomplete="organization" placeholder="Oak Street School"></label><label>Your name<input id="me" autocomplete="name"></label><label>Room, for a pilot<input id="rm" autocomplete="off" placeholder="Room 12"></label></div></div>
+<div class="f"><label>Who it’s going to<input id="to" autocomplete="off" placeholder="Principal Rivera"></label><label>School, workplace or venue<input id="place" autocomplete="organization" placeholder="Oak Street School"></label><label>Your name<input id="me" autocomplete="name"></label><label>Which room (for a pilot)<input id="rm" autocomplete="off" placeholder="Room 12"></label></div></div>
 <div class="mail"><div class="sub" id="msub"></div><div id="mbody"></div><button class="btn" id="copy">Copy the email</button><small id="cp" role="status">Nothing you type here is sent or stored by this site.</small></div></div></section>
 
 <style>
 .talk{background:var(--sky)}.talk .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}.talk img{border-radius:18px;width:100%;aspect-ratio:3/2;object-fit:cover}.talk p{font-size:18px;margin:16px 0}.when{border-top:2px solid var(--deep);padding-top:14px;margin-top:26px!important}.when b{display:block;font-size:22px}.talk .btn{background:var(--deep);color:#fff}
 @media(max-width:820px){.talk .in{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band talk" id="talk"><div class="in"><img src="img/team.jpg" alt="A group of people laughing around a laptop at a wooden table"><div><h2>Bring it to your town</h2><p>One standard talk, ready to give: 22 slides, a full script in the speaker notes and guidance for hard questions. No science background needed. No fear, no finger pointing, no politics.</p><a class="btn" href="#present">Open the presenter deck</a><p class="when"><b>First talk</b>Location and Date TBD</p><p class="src" style="color:inherit;font-size:14px;margin:0">Photo: Jud Mackrill, Unsplash</p></div></div></section>
+<section class="band talk" id="talk"><div class="in"><img src="img/team.jpg" alt="A group of people laughing around a laptop at a wooden table"><div><h2>Bring it to your town</h2><p>One standard talk, ready to give: 22 slides, a full script in the speaker notes and guidance for hard questions. No science background needed. No fear, no finger pointing, no politics.</p><a class="btn" href="#present">Open the presenter deck</a><p class="when"><b>First talk</b>Date and place to be announced</p><p class="src" style="color:inherit;font-size:14px;margin:0">Photo: Jud Mackrill, Unsplash</p></div></div></section>
 
 <style>
 .res ul{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}.res li{border-top:2px solid var(--pale);padding:14px 0}.res a{font-weight:700}.res li span{display:block;color:var(--soft)}
@@ -137,7 +137,7 @@ footer{background:var(--deep);color:#d5e8e8;padding:36px max(5vw,16px)}footer .i
 @media(max-width:700px){.res ul{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band res" id="learn"><div class="in"><h2>Good places to learn more</h2><ul>
-<li><a href="https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home">EPA: Guide to Air Cleaners in the Home</a><span>How to choose and size a purifier</span></li>
+<li><a href="https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home">EPA: Guide to Air Cleaners in the Home</a><span>How to choose and size an air purifier</span></li>
 <li><a href="https://www.epa.gov/indoor-air-quality-iaq/clean-air-buildings-challenge">EPA: Clean Air in Buildings Challenge</a><span>Steps for building owners and managers</span></li>
 <li><a href="https://www.cdc.gov/niosh/ventilation/">CDC: Ventilation in buildings</a><span>Where the goal of 5 air changes an hour comes from</span></li>
 <li><a href="https://schools.forhealth.org">Harvard: Schools for Health</a><span>Checking classroom ventilation</span></li>
