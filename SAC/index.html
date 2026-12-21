@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Shared Air Check</title>
+<meta name="claude:search" content="Campaign website for Shared Air Check, a volunteer community talk about indoor air. Visitors open a window and switch on a purifier in an illustrated classroom, read the evidence, and write a ready-to-send email asking for an air quality plan, a one-room pilot or a venue. Includes a full-screen presenter slide deck with speaker notes and timer. Deep teal, pale blue and amber with drifting circles.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Atkinson;src:url(atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+/* One brand palette in both themes */
+:root,:root[data-theme]{color-scheme:light;--deep:#12343b;--teal:#1c6e78;--sky:#9ad6df;--pale:#e3efed;--amber:#f4bf4f;--paper:#fffefa;--ink:#12343b;--soft:#3f5a60}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 Atkinson,"Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}h1,h2{font-weight:750;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}h2{font-size:clamp(32px,4.6vw,52px)}h3{font-size:21px;line-height:1.2}
+a{color:inherit;text-underline-offset:3px}img{max-width:100%;display:block}
+.band{padding:clamp(52px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:2px solid transparent;border-radius:99px;background:var(--amber);color:var(--deep);font:700 17px/1.2 Atkinson,Verdana,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ffd068}.btn.line{background:none;border-color:currentColor;color:inherit}.btn.line:hover{background:#ffffff1f}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}.src{font-size:14px;color:var(--soft)}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<div id="home">
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}
+.nav>div{display:flex;align-items:center;gap:8px 24px}.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:19px;text-decoration:none;margin-right:auto;line-height:1.05}.logo svg{width:42px;flex:none}
+.nav a:not(.logo,.btn){padding:12px 0;text-decoration:none}.nav a:not(.logo,.btn):hover{text-decoration:underline}.nav .btn{min-height:44px;font-size:16px;white-space:nowrap;padding:8px 18px}
+@media(max-width:820px){.nav a.opt{display:none}}
+</style>
+<header class="nav"><div class="in">
+<a class="logo" href="#top"><svg viewBox="0 0 42 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="#1c6e78"/><circle cx="28" cy="15" r="13" fill="#9ad6df" opacity=".85"/><path d="M21.5 3.8a13 13 0 0 1 0 22.4 13 13 0 0 1 0-22.4z" fill="#f4bf4f"/></svg>Shared Air Check</a>
+<a class="opt" href="#why">Why it matters</a><a class="opt" href="#pilot">The pilot</a><a class="opt" href="#present">Give the talk</a>
+<a class="btn" href="#next">What you can do</a></div></header>
+
+<main id="top">
+<style>
+.hero{background:var(--deep);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) 0;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 48px;align-items:center;padding-bottom:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(40px,5.4vw,68px)}.hero p{font-size:19px;color:#d5e8e8;margin:18px 0 26px;max-width:34em}.row{display:flex;flex-wrap:wrap;gap:12px}
+.room{background:#0c272d;border-radius:20px;overflow:hidden}.room svg{display:block;width:100%}
+.panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px}
+.sw{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border:2px solid #4d9aa3;border-radius:12px;background:none;color:#fff;font:600 16px/1.2 Atkinson,Verdana,sans-serif;text-align:left;cursor:pointer}
+.sw i{flex:none;width:40px;height:24px;border-radius:12px;background:#39595f;position:relative;transition:.2s}.sw i::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s}
+.sw[aria-pressed=true]{border-color:var(--amber)}.sw[aria-pressed=true] i{background:var(--amber)}.sw[aria-pressed=true] i::after{left:19px;background:var(--deep)}
+.read b{display:block;font-size:26px;line-height:1.15;font-variant-numeric:tabular-nums}.read{font-size:15px;color:#d5e8e8}.read b{color:#fff}
+.room .say{grid-column:1/-1;margin:0;font-size:16px;color:#fff;min-height:3.1em;max-width:none}.room .fine{grid-column:1/-1;margin:0;font-size:13px;color:#a9c7ca;max-width:none}
+#breath circle{transition:opacity 1.2s;animation:drift 9s ease-in-out infinite alternate}@keyframes drift{to{transform:translate(var(--x),var(--y))}}
+#sash{transition:transform .7s}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="hero"><div class="in">
+<div><h1>What’s in the air we share?</h1>
+<p>We test our water and inspect our food. Almost nobody checks the air in the rooms where our kids learn and we work. Shared Air Check is a volunteer-run community talk about why that matters, and how to fix it one room at a time.</p>
+<div class="row"><a class="btn" href="#next">See what you can do</a><a class="btn line" href="#present">Open the talk</a></div></div>
+<div class="room">
+<svg viewBox="0 0 700 400" role="img" aria-label="A classroom with children at desks. Circles of shared breath fill the room and thin out when the window opens or the purifier runs.">
+<rect width="700" height="400" fill="#d9ebe9"/><path d="M0 0h700v26H0z" fill="#bcdcdc"/><path d="M0 322h700v78H0z" fill="#c4a872"/><path d="M0 314h700v10H0z" fill="#f6f2e6"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6fc0d0"/><stop offset="1" stop-color="#d4eef0"/></linearGradient><clipPath id="w"><path d="M48 62h176v158H48z"/></clipPath></defs>
+<g clip-path="url(#w)"><path d="M48 62h176v158H48z" fill="url(#g)"/><circle cx="184" cy="98" r="19" fill="#f4bf4f"/><path d="M40 196q46-46 92-14t100-10v60H40z" fill="#4b8f7c"/><path d="M40 208q70-22 190 2v20H40z" fill="#2f6f62"/></g>
+<g id="sash"><path d="M48 142h176v78H48z" fill="#fff" opacity=".32"/><path d="M48 142h176v78H48zM136 142v78" fill="none" stroke="#fffefa" stroke-width="8"/></g>
+<path d="M48 62h176v158H48zM136 62v80M48 142h176" fill="none" stroke="#fffefa" stroke-width="10"/><path d="M36 220h200v12H36z" fill="#fffefa"/><path d="M36 232h200v5H36z" fill="#a9cbcb"/>
+<path d="M286 66h262v132H286z" fill="#1c5e58" stroke="#a67c43" stroke-width="9"/><path d="M548 66v132H286l262-132z" fill="#fff" opacity=".05"/><text x="417" y="124" text-anchor="middle" fill="#eef7f4" font-size="25" font-family="Atkinson,sans-serif" font-weight="600">Today we share</text><text x="417" y="156" text-anchor="middle" fill="#eef7f4" font-size="25" font-family="Atkinson,sans-serif" font-weight="600">one room of air</text>
+<g><rect x="586" y="86" width="82" height="66" rx="9" fill="#fffefa"/><rect x="593" y="93" width="68" height="52" rx="5" fill="#12343b"/><text id="svgco2" x="627" y="121" text-anchor="middle" fill="#f4bf4f" font-size="23" font-weight="700" font-family="Atkinson,sans-serif"></text><text x="627" y="138" text-anchor="middle" fill="#cfe5e6" font-size="12" font-family="Atkinson,sans-serif">CO2 ppm</text></g>
+<ellipse cx="634" cy="350" rx="48" ry="8" fill="#8f7747"/><rect x="598" y="226" width="72" height="122" rx="14" fill="#fffefa"/><path d="M648 226h8a14 14 0 0 1 14 14v94a14 14 0 0 1-14 14h-8z" fill="#c9dcdb"/><path d="M610 238h38" stroke="#12343b" stroke-width="6" stroke-linecap="round"/><path d="M612 282h34M612 294h34M612 306h34M612 318h34" stroke="#7fa9ab" stroke-width="4" stroke-linecap="round"/><circle id="led" cx="629" cy="260" r="6"/>
+<g id="flow" fill="none" stroke="#fffefa" stroke-width="6" stroke-linecap="round"><path d="M614 214q-10-12 0-24t0-24M636 214q-10-12 0-24t0-24M658 214q-10-12 0-24t0-24"/></g>
+<g id="kids"></g><g id="breath"></g></svg>
+<div class="panel"><button class="sw" id="win" aria-pressed="false"><i></i>Open the window</button><button class="sw" id="pur" aria-pressed="false"><i></i>Run the purifier</button>
+<div class="read"><b id="co2"></b>CO2, parts per million</div><div class="read"><b id="ach"></b>clean air changes an hour (goal: 5)</div>
+<p class="say" id="say" aria-live="polite"></p>
+<p class="fine">Simplified estimate for 25 children in an 8,000 cubic foot classroom. The window adds 2.5 air changes an hour, the purifier 3.5. Real rooms vary, which is why you measure.</p></div>
+</div></div></section>
+
+<style>
+.why{background:var(--pale)}.lead{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 56px;align-items:end;margin-bottom:44px}.lead p{font-size:18px}
+.day{display:flex;height:92px;border-radius:14px;overflow:hidden;font-weight:700;margin-bottom:8px}.day div{padding:14px 18px;background:var(--teal);color:#fff;width:90%;font-size:clamp(20px,3vw,30px)}.day div+div{width:10%;background:var(--amber)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:52px}.big{font-size:clamp(46px,6vw,76px);font-weight:750;line-height:1;letter-spacing:-.03em;color:var(--teal);margin:10px 0}.three p{margin-top:10px}.three .src{margin-top:14px}
+@media(max-width:820px){.lead,.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band why" id="why"><div class="in">
+<div class="lead"><h2>We spend about 90% of our time indoors</h2><p>When we share a room, we share the air. Every breath out mixes into it and lingers, like smoke, until fresh air or a filter clears it.</p></div>
+<div class="day" role="img" aria-label="About 90 percent of time is indoors and 10 percent outdoors"><div>Indoors</div><div></div></div><p class="src">The amber sliver is time outdoors. Source: US Environmental Protection Agency</p>
+<div class="three">
+<div><h3>Healthier rooms</h3><div class="big">12.5%</div><p>fewer absences in one trial that put purifiers in some of 95 Italian classrooms. Trials in Los Angeles and Nebraska did not find that drop. What holds up is that purifiers clean the air, so measure first.</p><p class="src">Bonan et al., Resources for the Future, 2025</p></div>
+<div><h3>Clearer thinking</h3><div class="big">2x</div><p>the decision-making scores, roughly, for office workers in a lab when the air had fewer pollutants and plenty of fresh air. Gains in real buildings are likely smaller.</p><p class="src">Allen et al., Environmental Health Perspectives, 2016</p></div>
+<div><h3>Ready for what’s next</h3><div class="big">1 in 50</div><p>estimated chance each year of a pandemic as serious as COVID. Clean air works on germs that spread through the air, old or new.</p><p class="src">Marani et al., PNAS, 2021</p></div>
+</div></div></section>
+
+<style>
+.la{background:var(--amber)}.la .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 56px;align-items:center}.la p{font-size:18px;margin-top:18px}.la .src{font-size:14px;color:var(--ink)}
+.la svg{width:100%;display:block}
+@media(max-width:820px){.la .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band la"><div class="in"><div><h2>In LA, we already measure the air outside our schools</h2><p>LA Unified runs about 200 outdoor sensors, so every school is within about a mile and a half of one. Anyone can see the readings on a live map.</p><p><strong>There is no public map of the air inside the classrooms.</strong> Shouldn’t there be an indoor version?</p><p class="src">Source: LAUSD Office of Environmental Health and Safety, Know Your Air Network</p></div>
+<svg viewBox="0 0 620 330" role="img" aria-label="A school with a working air sensor outside and a question mark inside every classroom"><circle cx="560" cy="60" r="42" fill="#fffefa" opacity=".55"/><path d="M0 296h620v34H0z" fill="#12343b"/><path d="M170 96h400v200H170z" fill="#fffefa"/><path d="M500 96h70v200h-70z" fill="#e3efed"/><path d="M158 80h424v20H158z" fill="#1c6e78"/>
+<g fill="#12343b"><path d="M196 124h76v66h-76zM292 124h76v66h-76zM388 124h76v66h-76zM196 212h76v66h-76zM388 212h76v66h-76z"/></g><path d="M300 216h60v80h-60z" fill="#1c6e78"/><circle cx="350" cy="258" r="4" fill="#f4bf4f"/><g fill="#f4bf4f" font-family="Atkinson,sans-serif" font-weight="750" font-size="44" text-anchor="middle"><text x="234" y="172">?</text><text x="330" y="172">?</text><text x="426" y="172">?</text><text x="234" y="260">?</text><text x="426" y="260">?</text></g>
+<path d="M76 296V160" stroke="#12343b" stroke-width="9"/><rect x="42" y="116" width="68" height="52" rx="10" fill="#fffefa"/><path d="M60 142l11 11 21-23" fill="none" stroke="#1c6e78" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M50 98q26-22 52 0M38 80q38-34 76 0" fill="none" stroke="#12343b" stroke-width="6" stroke-linecap="round"/></svg></div></section>
+
+<style>
+.pilot .lead{align-items:center}.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;list-style:none;padding:0}.steps img{width:100%;height:230px;object-fit:cover;border-radius:16px;margin-bottom:16px}.steps li p{margin-top:6px}
+.cost{margin-bottom:10px;font-size:clamp(42px,4.6vw,60px);font-weight:750;line-height:1;letter-spacing:-.03em;color:var(--teal)}
+.can{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:52px;border-radius:18px;overflow:hidden}.can div{padding:28px;background:var(--teal);color:#fff}.can div+div{background:var(--pale);color:var(--ink)}.can ul{padding-left:20px;margin-top:10px}.can li{margin:6px 0}
+@media(max-width:820px){.steps,.can{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band pilot" id="pilot"><div class="in">
+<div class="lead"><h2>Start with one room</h2><div><div class="cost">$200 to $350</div><p>for a CO2 monitor and one portable HEPA purifier. Large or full rooms may need more, and the pilot tells you before anyone spends real money.</p></div></div>
+<ol class="steps">
+<li><img src="img/monitor.jpg" alt="A small CO2 monitor with a glowing screen on a desk"><h3>Measure</h3><p>Put a CO2 monitor in the room for 2 to 4 weeks. Outdoor air reads around 420. The higher it climbs, the more used air you’re breathing.</p></li>
+<li><img src="img/purifier.jpg" style="object-fit:contain;background:#f7f2ab" alt="A tall white portable air purifier"><h3>Fix</h3><p>Where the numbers run high, bring in fresh air and add a purifier: true HEPA, sized for the room, quiet enough to leave on, and no ozone.</p></li>
+<li><img src="img/classroom.jpg" alt="A teacher helping students gathered around a laptop"><h3>Share</h3><p>Compare before and after, and show the person in charge. CO2 shows fresh air, not filtration, so also note purifier size and hours run.</p></li></ol>
+<div class="can"><div><h3>What clean air can do</h3><ul><li>Cut the germs floating in the air</li><li>Pull out wildfire smoke, pollen and mold spores</li><li>Make a room feel fresher and easier to focus in</li></ul></div><div><h3>What it can’t do</h3><ul><li>Stop every illness; some spread by touch or up close</li><li>Replace staying home when sick or washing hands</li><li>Work if the unit is switched off because it’s too loud</li></ul></div></div>
+<p class="src" style="margin-top:16px">Photos: Tim Witzdam, VBreathe and Rewired Digital, Unsplash</p>
+</div></section>
+
+<style>
+.next{background:var(--deep);color:#fff}.next .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:start}.next h2+p{margin:16px 0 24px;color:#d5e8e8}
+fieldset{border:0;padding:0;margin:0 0 20px;display:grid;gap:10px}legend{padding:0;margin-bottom:10px;font-weight:700}
+.pick{display:grid;grid-template-columns:24px 1fr;gap:14px;padding:16px;border:2px solid #4d9aa3;border-radius:14px;cursor:pointer}.pick:has(:checked){background:var(--teal);border-color:var(--amber)}.pick input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--amber)}.pick b{display:block;font-size:19px}.pick span{color:#d5e8e8}
+.f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.f{align-items:end}.f label{font-weight:600;font-size:15px}.f input{display:block;width:100%;height:48px;margin-top:4px;padding:0 14px;border:2px solid #4d9aa3;border-radius:10px;background:var(--paper);color:var(--ink);font:16px Atkinson,Verdana,sans-serif}
+.mail{background:var(--paper);color:var(--ink);border-radius:18px;padding:26px}.mail .sub{font-weight:750;font-size:20px;line-height:1.25;padding-bottom:14px;border-bottom:2px solid var(--pale);margin-bottom:14px}.mail #mbody{white-space:pre-wrap;overflow-wrap:anywhere;min-height:300px}.mail .btn{margin-top:20px}.mail small{display:block;margin-top:12px;font-size:14px;color:var(--soft)}
+@media(max-width:900px){.next .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band next" id="next"><div class="in"><div><h2>What you can do next</h2><p>Pick one. We’ll write the email, and you send it to someone who can say yes.</p>
+<fieldset id="acts"><legend>I’ll…</legend>
+<label class="pick"><input type="radio" name="act" id="act-ask" value="ask" checked><span><b>Ask one question</b>“What’s our indoor air quality plan?” Takes a minute.</span></label>
+<label class="pick"><input type="radio" name="act" id="act-pilot" value="pilot"><span><b>Start a one-room pilot</b>Measure, fix and share in a room you can get into.</span></label>
+<label class="pick"><input type="radio" name="act" id="act-host" value="host"><span><b>Host the talk</b>Ask a library, school or workplace for a room.</span></label></fieldset>
+<div class="f"><label>Who it’s going to<input id="to" autocomplete="off" placeholder="Principal Rivera"></label><label>School, workplace or venue<input id="place" autocomplete="organization" placeholder="Oak Street School"></label><label>Your name<input id="me" autocomplete="name"></label><label>Room, for a pilot<input id="rm" autocomplete="off" placeholder="Room 12"></label></div></div>
+<div class="mail"><div class="sub" id="msub"></div><div id="mbody"></div><button class="btn" id="copy">Copy the email</button><small id="cp" role="status">Nothing you type here is sent or stored by this site.</small></div></div></section>
+
+<style>
+.talk{background:var(--sky)}.talk .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 56px;align-items:center}.talk img{border-radius:18px;width:100%;aspect-ratio:3/2;object-fit:cover}.talk p{font-size:18px;margin:16px 0}.when{border-top:2px solid var(--deep);padding-top:14px;margin-top:26px!important}.when b{display:block;font-size:22px}.talk .btn{background:var(--deep);color:#fff}
+@media(max-width:820px){.talk .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band talk" id="talk"><div class="in"><img src="img/team.jpg" alt="A group of people laughing around a laptop at a wooden table"><div><h2>Bring it to your town</h2><p>One standard talk, ready to give: 22 slides, a full script in the speaker notes and guidance for hard questions. No science background needed. No fear, no finger pointing, no politics.</p><a class="btn" href="#present">Open the presenter deck</a><p class="when"><b>First talk</b>Location and Date TBD</p><p class="src" style="color:inherit;font-size:14px;margin:0">Photo: Jud Mackrill, Unsplash</p></div></div></section>
+
+<style>
+.res ul{list-style:none;padding:0;margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}.res li{border-top:2px solid var(--pale);padding:14px 0}.res a{font-weight:700}.res li span{display:block;color:var(--soft)}
+footer{background:var(--deep);color:#d5e8e8;padding:36px max(5vw,16px)}footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center}footer p{flex:1 1 320px}
+@media(max-width:700px){.res ul{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band res" id="learn"><div class="in"><h2>Good places to learn more</h2><ul>
+<li><a href="https://www.epa.gov/indoor-air-quality-iaq/guide-air-cleaners-home">EPA: Guide to Air Cleaners in the Home</a><span>How to choose and size a purifier</span></li>
+<li><a href="https://www.epa.gov/indoor-air-quality-iaq/clean-air-buildings-challenge">EPA: Clean Air in Buildings Challenge</a><span>Steps for building owners and managers</span></li>
+<li><a href="https://www.cdc.gov/niosh/ventilation/">CDC: Ventilation in buildings</a><span>Where the goal of 5 air changes an hour comes from</span></li>
+<li><a href="https://schools.forhealth.org">Harvard: Schools for Health</a><span>Checking classroom ventilation</span></li>
+<li><a href="https://ww2.arb.ca.gov">California Air Resources Board</a><span>Search “certified air cleaners” for the low-ozone list</span></li>
+<li><a href="https://www.usgbc.org">Center for Green Schools</a><span>Search “IAQ management plan toolkit” for a free school plan</span></li>
+<li><a href="https://cleanaircapitals.com">Clean Air Capitals</a><span>Clean air in classrooms, city by city</span></li>
+<li><a href="https://www.epa.gov/indoor-air-quality-iaq">EPA: Indoor air quality basics</a><span>Common pollutants and what to do about them</span></li></ul></div></section></main>
+<footer><div class="in"><strong style="font-size:21px;color:#fff">Shared Air Check</strong><p>A nonpartisan, volunteer-run campaign to make clean indoor air as normal as clean water. This site is general information, not medical advice.</p><a href="#present">Presenter deck</a></div></footer>
+</div>
+
+<style>
+#deck{position:fixed;inset:0;background:#081e23;color:#fff;display:flex;flex-direction:column}
+.track{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}.track::-webkit-scrollbar{display:none}
+.cell{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;place-items:center;container-type:size}
+.s{width:min(100cqw,177.78cqh);aspect-ratio:16/9;font-size:min(1.72cqw,3.06cqh);line-height:1.4;padding:4.2em 4em 3.6em;position:relative;display:flex;flex-direction:column;justify-content:center;background:#faf7f0;color:var(--ink);overflow:hidden}
+.s.pale{background:var(--pale)}.s.dark{background:var(--deep);color:#fff}.s.amber{background:var(--amber)}
+.s h2{font-size:2.7em;margin-bottom:.55em}.s .lg{font-size:3.5em;line-height:1.12}.s .n{font-size:6.6em;font-weight:750;line-height:1;letter-spacing:-.03em;color:var(--teal)}.two .n{font-size:5.4em;white-space:nowrap}.dark .n{color:var(--sky)}.s .st{font-size:1.65em;font-weight:700;line-height:1.2;margin:.35em 0 .5em}.s p{font-size:1.25em}.s p+p{margin-top:.6em}
+.s .ft{position:absolute;left:4rem;left:5.7em;bottom:1.8em;font-size:.7em;right:8em;opacity:.8}.s .no{position:absolute;right:5.7em;bottom:1.8em;font-size:.7em}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:3em;align-items:center}.two img{width:100%;height:21em;object-fit:cover;border-radius:1.2em}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2em}.g>div{background:var(--paper);border-radius:1em;padding:1.5em}.pale .g>div{background:var(--paper)}.s:not(.pale,.dark) .g>div{background:var(--pale)}.g b{display:block;font-size:1.5em;line-height:1.2;margin-bottom:.3em}.g .hot{outline:.25em solid var(--teal)}.g em{display:block;margin-top:.7em;font-style:normal;font-weight:700;color:var(--teal)}.end{font-weight:700;margin-top:1.4em}
+.s ol,.s ul{padding:0;list-style:none}.stp li{display:grid;grid-template-columns:3em 1fr;gap:1.2em;align-items:center;margin:.9em 0}.stp i{font:750 1.5em/2em Atkinson,sans-serif;width:2em;height:2em;border-radius:50%;background:var(--amber);color:var(--deep);text-align:center}.stp b,.chk b{display:block;font-size:1.45em;line-height:1.2}.chk li{margin:.75em 0}.dots{display:flex;gap:1.1em;margin:.4em 0 1.8em}.dots i{font:750 3em/2.1em Atkinson,sans-serif;width:2.1em;height:2.1em;border-radius:50%;background:var(--teal);color:#fff;text-align:center}.dots i:last-child{background:var(--amber);color:var(--deep)}
+.bars{display:flex;align-items:flex-end;gap:1em}.bars div{flex:1;text-align:center;font-weight:700}.bars i{display:block;background:var(--teal);border-radius:.5em .5em 0 0;margin:.3em 0}.bars span{display:block;height:4.2em;font-size:.85em;line-height:1.25}
+.bub{position:absolute;border-radius:50%}.res2 li{margin:.3em 0;font-size:1.05em}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#0c272d;font-size:15px;flex-wrap:wrap}.bar button,.bar a{min-height:44px;min-width:44px;display:grid;place-items:center;padding:0 14px;border:0;border-radius:10px;background:#1d444c;color:#fff;font:600 15px Atkinson,Verdana,sans-serif;text-decoration:none;cursor:pointer}.bar button:hover,.bar a:hover,.bar [aria-pressed=true]{background:var(--teal)}.bar .sp{flex:1}.bar output{font-variant-numeric:tabular-nums;padding:0 6px}
+#notes{background:#fffefa;color:var(--ink);max-height:34vh;overflow:auto;padding:16px max(5vw,16px);font-size:18px}#notes p{max-width:75ch;margin:0 0 10px}
+#setup{background:var(--pale);color:var(--ink);padding:14px max(4vw,16px)}#setup .f{max-width:900px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#setup p{margin-top:10px;font-size:15px}
+@media(max-width:700px){.s{width:100%;height:100%;aspect-ratio:auto;font-size:13px;padding:24px 20px 48px;overflow-y:auto;justify-content:safe center}.s .n{font-size:4.8em}.s .lg{font-size:2.6em}.s h2{font-size:2.2em}.two,.g{grid-template-columns:minmax(0,1fr);gap:1em}.two img{height:13em}.dots{gap:.5em}.dots i{font-size:1.7em}.s .ft{position:static;margin-top:2em;font-size:13px}.s .no{display:none}.bar .wide{display:none}.g>div{padding:1em}}
+</style>
+<div id="deck" hidden role="region" aria-label="Presenter deck"><div class="track" id="track" tabindex="0"></div>
+<div id="notes" hidden></div>
+<div id="setup" hidden><div class="f"><label>Presenter<input id="pname" autocomplete="name"></label><label>Venue<input id="pvenue" autocomplete="off"></label><label>Date<input id="pdate" autocomplete="off"></label></div><p>These fill in the title slide and script, and stay in this browser. Keys: arrows or space to move, N for notes, F for full screen.</p></div>
+<div class="bar"><a href="#top">Exit</a><button id="prev" aria-label="Previous slide">←</button><output id="cnt"></output><button id="nxt" aria-label="Next slide">→</button><span class="sp"></span><button id="clock" title="Start or pause; double-click to reset">Start timer</button><button id="bnotes" aria-pressed="false">Notes</button><button id="bset" aria-pressed="false">Your details</button><button class="wide" id="full">Full screen</button></div></div>
+
+<script src="notes.js"></script><script src="deck.js"></script><script src="site.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body></html>
