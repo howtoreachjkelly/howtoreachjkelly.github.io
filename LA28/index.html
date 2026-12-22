@@ -47,7 +47,7 @@ h1{font-size:clamp(40px,5.75vw,78px)}h1 span{display:block}.say p{font-size:clam
 
 .lead{max-width:62ch;margin-top:20px}
 table{width:100%;border-collapse:collapse;margin-top:44px}th{text-align:left;font-weight:750;vertical-align:top}thead th{padding:0 28px 12px 0;color:var(--soft);font-size:16px}
-tbody tr{border-top:2px solid var(--ink)}tbody th,td{padding:20px 28px 26px 0;vertical-align:top}tbody th{width:22%;font-size:22px;line-height:1.25}td{width:42%}td+td{width:36%;color:var(--soft)}
+tbody tr{border-top:2px solid var(--ink)}tbody th,td{padding:20px 28px 26px 0;vertical-align:top}tbody th{width:22%;font-size:22px;line-height:1.25}td{max-width:66ch}
 .open{margin-top:12px;padding-top:24px;border-top:2px solid var(--ink);display:grid;grid-template-columns:22% minmax(0,1fr);font-size:20px}.open b{font-size:22px;line-height:1.25;padding-right:28px}.open p{max-width:60ch}
 
 .kit{background:var(--jac);color:#fff}.kit .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px 72px;margin-top:48px}
@@ -65,7 +65,7 @@ footer{padding-block:56px 64px}footer .w{display:grid;grid-template-columns:minm
 @media(max-width:820px){.gap .w,.kit .grid,footer .w,.risk,.time ol li{grid-template-columns:minmax(0,1fr)}.risk{padding-left:0}.top b{width:100%}.top{gap:0 22px}
 .scene{height:270px}.steps{grid-template-columns:minmax(0,1fr);gap:12px}.next{bottom:auto;top:14px;right:14px;min-height:46px;font-size:17px}
 .join ul,.risk ul{grid-template-columns:minmax(0,1fr)}
-thead{display:none}table,tbody,tr,tbody th,td,td+td{display:block;width:auto}tbody th{padding:18px 0 6px}td{padding:0 0 10px}td+td{padding-bottom:26px}td+td::before{content:"What it doesn’t show: ";font-weight:750}.open{grid-template-columns:minmax(0,1fr);gap:8px}}
+thead{display:none}table,tbody,tr,tbody th,td{display:block;width:auto}tbody th{padding:18px 0 6px}td{padding:0 0 26px}.open{grid-template-columns:minmax(0,1fr);gap:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 <header class="w top"><b>Clean Air Indoors</b><a href="#evidence">Evidence</a><a href="#kit">What goes in</a><a href="#plan">Plan</a><a href="#join">Get involved</a><a href="../index.html">James Kelly</a></header>
@@ -106,18 +106,18 @@ thead{display:none}table,tbody,tr,tbody th,td,td+td{display:block;width:auto}tbo
 <button aria-pressed="false"><b>2028: the Games</b><span>Run purifiers in athlete, worker, volunteer and media spaces, checked against air-change targets.</span></button>
 <button aria-pressed="false"><b>2029: the classroom</b><span>Move the same machines to schools without filtration, cooling centers and other community spaces.</span></button></div></div></section>
 
-<section class="gap"><div class="w"><h2>LA maps the air outside its schools. There’s no map of the air inside.</h2>
+<section class="gap"><div class="w"><h2>LA measures the quality of outside air, but there’s no map of the air inside.</h2>
 <div><p>People spend about 90% of their time indoors, and no federal agency regulates the air there.</p>
 <p>The school district runs 200 or more outdoor sensors on a live public map. There’s no public equivalent for classrooms. The main US standard for controlling airborne infection indoors, ASHRAE 241, is voluntary.</p>
 <p>The Games bring thousands of people into shared rooms, on a date that can’t move. That makes them a rare chance to set a standard for indoor air, meet it, and hand the equipment to the city.</p></div></div></section>
 
 <section id="evidence"><div class="w"><h2>Air quality is linked to how people perform</h2>
-<p class="lead">Athletes and students have the same stake in the air they breathe. Here’s what the research supports so far, and where it stops.</p>
-<table><thead><tr><th scope="col">Who was studied</th><th scope="col">What it found</th><th scope="col">What it doesn’t show</th></tr></thead><tbody>
-<tr><th scope="row">Marathon runners</th><td>For each extra microgram of fine particles per cubic meter on race day, average finishes were 32 seconds slower for men and 25 for women, across 2.5 million results. <a href="https://www.brown.edu/news/2024-12-18/marathon-air-pollution">Brown University, 2024</a></td><td>Anything about indoor air. It also shows a link, not proof of cause.</td></tr>
-<tr><th scope="row">Chess players, indoors</th><td>When fine particles in the tournament hall rose by 10 micrograms per cubic meter, the chance of a meaningful error rose by about 2 percentage points. <a href="https://doi.org/10.1287/mnsc.2022.4643">Management Science, 2023</a></td><td>Physical performance. It measured decisions, in 121 players.</td></tr>
-<tr><th scope="row">LA elementary students</th><td>Math scores rose by 0.2 standard deviations at schools given air filters after the 2015 Aliso Canyon gas leak. <a href="https://www.edweek.org/leadership/air-filters-a-potential-tool-to-boost-learning/2020/02">Education Week on a 2020 working paper</a></td><td>Whether it would happen elsewhere. It covered 18 schools in one unusual year.</td></tr>
-<tr><th scope="row">Nebraska elementary students</th><td>Portable purifiers in a 317-classroom study produced no measurable overall gain in attendance or achievement. <a href="https://www.nebraskalegislature.gov/FloorDocs/109/PDF/Agencies/Education__Department_of/923_20260414-141722.pdf">Nebraska Department of Education, 2026</a></td><td>Longer-term effects. The authors limit the result to the study’s timeframe.</td></tr></tbody></table>
+<p class="lead">Athletes and students have the same stake in the air they breathe. Here’s what the research shows so far.</p>
+<table><thead><tr><th scope="col">Who was studied</th><th scope="col">What it found</th></tr></thead><tbody>
+<tr><th scope="row">Marathon runners</th><td>For each extra microgram of fine particles per cubic meter on race day, average finishes were 32 seconds slower for men and 25 for women, across 2.5 million results. <a href="https://www.brown.edu/news/2024-12-18/marathon-air-pollution">Brown University, 2024</a></td></tr>
+<tr><th scope="row">Chess players, indoors</th><td>When fine particles in the tournament hall rose by 10 micrograms per cubic meter, the chance of a meaningful error rose by about 2 percentage points. <a href="https://doi.org/10.1287/mnsc.2022.4643">Management Science, 2023</a></td></tr>
+<tr><th scope="row">LA elementary students</th><td>Math scores rose by 0.2 standard deviations at schools given air filters after the 2015 Aliso Canyon gas leak. <a href="https://www.edweek.org/leadership/air-filters-a-potential-tool-to-boost-learning/2020/02">Education Week on a 2020 working paper</a></td></tr>
+<tr><th scope="row">Nebraska elementary students</th><td>Portable purifiers in a 317-classroom study produced no measurable overall gain in attendance or achievement. <a href="https://www.nebraskalegislature.gov/FloorDocs/109/PDF/Agencies/Education__Department_of/923_20260414-141722.pdf">Nebraska Department of Education, 2026</a></td></tr></tbody></table>
 <div class="open"><b>The open question</b><p>We haven’t found a study that tests whether filtering indoor air helps athletes perform, sleep or recover. The Games offer many near-identical rooms, which is what a good study needs.</p></div></div></section>
 
 <section class="kit" id="kit"><div class="w"><h2>Proven equipment first, with no construction</h2>
@@ -131,7 +131,6 @@ thead{display:none}table,tbody,tr,tbody th,td,td+td{display:block;width:auto}tbo
 <h3>In schools</h3><p>Filtration and ventilation only.</p></div></div></div></section>
 
 <section class="time" id="plan"><div class="w"><h2>Three decisions before anyone writes a big check</h2>
-<p class="lead">Each yellow marker is a point where the project continues or stops.</p>
 <ol>
 <li class="gate"><h3>End of January 2027</h3><p>Continue if a public health partner and a science partner want to help scope it.</p></li>
 <li class="gate"><h3>End of March 2027</h3><p>Continue if there’s still time to get equipment into Games spaces, and a funder is in active talks. If venues are closed to it, shift to cooling centers, transit hubs and worker spaces.</p></li>
