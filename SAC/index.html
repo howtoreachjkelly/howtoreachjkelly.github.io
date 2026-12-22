@@ -121,8 +121,9 @@ fieldset{border:0;padding:0;margin:0 0 20px;display:grid;gap:10px}legend{padding
 <fieldset id="acts"><legend>I’ll…</legend>
 <label class="pick"><input type="radio" name="act" id="act-ask" value="ask" checked><span><b>Ask one question</b>“What’s our indoor air quality plan?” Takes a minute.</span></label>
 <label class="pick"><input type="radio" name="act" id="act-pilot" value="pilot"><span><b>Try it in one room</b>Run a small pilot: measure, fix and share in a room you already use.</span></label>
-<label class="pick"><input type="radio" name="act" id="act-host" value="host"><span><b>Host the talk</b>Ask a library, school or workplace for a room.</span></label></fieldset>
-<label class="pick" id="calrow" style="margin-bottom:20px"><input type="checkbox" id="calshape"><span><b>It’s a California public school</b>Adds a question about CalSHAPE, a state grant that paid for ventilation checks and classroom CO2 monitors.</span></label>
+<label class="pick"><input type="radio" name="act" id="act-host" value="host"><span><b>Host the talk</b>Ask a library, school or workplace for a room.</span></label>
+<label class="pick"><input type="radio" name="act" id="act-results" value="results"><span><b>See your school’s inspection results</b>California public schools only. The state paid to inspect ventilation at thousands of them.</span></label></fieldset>
+<p id="calrow" style="margin:0 0 20px;color:#d5e8e8" hidden>First, <a href="https://calshape-webtool.pages.dev/webtool/">look up your school on the public map</a>. If its results aren’t there yet, send this email.</p>
 <div class="f"><label>Who it’s going to<input id="to" autocomplete="off" placeholder="Principal Rivera"></label><label>School, workplace or venue<input id="place" autocomplete="organization" placeholder="Oak Street School"></label><label>Your name<input id="me" autocomplete="name"></label><label>Which room (for a pilot)<input id="rm" autocomplete="off" placeholder="Room 12"></label></div></div>
 <div class="mail"><div class="sub" id="msub"></div><div id="mbody"></div><button class="btn" id="copy">Copy the email</button><small id="cp" role="status">Nothing you type here is sent or stored by this site.</small></div></div></section>
 
@@ -144,6 +145,7 @@ footer{background:var(--deep);color:#d5e8e8;padding:36px max(5vw,16px)}footer .i
 <li><a href="https://schools.forhealth.org">Harvard: Schools for Health</a><span>Checking classroom ventilation</span></li>
 <li><a href="https://ww2.arb.ca.gov">California Air Resources Board</a><span>Search “certified air cleaners” for the low-ozone list</span></li>
 <li><a href="https://www.usgbc.org">Center for Green Schools</a><span>Search “IAQ management plan toolkit” for a free school plan</span></li>
+<li><a href="https://calshape-webtool.pages.dev/webtool/">CalSHAPE School HVAC Explorer</a><span>Look up your California school’s ventilation inspection. About a third of the schools in the program have results so far.</span></li>
 <li><a href="https://cleanaircapitals.com">Clean Air Capitals</a><span>Clean air in classrooms, city by city</span></li>
 <li><a href="https://www.epa.gov/indoor-air-quality-iaq">EPA: Indoor air quality basics</a><span>Common pollutants and what to do about them</span></li></ul></div></section></main>
 <footer><div class="in"><strong style="font-size:21px;color:#fff">Shared Air Check</strong><p>A nonpartisan, volunteer-run campaign to make clean indoor air as normal as clean water. This site is general information, not medical advice.</p><a href="#present">Presenter deck</a></div></footer>
