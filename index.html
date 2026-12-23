@@ -15,21 +15,23 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zentropic logo with the words Steady change">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
-<script src="nav.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 <script data-goatcounter="https://howtoreachjkelly.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
-<div class="wrap">
-  <nav class="site-nav">
+<header class="site-header s-peach">
+  <div class="inner">
     <a class="brand" href="index.html">James Kelly</a>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-links">
-      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links">
+      <span>Menu</span>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
-    <div class="links" id="site-links">
+    <nav class="site-links" id="site-links" aria-label="Main">
       <a href="about.html">About</a>
       <a href="ai-safety.html">Biosecurity &amp; AI Safety</a>
       <a href="projects.html">Projects</a>
@@ -37,58 +39,66 @@
       <a href="writing.html">Writing</a>
       <a href="contact.html">Contact</a>
       <a href="https://howtoreachjkelly.substack.com" target="_blank" rel="noopener">Substack</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero s-peach">
+  <div class="inner">
+    <div class="hero-copy">
+      <h1 class="statement">I build the operations that turn biosecurity and AI safety ideas into deployed reality.</h1>
+      <p>Twenty years running studios, integrations and regulated startups. Now pointed at the gap between what the field knows works and what actually gets built: clean indoor air for health, learning and the next outbreak, and better-designed AI governance.</p>
+      <div class="row">
+        <a class="btn" href="projects.html">See the projects</a>
+        <a class="btn btn-line" href="contact.html">Get in touch</a>
+      </div>
     </div>
-  </nav>
+    <div class="now panel s-navy">
+      <h2 style="font-size: 22px;">Currently building</h2>
+      <a class="now-item" href="projects.html#shared-air-check">
+        <svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="240" fill="#ffece3"/><rect y="206" width="400" height="34" fill="#3049c6"/><rect x="26" y="30" width="78" height="86" fill="#fdfeff"/><rect x="33" y="37" width="64" height="72" fill="#ffd9c7"/><path d="M65 37v72M33 73h64" stroke="#fdfeff" stroke-width="5"/><rect x="136" y="30" width="160" height="88" rx="4" fill="#14206b"/><path d="M156 58h72M156 76h112M156 94h50" stroke="#ffece3" stroke-width="5" stroke-linecap="round"/><g transform="translate(322 0)"><path d="M-10.799999999999999 135.2V210M10.799999999999999 135.2V210" stroke="#14206b" stroke-width="13.2"/></g><g transform="translate(322 92) scale(1.2)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#ff7f66"/><circle cx="0" cy="-5" r="12" fill="#7a4a33"/></g><g transform="translate(62 146) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#3049c6"/><circle cx="0" cy="-5" r="12" fill="#f0c3a0"/></g><rect x="30" y="176" width="64" height="9" rx="3" fill="#ff7f66"/><path d="M38 185v28M86 185v28" stroke="#14206b" stroke-width="5"/><g transform="translate(142 146) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#ffb8a4"/><circle cx="0" cy="-5" r="12" fill="#4f2f22"/></g><rect x="110" y="176" width="64" height="9" rx="3" fill="#ff7f66"/><path d="M118 185v28M166 185v28" stroke="#14206b" stroke-width="5"/><g transform="translate(222 146) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#14206b"/><circle cx="0" cy="-5" r="12" fill="#d99f78"/></g><rect x="190" y="176" width="64" height="9" rx="3" fill="#ff7f66"/><path d="M198 185v28M246 185v28" stroke="#14206b" stroke-width="5"/><g transform="translate(352 152)"><rect x="0" y="0" width="34" height="52" rx="8" fill="#fdfeff"/><path d="M8 14h18M8 21h18M8 28h18" stroke="#46508a" stroke-width="2.5"/><circle cx="17" cy="41" r="4" fill="#ff7f66"/></g></svg>
+        <span><strong>Shared Air Check</strong> <span>A community talk on the air we share indoors.</span> <span class="status">Talk ready for test events</span></span>
+      </a>
+      <a class="now-item" href="projects.html#la28-clean-air">
+        <svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="240" fill="#ffb8a4"/><rect y="206" width="400" height="34" fill="#14206b"/><path d="M0 0h400v52H0z" fill="#3049c6"/><path d="M0 52l25 20 25-20 25 20 25-20 25 20 25-20 25 20 25-20 25 20 25-20 25 20 25-20 25 20 25-20 25 20 25-20z" fill="#fdfeff"/><rect x="24" y="112" width="70" height="92" rx="5" fill="#fdfeff"/><path d="M59 112v92" stroke="#14206b" stroke-width="3"/><circle cx="51" cy="158" r="3.5" fill="#14206b"/><circle cx="67" cy="158" r="3.5" fill="#14206b"/><rect x="128" y="176" width="190" height="12" rx="4" fill="#fdfeff"/><path d="M144 188v24M302 188v24" stroke="#fdfeff" stroke-width="7"/><g transform="translate(166 132) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#ffd9c7"/><circle cx="0" cy="-5" r="12" fill="#4f2f22"/></g><g transform="translate(222 132) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#3049c6"/><circle cx="0" cy="-5" r="12" fill="#7a4a33"/></g><g transform="translate(278 132) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#fdfeff"/><circle cx="0" cy="-5" r="12" fill="#a86a48"/></g><circle cx="116" cy="198" r="13" fill="#ff7f66"/><path d="M103 198h26M116 185v26" stroke="#14206b" stroke-width="2"/><g transform="translate(344 154)"><rect x="0" y="0" width="34" height="52" rx="8" fill="#fdfeff"/><path d="M8 14h18M8 21h18M8 28h18" stroke="#46508a" stroke-width="2.5"/><circle cx="17" cy="41" r="4" fill="#ff7f66"/></g></svg>
+        <span><strong>Clean air for LA28</strong> <span>Clean indoor air at the 2028 Games, left behind for Los Angeles.</span> <span class="status">In discovery</span></span>
+      </a>
+      <p class="now-latest"><a href="projects.html"><strong>Latest, Dec 2026:</strong> Shared Air Check talk drafted; LA28 discovery conversations under way</a></p>
+    </div>
+  </div>
+</section>
 
-  <section class="hero">
-    <p class="hero-kicker">James Kelly · operations executive and founder · Los Angeles</p>
-    <p class="hero-title">I build the operations that turn biosecurity and AI safety ideas into deployed reality.</p>
-    <p class="hero-sub">Twenty years running studios, integrations and regulated startups. Now pointed at the gap between what the field knows works and what actually gets built: clean indoor air for health, learning and the next outbreak, and better-designed AI governance.</p>
-    <p class="hero-sub hero-vision">Clean indoor air should be treated like clean water: every room people share, measured and cleaned.</p>
-    <p class="hero-now"><span class="hero-now-label">Currently building</span> <a href="projects.html#shared-air-check">Shared Air Check</a> (talk ready for test events) · <a href="projects.html#la28-clean-air">Clean air for LA28</a> (in discovery)</p>
-    <p class="hero-latest"><span class="hero-now-label">Latest · Dec 2026</span> <a href="projects.html">Shared Air Check talk drafted; LA28 discovery conversations under way</a></p>
-  </section>
+<section class="vision s-cobalt">
+  <p class="inner">Clean indoor air should be treated like clean water: every room people share, measured and cleaned.</p>
+</section>
 
-  <section class="grid grid-3 home-cards">
-    <a class="card" href="work.html">
-      <i class="ti ti-building-broadcast-tower card-icon" aria-hidden="true"></i>
-      <h3>20 Years: Enterprise &amp; Founder</h3>
-      <p>Yahoo, Verizon, RYOT, Hatch, Cassette. 300-person teams, a $10M integration, regulated occupied buildings.</p>
-    </a>
-    <a class="card" href="ai-safety.html">
-      <i class="ti ti-shield-check card-icon" aria-hidden="true"></i>
-      <h3>Biosecurity &amp; AI Safety</h3>
-      <p>Why the bottleneck is execution, not science, and where AI and biology meet.</p>
-    </a>
-    <a class="card" href="projects.html">
-      <i class="ti ti-bulb card-icon" aria-hidden="true"></i>
-      <h3>Projects</h3>
-      <p>Shared Air Check, Clean air for LA28, a governance proposal hub.</p>
-    </a>
-    <a class="card" href="writing.html">
-      <i class="ti ti-pencil card-icon" aria-hidden="true"></i>
-      <h3>Writing &amp; Ideas</h3>
-      <p>Media, operations, AI and biosecurity.</p>
-    </a>
-  </section>
+<section class="home-cards" aria-label="Explore">
+  <a class="s-mist" href="ai-safety.html"><strong>Biosecurity &amp; AI Safety</strong> Why the bottleneck is execution, not science, and where AI and biology meet.</a>
+  <a class="s-blush" href="projects.html"><strong>Projects</strong> Shared Air Check, Clean air for LA28, a governance proposal hub.</a>
+  <a class="s-blue" href="work.html"><strong>20 Years: Enterprise &amp; Founder</strong> Yahoo, Verizon, RYOT, Hatch, Cassette. 300-person teams, a $10M integration, regulated occupied buildings.</a>
+  <a class="s-rose" href="writing.html"><strong>Writing &amp; Ideas</strong> Media, operations, AI and biosecurity.</a>
+</section>
 
-  <p class="home-cta">Looking for operations and program roles at biosecurity and AI safety organizations, and for collaborators and funders for my projects. <a href="contact.html">Get in touch</a></p>
-</div>
+<section class="halves wide-left">
+  <div class="s-paper">
+    <blockquote class="quote">
+      <p>"Any organization bringing James into a business operations, content operations, or people leadership role is getting someone who doesn't just manage, he elevates. He makes work better, processes smarter, the people around him more confident in what they're capable of."</p>
+      <footer>Former Manager, Yahoo</footer>
+    </blockquote>
+  </div>
+  <div class="s-coral">
+    <p class="ask">Looking for operations and program roles at biosecurity and AI safety organizations, and for collaborators and funders for my projects.</p>
+    <a class="btn btn-solid" href="contact.html">Get in touch</a>
+  </div>
+</section>
+</main>
 
-<div class="quote-strip">
-  <p class="quote-text">"Any organization bringing James into a business operations, content operations, or people leadership role is getting someone who doesn't just manage, he elevates. He makes work better, processes smarter, the people around him more confident in what they're capable of."</p>
-  <p class="quote-attr">— Former Manager, Yahoo</p>
-</div>
-
-<div class="logo-footer">
-  <picture>
-    <source srcset="img/zentropic-logo-dark-mode.png" media="(prefers-color-scheme: dark)">
-    <img src="img/zentropic-logo-light-mode.png" alt="Zentropic">
-  </picture>
-</div>
-
-<footer class="site-footer">
-  <div class="wrap">James Kelly · Los Angeles, CA</div>
+<footer class="site-footer s-navy">
+  <div class="inner">
+    <img src="img/zentropic-logo-dark-mode.png" alt="Zentropic" width="1041" height="270">
+    <p>James Kelly · Los Angeles, CA</p>
+  </div>
 </footer>
 
 </body>
