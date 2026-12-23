@@ -245,13 +245,13 @@ async function joinPage(id) {
 /* ---------- Guest page ---------- */
 
 async function guestPage(id, token) {
-  const { poll, me, others, counts } = await api('view', { poll: id, token });
+  const { poll, me, others, counts, invited, answered: replies } = await api('view', { poll: id, token });
   if (poll.final) return finalPage(poll);
 
   // 'u' marks a time that was added after this person answered.
   const isNew = poll.slots.map((s, i) => me.avail?.[i] === 'u'), timesAdded = isNew.includes(true);
   const avail = me.avail ? [...me.avail].map(a => a === 'u' ? 'n' : a) : poll.slots.map(() => 'n');
-  let brush = 'y', showOthers = false, dirty = false, answered = !!me.avail, grid;
+  let brush = 'y', showOthers = others > 0, dirty = false, answered = !!me.avail, grid;
   const holder = h('div');
   const save = h('button', { class: 'btn primary', type: 'button' });
   const error = h('p', { class: 'error', role: 'alert' });
@@ -264,7 +264,7 @@ async function guestPage(id, token) {
     grid = buildGrid(poll.slots, {
       cell(el, i) {
         if (avail[i] !== 'n') el.classList.add(avail[i]);
-        el.textContent = showOthers ? counts[i] || '' : isNew[i] && avail[i] === 'n' ? 'New' : '';
+        el.textContent = [isNew[i] && avail[i] === 'n' && 'New', showOthers && counts[i]].filter(Boolean).join(' · ');
         el.setAttribute('aria-label', `${el.name12}, ${words[avail[i]]}${isNew[i] ? ', new time' : ''}${showOthers ? `, ${plural(counts[i], 'other person', 'other people')} free` : ''}`);
       },
       day(idx) {
@@ -302,7 +302,8 @@ async function guestPage(id, token) {
     h('div', { class: 'tools' },
       h('fieldset', { class: 'brushes' }, h('legend', {}, 'Mark times as'), option('y', 'Free'), option('m', 'Free if needed')),
       zonePicker(draw)),
-    others > 0 && h('label', { class: 'check' }, h('input', { type: 'checkbox', onchange: e => { showOthers = e.target.checked; grid.paint(); } }), `Show how many of the ${plural(others, 'other person', 'other people')} who answered are free`),
+    invited > 0 && h('p', {}, h('strong', {}, `${replies} of ${plural(invited, 'person has', 'people have')} answered.`)),
+    others > 0 && h('label', { class: 'check' }, h('input', { type: 'checkbox', checked: true, onchange: e => { showOthers = e.target.checked; grid.paint(); } }), 'Show how many other people are free'),
     holder,
     h('div', { class: 'savebar' }, field('Your name', name), save, error));
   draw(); label();
