@@ -65,7 +65,7 @@ When a project changes, update all of these together: its case study, its chart 
 - Photos go in `img/` as WebP, under about 300 KB. Blur names and addresses in screenshots before adding them. Charts stay PNG, reduced to a 256-color palette. Export them on a light background.
 - These files aren't linked from the main pages and stay as they are: `airtable-hiring-workflow-tutorial.html` (v1), `RYOTGreenlightFlow.html`, `Docs/`, `medialibrary/test`.
 - The menu button replaces the nav links at 900px and below. Check at phone and tablet widths for sideways scrolling.
-- `meet/` stores its data and sends its email through a Google Apps Script in James's account. The script's address is in `meet/config.js`. The organizer key is private: never put it in this repo. Guests don't need an account.
+- `meet/` stores its data and sends its email through a Google Apps Script in James's account. The script's address is in `meet/config.js`. The organizer key is private: never put it in this repo. Guests don't need an account. Co-organizers get a private link to one poll; only the organizer key can create or delete polls.
 - Preview with `python3 -m http.server`.
 
 ## Workflow
