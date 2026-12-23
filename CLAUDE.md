@@ -1,0 +1,70 @@
+# zentropic.co - site guide
+
+James Kelly's professional website. This file is the single record of decisions about the site. If a decision made in a chat isn't written here, it isn't settled.
+
+**This repo and everything in it is public.** Never commit interview prep, application or grant status, contact names from conversations, or notes about a specific employer. That applies to this file, commit messages and pull request descriptions too.
+
+## Audience and positioning
+- **For:** biosecurity and AI safety organizations hiring for operations and program roles, plus collaborators and funders for James's projects.
+- **Core line:** "I build the operations that turn biosecurity and AI safety ideas into deployed reality."
+- **Stance:** an operator, not a researcher. The bottleneck is execution, not science.
+- **Vision line:** clean indoor air should be treated like clean water.
+- Biosecurity leads; AI safety follows. The section is called "Biosecurity & AI Safety" everywhere.
+
+## Pages
+Nav order, identical on every main page: About, Biosecurity & AI Safety, Projects, Experience, Writing, Contact, Substack.
+
+| File | Page | Notes |
+|---|---|---|
+| `index.html` | Home | Hero, "Currently building", dated "Latest" line, four cards |
+| `about.html` | About | |
+| `ai-safety.html` | Biosecurity & AI Safety | Positioning, focus areas, coursework, writing |
+| `projects.html` | Projects | Case studies in a `CASE_STUDIES` array, opened in a modal |
+| `work.html` | Experience | Filename stays `work.html`. Same modal pattern |
+| `writing.html` | Writing | Mirrors Substack titles |
+| `contact.html` | Contact | Links to `img/JamesKelly_Resume_2026.pdf` |
+| `SAC/index.html` | Shared Air Check microsite | Self-contained, own design. Linked from Projects |
+| `LA28/index.html` | LA28 microsite | Self-contained, own design. `noindex`, not linked from the main pages |
+
+Tutorials and explorations linked from Projects: `ai_video_course.html`, `airtable-hiring-workflow-tutorialv2.html`, `media-library-tutorial.html`, `medialibrary/`. They have their own styling; leave it alone unless asked.
+
+## Projects
+- **Shared Air Check** - formerly "Biosecurity Reality Check", then "Biosec Check". Use only the current name. Keep the `biosec-check` alias in `projects.html` so old links work. One standard 25-minute talk, nonpartisan, ending in one ask: a one-room pilot.
+- **Clean air for LA28** - in discovery. Don't state as fact that nobody owns indoor air at the Games; say it is still being confirmed. Refer to "a public health partner" rather than naming an agency.
+- **Governance Hub** - concept and scoping.
+
+When a project changes, update all of these together: its case study, its chart in `img/toc-*.png`, the "Currently building" and "Latest" lines on Home, mentions in `ai-safety.html`, and its microsite.
+
+## Writing rules
+- Plain and direct. No hype.
+- Use a regular dash "-", not an em dash, in new or edited copy. Older copy still has em dashes.
+- No invented quotes, testimonials, numbers or credentials. If a figure isn't already on the site or supplied by James, ask.
+- Stay inside the evidence: filtration works now; far-UVC still needs field data.
+- Nonpartisan framing. Lead with clean air, not masks or mandates.
+- Copy James supplies goes in verbatim unless he asks for edits.
+- Cassette title stays "Co-Founder & Chief Operating Officer", and the dealer-of-record license is described as current.
+
+## Technical
+- Plain HTML, CSS and JavaScript on GitHub Pages. No build step. Merging to `main` publishes the site.
+- Main pages share `styles.css` and `nav.js`. The nav markup is copied into each page, so change it in all seven.
+- Use the CSS variables in `styles.css`; they handle light and dark mode. Check both.
+- `#chips .chip` is the larger filter chip on Projects and Experience. Writing uses `#wchips`, on purpose.
+- Case studies deep-link by slug, e.g. `projects.html#shared-air-check`. Don't rename a slug without adding an alias.
+- Internal links are relative. Main pages carry Open Graph tags; keep them in step with the copy.
+- Mobile breakpoint is 700px. Check there for sideways scrolling.
+- Preview with `python3 -m http.server`.
+
+## Workflow
+1. Start from the latest `main`. James sometimes edits directly on GitHub.
+2. Work on a branch and open a pull request. James reviews and merges.
+3. Record any new decision in this file in the same pull request.
+4. `others/Website_Handoff_2026-08-03.md` is history. Where it disagrees with this file, this file wins.
+
+## Open questions for James
+- [ ] Audience: is the line above still right, or should the site also serve media and general operations roles? Contact currently reads broader than Home.
+- [ ] Resume: there are two PDFs, one linked from Contact and `JamesKelly_Resume_AIOperations_2026.pdf`, which is linked nowhere. Which one is current?
+- [ ] LA28 microsite: keep unlisted, or link it from the case study?
+- [ ] One essay has two titles: "Why Frodo needed a publicist" (`ai-safety.html`) and "Why Frodo needed a marketing team" (`writing.html`).
+- [ ] The Experience page heading still says "Selected work".
+- [ ] Files not linked from the main pages - keep or remove: `airtable-hiring-workflow-tutorial.html` (v1), `RYOTGreenlightFlow.html`, `Docs/`, `medialibrary/test`.
+- [ ] Several images in `img/` are 2-4 MB and should be compressed.
