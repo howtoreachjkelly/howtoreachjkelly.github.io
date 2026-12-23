@@ -64,3 +64,4 @@ When a project changes, update all of these together: its case study, its chart 
 
 ## Open questions for James
 - [ ] Resume: James is supplying a new PDF. When it arrives, add it to `img/` and put the "Download resume" button (`btn-primary`) back on Contact.
+- [ ] Shared Air Check chart: off the site until James supplies a new version. When it arrives, save it as `img/toc-shared-air-check.png` and add the `tocImage` line back to its case study in `projects.html`.
