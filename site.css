@@ -1,5 +1,6 @@
-/* Main pages only (Home, About, Biosecurity & AI Safety, Projects, Experience, Writing, Contact).
-   styles.css and nav.js still serve AI/govproposal.html and airtable-hiring-workflow-tutorial.html. */
+/* Main pages (Home, About, Biosecurity & AI Safety, Projects, Experience, Writing, Contact)
+   and the governance article, AI/govproposal.html.
+   styles.css and nav.js still serve airtable-hiring-workflow-tutorial.html. */
 
 /* ---------- colors ---------- */
 :root {
@@ -11,14 +12,14 @@
   --bg-paper: #fdfeff;  --bg-mist: #eaf1ff;  --bg-blue: #c3d5fb;   --bg-blush: #ffece3;
   --bg-peach: #ffd9c7;  --bg-rose: #ffb8a4;  --bg-coral: #ff7f66;  --bg-cobalt: #3049c6;  --bg-navy: #14206b;
 
-  /* text on light sections. .s-navy and .s-cobalt override these */
-  --ink: #14206b;  --ink-inverse: #fdfeff;  --ink-soft: #46508a;  --ink-accent: #3049c6;
+  /* text on the light sections. In styles, use --ink, --ink-inverse, --ink-soft and --ink-accent */
+  --light-ink: #14206b;  --light-inverse: #fdfeff;  --light-soft: #46508a;  --light-accent: #3049c6;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     --bg-paper: #0e1335;  --bg-mist: #161d49;  --bg-blue: #1c2862;   --bg-blush: #251f4b;
     --bg-peach: #2b2150;  --bg-rose: #3b2751;  --bg-coral: #74302b;  --bg-cobalt: #2438a3;  --bg-navy: #080c26;
-    --ink: #eff2ff;  --ink-inverse: #0e1335;  --ink-soft: #bcc5ec;  --ink-accent: #a5b7ff;
+    --light-ink: #eff2ff;  --light-inverse: #0e1335;  --light-soft: #bcc5ec;  --light-accent: #a5b7ff;
   }
 }
 .s-paper  { background: var(--bg-paper); }
@@ -30,6 +31,7 @@
 .s-coral  { background: var(--bg-coral); }
 .s-cobalt { background: var(--bg-cobalt); }
 .s-navy   { background: var(--bg-navy); }
+:root, .s-paper, .s-mist, .s-blue, .s-blush, .s-peach, .s-rose, .s-coral { --ink: var(--light-ink); --ink-inverse: var(--light-inverse); --ink-soft: var(--light-soft); --ink-accent: var(--light-accent); }
 .s-cobalt, .s-navy { --ink: #fdfeff; --ink-inverse: #14206b; --ink-soft: #ffd9c7; --ink-accent: #ffd9c7; }
 .s-paper, .s-mist, .s-blue, .s-blush, .s-peach, .s-rose, .s-coral, .s-cobalt, .s-navy { color: var(--ink); }
 
