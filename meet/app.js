@@ -429,8 +429,11 @@ function rankTimes(poll, people) {
   }).filter(Boolean);
 }
 
-async function resultsPage(id) {
-  const { poll, people, remindedAt, myToken } = await api('results', { poll: id });
+// The main organizer gets here with their key. A co-organizer has a private link for this one poll (host).
+async function resultsPage(id, host) {
+  const call = (action, body) => api(action, { poll: id, host: host || undefined, ...body });
+  const reload = () => resultsPage(id, host);
+  const { poll, people, remindedAt, myToken, hosts } = await call('results');
   const answered = people.filter(p => p.avail), waiting = people.filter(p => !p.avail);
   const windows = rankTimes(poll, answered);
   // Suggest separate alternatives rather than one good stretch shifted by half an hour.
@@ -449,7 +452,7 @@ async function resultsPage(id) {
       title: whenText(w.start, poll.duration),
       text: `Everyone on the poll gets an email with this time and a calendar file.${waiting.length ? ` ${plural(waiting.length, 'person has', 'people have')} not answered yet.` : ''}`,
       content: field('Where (optional)', place, 'An address or a video link.'), action: poll.final ? 'Change time and email everyone' : 'Set time and email everyone',
-      run: async () => { const r = await api('finalize', { poll: id, start: w.start, location: place.value }); await resultsPage(id); toast('Time set.', r.failed); }
+      run: async () => { const r = await call('finalize', { start: w.start, location: place.value }); await reload(); toast('Time set.', r.failed); }
     });
   };
   const draw = () => {
@@ -487,8 +490,8 @@ async function resultsPage(id) {
 
   const error = h('p', { class: 'error', role: 'alert' });
   const act = async (button, label, fn) => { error.textContent = ''; try { await busy(button, label, fn); } catch (err) { error.textContent = err.message; } };
-  const canRemind = !poll.final && waiting.some(p => !p.isOrganizer);
-  const mine = people.find(p => p.isOrganizer);
+  const canRemind = !poll.final && waiting.some(p => !p.isOrganizer && !p.isMe);
+  const mine = people.find(p => p.isMe);
 
   const link = `${location.origin}${location.pathname}#join=${id}`;
   const linkBox = h('input', { value: link, readonly: true, onfocus: e => e.target.select() });
@@ -497,28 +500,39 @@ async function resultsPage(id) {
     catch { linkBox.focus(); linkBox.select(); toast('Press Cmd+C or Ctrl+C to copy the link.'); }
   };
 
-  page(poll.title, [`${lengthText(poll.duration)}. ${people.length ? `${answered.length} of ${people.length} answered.` : 'No answers yet.'}`], true,
+  page(poll.title, [`${lengthText(poll.duration)}. ${people.length ? `${answered.length} of ${people.length} answered.` : 'No answers yet.'}`, host && `You're a co-organizer. ${poll.organizer} created this poll.`], !host,
     !poll.final && h('div', { class: 'panel share' },
       field('Link to share', linkBox, 'Anyone with this link can enter their email address and answer. They don\'t need an account.'),
       h('button', { class: 'btn primary', type: 'button', onclick: copy }, 'Copy link')),
-    myToken && !poll.final && h('div', { class: 'row', style: 'margin-bottom:32px' }, h('a', { class: 'btn' + (mine.avail ? '' : ' primary'), href: `#poll=${id}&me=${myToken}` }, mine.avail ? 'Change my availability' : 'Mark my availability')),
+    (myToken || host) && !poll.final && h('div', { class: 'row', style: 'margin-bottom:32px' }, h('a', { class: 'btn' + (mine?.avail ? '' : ' primary'), href: myToken ? `#poll=${id}&me=${myToken}` : `#join=${id}` }, mine?.avail ? 'Change my availability' : 'Mark my availability')),
     body,
     people.length > 0 && h('h2', {}, 'People'),
-    people.length > 0 && h('ul', { class: 'list' }, people.map(p => h('li', {}, h('div', {}, h('strong', {}, p.name + (p.isOrganizer ? ' (you)' : '')), h('br'), h('span', { class: 'soft' }, p.email)),
+    people.length > 0 && h('ul', { class: 'list' }, people.map(p => h('li', {}, h('div', {}, h('strong', {}, p.name + (p.isMe ? ' (you)' : p.isOrganizer ? ' (organizer)' : '')), h('br'), h('span', { class: 'soft' }, p.email)),
       h('span', { class: 'soft' }, !p.avail ? 'Waiting' : /[ym]/.test(p.avail) ? 'Answered' : 'No times work'),
-      !p.isOrganizer && !poll.final && h('button', { class: 'btn slim', type: 'button', 'aria-label': `Remove ${p.name}`, onclick: () => ask({
+      !host && !p.isOrganizer && !poll.final && h('button', { class: 'btn slim', type: 'button', 'aria-label': `Remove ${p.name}`, onclick: () => ask({
         title: `Remove ${p.name}?`, text: 'Their answer is deleted and their link stops working. They are not emailed.', action: 'Remove',
-        run: async () => { await api('drop', { poll: id, email: p.email }); await resultsPage(id); toast(`${p.name} removed.`); } }) }, 'Remove')))),
+        run: async () => { await call('drop', { email: p.email }); await reload(); toast(`${p.name} removed.`); } }) }, 'Remove')))),
     h('div', { class: 'row', style: 'margin-top:20px' },
-      canRemind && h('button', { class: 'btn', type: 'button', onclick: e => act(e.target, 'Sending…', async () => { const r = await api('remind', { poll: id }); await resultsPage(id); toast(`Reminder sent to ${plural(r.sent, 'person', 'people')}.`, r.failed); }) }, 'Remind people who haven\'t answered'),
+      canRemind && h('button', { class: 'btn', type: 'button', onclick: e => act(e.target, 'Sending…', async () => { const r = await call('remind'); await reload(); toast(`Reminder sent to ${plural(r.sent, 'person', 'people')}.`, r.failed); }) }, 'Remind people who haven\'t answered'),
       !poll.final && h('button', { class: 'btn', type: 'button', onclick: () => {
         const box = h('textarea', { required: true });
         ask({ title: 'Invite more people', content: field('Email addresses', box, 'Separated by commas or new lines.'), action: 'Send invitations',
-          run: async () => { const r = await api('invite', { poll: id, people: parsePeople(box.value) }); await resultsPage(id); toast(`Invited ${plural(r.sent, 'person', 'people')}.`, r.failed); } });
+          run: async () => { const r = await call('invite', { people: parsePeople(box.value) }); await reload(); toast(`Invited ${plural(r.sent, 'person', 'people')}.`, r.failed); } });
       } }, 'Invite more people'),
-      h('button', { class: 'btn', type: 'button', onclick: () => ask({ title: 'Delete this poll?', text: 'The poll and every answer are removed for good, and the links stop working. Nobody is emailed.', action: 'Delete poll',
-        run: async () => { await api('remove', { poll: id }); location.hash = ''; toast('Poll deleted.'); } }) }, 'Delete poll')),
+      !host && h('button', { class: 'btn', type: 'button', onclick: () => ask({ title: 'Delete this poll?', text: 'The poll and every answer are removed for good, and the links stop working. Nobody is emailed.', action: 'Delete poll',
+        run: async () => { await call('remove'); location.hash = ''; toast('Poll deleted.'); } }) }, 'Delete poll')),
     remindedAt && canRemind && h('p', { class: 'soft small', style: 'margin-top:12px' }, `Last reminder: ${fmt(remindedAt, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}`),
+    hosts && h('h2', {}, 'Co-organizers'),
+    hosts && h('p', {}, 'Co-organizers can see everyone\'s answers, invite and remind people, and choose the final time for this poll. They can\'t delete it or see your other polls.'),
+    hosts?.length > 0 && h('ul', { class: 'list' }, hosts.map(o => h('li', {}, h('div', {}, h('strong', {}, o.name), h('br'), h('span', { class: 'soft' }, o.email)),
+      h('button', { class: 'btn slim', type: 'button', 'aria-label': `Remove ${o.name} as co-organizer`, onclick: () => ask({
+        title: `Remove ${o.name} as co-organizer?`, text: 'Their organizer link stops working. If they answered the poll, their availability stays. They are not emailed.', action: 'Remove',
+        run: async () => { await call('removeHost', { email: o.email }); await reload(); toast(`${o.name} is no longer a co-organizer.`); } }) }, 'Remove')))),
+    hosts && h('div', { class: 'row', style: 'margin-top:20px' }, h('button', { class: 'btn', type: 'button', onclick: () => {
+      const box = h('textarea', { required: true });
+      ask({ title: 'Add co-organizers', text: 'Each person gets an email with a private link to manage this poll. To resend a link, enter the address again.', content: field('Email addresses', box, 'Separated by commas or new lines.'), action: 'Send organizer links',
+        run: async () => { const r = await call('addHosts', { people: parsePeople(box.value) }); await reload(); toast(`Sent ${plural(r.sent, 'organizer link', 'organizer links')}.`, r.failed); } });
+    } }, 'Add co-organizers')),
     error);
   draw();
 }
@@ -534,6 +548,7 @@ async function route() {
   try {
     if (q.get('join')) await joinPage(q.get('join'));
     else if (id && me) await guestPage(id, me);
+    else if (id && q.get('host')) await resultsPage(id, q.get('host'));
     else if (!store.get('key')) keyPage();
     else if (id) await resultsPage(id);
     else if (q.has('new')) newPage();
