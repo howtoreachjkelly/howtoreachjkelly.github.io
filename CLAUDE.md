@@ -22,7 +22,7 @@ Nav order, identical on every main page: About, Biosecurity & AI Safety, Project
 | `projects.html` | Projects | Case studies in a `CASE_STUDIES` array, opened in a modal |
 | `work.html` | Experience | Filename stays `work.html`. Same modal pattern |
 | `writing.html` | Writing | Mirrors Substack titles |
-| `contact.html` | Contact | Links to `img/JamesKelly_Resume_2026.pdf` |
+| `contact.html` | Contact | Email and LinkedIn. No resume download until the new PDF is ready |
 | `SAC/index.html` | Shared Air Check microsite | Self-contained, own design. Linked from Projects |
 | `LA28/index.html` | LA28 microsite | Self-contained, own design. `noindex`, not linked from the main pages |
 
@@ -61,7 +61,7 @@ When a project changes, update all of these together: its case study, its chart 
 3. Record any new decision in this file in the same pull request.
 
 ## Open questions for James
-- [ ] Resume: James is supplying a new PDF to replace both `img/JamesKelly_Resume_2026.pdf` (linked from Contact for now) and `JamesKelly_Resume_AIOperations_2026.pdf` (not linked). When it arrives, point Contact at it, then ask before deleting the old ones.
+- [ ] Resume: James is supplying a new PDF. When it arrives, add it to `img/` and put the "Download resume" button (`btn-primary`) back on Contact.
 - [ ] LA28 microsite: keep unlisted, or link it from the case study?
 - [ ] One essay has two titles: "Why Frodo needed a publicist" (`ai-safety.html`) and "Why Frodo needed a marketing team" (`writing.html`).
 - [ ] The Experience page heading still says "Selected work".
