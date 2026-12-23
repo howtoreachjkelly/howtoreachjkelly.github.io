@@ -24,7 +24,7 @@ Nav order, identical on every main page: About, Biosecurity & AI Safety, Project
 | `writing.html` | Writing | Mirrors the headline shown on each Substack post, not its URL or preview title. Same titles in `ai-safety.html` |
 | `contact.html` | Contact | Email and LinkedIn. No resume download until the new PDF is ready |
 | `SAC/index.html` | Shared Air Check microsite | Self-contained, own design. Linked from Projects |
-| `LA28/index.html` | LA28 microsite | Self-contained, own design. `noindex`, not linked from the main pages |
+| `LA28/index.html` | LA28 microsite | Self-contained, own design. Linked from its case study on Projects. Still `noindex` |
 
 Tutorials and explorations linked from Projects: `ai_video_course.html`, `airtable-hiring-workflow-tutorialv2.html`, `media-library-tutorial.html`, `medialibrary/`. They have their own styling; leave it alone unless asked.
 
@@ -52,6 +52,8 @@ When a project changes, update all of these together: its case study, its chart 
 - `#chips .chip` is the larger filter chip on Projects and Experience. Writing uses `#wchips`, on purpose.
 - Case studies deep-link by slug, e.g. `projects.html#shared-air-check`. Don't rename a slug without adding an alias.
 - Internal links are relative. Main pages carry Open Graph tags; keep them in step with the copy.
+- Photos go in `img/` as WebP, under about 300 KB. Charts stay PNG, reduced to a 256-color palette.
+- These files aren't linked from the main pages and stay as they are: `airtable-hiring-workflow-tutorial.html` (v1), `RYOTGreenlightFlow.html`, `Docs/`, `medialibrary/test`.
 - Mobile breakpoint is 700px. Check there for sideways scrolling.
 - Preview with `python3 -m http.server`.
 
@@ -62,6 +64,3 @@ When a project changes, update all of these together: its case study, its chart 
 
 ## Open questions for James
 - [ ] Resume: James is supplying a new PDF. When it arrives, add it to `img/` and put the "Download resume" button (`btn-primary`) back on Contact.
-- [ ] LA28 microsite: keep unlisted, or link it from the case study?
-- [ ] Files not linked from the main pages - keep or remove: `airtable-hiring-workflow-tutorial.html` (v1), `RYOTGreenlightFlow.html`, `Docs/`, `medialibrary/test`.
-- [ ] Several images in `img/` are 2-4 MB and should be compressed.
