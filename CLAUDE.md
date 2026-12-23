@@ -25,6 +25,7 @@ Nav order, identical on every main page: About, Biosecurity & AI Safety, Project
 | `contact.html` | Contact | Email and LinkedIn. No resume download until the new PDF is ready |
 | `SAC/index.html` | Shared Air Check microsite | Self-contained, own design. Linked from Projects |
 | `LA28/index.html` | LA28 microsite | Self-contained, own design. Linked from its case study on Projects. Still `noindex` |
+| `meet/index.html` | Meeting polls | Group scheduling tool. Self-contained files in `meet/`, using the site's colors and font. `noindex`, and not linked from any page |
 
 Tutorials and explorations linked from Projects: `ai_video_course.html`, `airtable-hiring-workflow-tutorialv2.html`, `media-library-tutorial.html`, `medialibrary/`. They have their own styling; leave it alone unless asked.
 
@@ -64,6 +65,7 @@ When a project changes, update all of these together: its case study, its chart 
 - Photos go in `img/` as WebP, under about 300 KB. Blur names and addresses in screenshots before adding them. Charts stay PNG, reduced to a 256-color palette. Export them on a light background.
 - These files aren't linked from the main pages and stay as they are: `airtable-hiring-workflow-tutorial.html` (v1), `RYOTGreenlightFlow.html`, `Docs/`, `medialibrary/test`.
 - The menu button replaces the nav links at 900px and below. Check at phone and tablet widths for sideways scrolling.
+- `meet/` stores its data and sends its email through a Google Apps Script in James's account. The script's address is in `meet/config.js`. The organizer key is private: never put it in this repo. Guests don't need an account.
 - Preview with `python3 -m http.server`.
 
 ## Workflow
