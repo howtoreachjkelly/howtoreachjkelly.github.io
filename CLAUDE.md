@@ -52,7 +52,7 @@ When a project changes, update all of these together: its case study, its chart 
 - `#chips .chip` is the larger filter chip on Projects and Experience. Writing uses `#wchips`, on purpose.
 - Case studies deep-link by slug, e.g. `projects.html#shared-air-check`. Don't rename a slug without adding an alias.
 - Internal links are relative. Main pages carry Open Graph tags; keep them in step with the copy.
-- Photos go in `img/` as WebP, under about 300 KB. Charts stay PNG, reduced to a 256-color palette.
+- Photos go in `img/` as WebP, under about 300 KB. Charts stay PNG, reduced to a 256-color palette. A chart with a dark background also needs `bg` set on its `tocImage`, to match its thumbnail.
 - These files aren't linked from the main pages and stay as they are: `airtable-hiring-workflow-tutorial.html` (v1), `RYOTGreenlightFlow.html`, `Docs/`, `medialibrary/test`.
 - Mobile breakpoint is 700px. Check there for sideways scrolling.
 - Preview with `python3 -m http.server`.
@@ -64,4 +64,3 @@ When a project changes, update all of these together: its case study, its chart 
 
 ## Open questions for James
 - [ ] Resume: James is supplying a new PDF. When it arrives, add it to `img/` and put the "Download resume" button (`btn-primary`) back on Contact.
-- [ ] Shared Air Check chart: off the site until James supplies a new version. When it arrives, save it as `img/toc-shared-air-check.png` and add the `tocImage` line back to its case study in `projects.html`.
