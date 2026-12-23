@@ -3,7 +3,9 @@
 document.documentElement.classList.add("js");
 
 // Old case study links that should keep working
-var SLUG_ALIASES = { "biosec-check": "shared-air-check" };
+var SLUG_ALIASES = { "biosec-check": "shared-air-check", "biosecurity-reality-check": "shared-air-check" };
+// Case studies that used to be on Experience and now live on Projects
+var MOVED_TO_PROJECTS = ["airtable-hiring-workflow-tutorial", "ai-video-production-upskilling", "media-library"];
 
 document.addEventListener("DOMContentLoaded", function () {
   // ---- Phone menu ----
@@ -41,6 +43,10 @@ document.addEventListener("DOMContentLoaded", function () {
   // ---- Case study links, e.g. projects.html#shared-air-check ----
   function openFromHash() {
     var raw = location.hash.slice(1);
+    if (MOVED_TO_PROJECTS.indexOf(raw) !== -1 && !document.getElementById(raw)) {
+      location.replace("projects.html#" + raw);
+      return;
+    }
     var item = raw && document.getElementById(SLUG_ALIASES[raw] || raw);
     var details = item && item.querySelector("details[data-case]");
     if (!details) return;

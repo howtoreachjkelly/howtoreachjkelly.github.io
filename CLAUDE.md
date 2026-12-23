@@ -29,7 +29,7 @@ Nav order, identical on every main page: About, Biosecurity & AI Safety, Project
 Tutorials and explorations linked from Projects: `ai_video_course.html`, `airtable-hiring-workflow-tutorialv2.html`, `media-library-tutorial.html`, `medialibrary/`. They have their own styling; leave it alone unless asked.
 
 ## Projects
-- **Shared Air Check** - formerly "Biosecurity Reality Check", then "Biosec Check". Use only the current name. Keep the `biosec-check` alias in `site.js` so old links work. One standard 25-minute talk, nonpartisan, ending in a two-step ask: request the air quality plan, then run a one-room pilot. Main test: 15% ask for the plan within 30 days. Stretch: 25% sign up for a pilot.
+- **Shared Air Check** - formerly "Biosecurity Reality Check", then "Biosec Check". Use only the current name. Keep the `biosec-check` and `biosecurity-reality-check` aliases in `site.js` so old links work. One standard 25-minute talk, nonpartisan, ending in a two-step ask: request the air quality plan, then run a one-room pilot. Main test: 15% ask for the plan within 30 days. Stretch: 25% sign up for a pilot.
 - **Clean air for LA28** - in discovery. Don't state as fact that nobody owns indoor air at the Games; say it is still being confirmed. Planned co-owners are a cleantech partner and "the local health authority"; don't name the agency or partner.
 - **Governance Hub** - concept and scoping.
 
@@ -58,7 +58,8 @@ When a project changes, update all of these together: its case study, its chart 
 - Colors are variables at the top of `site.css`. Give a section its background with an `.s-*` class (`s-paper`, `s-navy`, `s-coral` and so on), which also sets readable text for light and dark mode. Check both.
 - Case studies are plain HTML in `projects.html` and `work.html`: a block whose `id` is the slug, containing `<details data-case>`.
 - Filters on Experience and Writing use `data-tags` on each item. A `data-group` section hides when nothing in it matches.
-- Case studies deep-link by slug, e.g. `projects.html#shared-air-check`. Don't rename a slug without adding it to `SLUG_ALIASES` in `site.js`.
+- Case studies deep-link by slug, e.g. `projects.html#shared-air-check`. Don't rename a slug without adding it to `SLUG_ALIASES` in `site.js`. `MOVED_TO_PROJECTS` there forwards old Experience links.
+- `AI/AIGovernance/index.html` only forwards an old address to `AI/govproposal.html`. Keep it.
 - Internal links are relative. Main pages carry Open Graph tags; keep them in step with the copy.
 - Photos go in `img/` as WebP, under about 300 KB. Blur names and addresses in screenshots before adding them. Charts stay PNG, reduced to a 256-color palette. Export them on a light background.
 - These files aren't linked from the main pages and stay as they are: `airtable-hiring-workflow-tutorial.html` (v1), `RYOTGreenlightFlow.html`, `Docs/`, `medialibrary/test`.
