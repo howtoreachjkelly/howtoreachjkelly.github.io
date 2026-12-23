@@ -57,7 +57,7 @@ When a project changes, update all of these together: its case study, its chart 
 
 ## Workflow
 1. Start from the latest `main`. James sometimes edits directly on GitHub.
-2. Work on a branch and open a pull request. James reviews and merges.
+2. Work on a branch and open a pull request. Summarize it for James and ask whether to merge. Merge only after he confirms that pull request in chat, then check the live site.
 3. Record any new decision in this file in the same pull request.
 
 ## Open questions for James
