@@ -15,374 +15,241 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zentropic logo with the words Steady change">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
-<style>
-  /* Projects-page-specific: grid needs extra bottom padding here that other pages using .grid don't need */
-  #grid { padding-bottom: 3rem; grid-template-columns: 1fr; }
-  #gridPivot { padding-bottom: 2.5rem; grid-template-columns: 1fr; }
-  /* Thumbnail to the right of the description when a project has an image */
-  .card.has-thumb { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
-  .card.has-thumb .card-text { flex: 1; min-width: 0; }
-  .card-thumb { flex-shrink: 0; width: 150px; height: 100px; object-fit: cover; border-radius: 8px; border: 0.5px solid var(--border-strong); display: block; }
-  .card-thumb-diagram { object-fit: contain; background: #fff; }
-  @media (max-width: 640px) { .card-thumb { width: 96px; height: 64px; } }
-  .toc-block { margin-top: 22px; padding-top: 18px; border-top: 0.5px solid var(--border-strong); }
-  .toc-block h3 { font-family: var(--font-voice); font-weight: 400; font-size: 17px; margin: 0 0 4px; color: var(--text-primary); }
-  .toc-block ol, .toc-block ul { font-size: 14px; line-height: 1.7; color: var(--text-secondary); margin: 0; padding-left: 1.25rem; }
-  .toc-block li { margin-bottom: 4px; }
-  .toc-figure { display: block; margin: 10px 0 4px; border: 0.5px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; background: #fff; }
-  .toc-figure img { display: block; width: 100%; height: auto; }
-  .toc-caption { font-size: 12px; color: var(--text-muted); margin: 0 0 6px; }
-  .toc-status { font-size: 12.5px; color: var(--text-muted); margin: 16px 0 0; }
-</style>
-<script src="nav.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 <script data-goatcounter="https://howtoreachjkelly.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
-<div class="wrap">
-  <nav class="site-nav">
+<header class="site-header s-peach">
+  <div class="inner">
     <a class="brand" href="index.html">James Kelly</a>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-links">
-      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links">
+      <span>Menu</span>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
-    <div class="links" id="site-links">
+    <nav class="site-links" id="site-links" aria-label="Main">
       <a href="about.html">About</a>
       <a href="ai-safety.html">Biosecurity &amp; AI Safety</a>
-      <a href="projects.html" class="active">Projects</a>
+      <a href="projects.html" aria-current="page">Projects</a>
       <a href="work.html">Experience</a>
       <a href="writing.html">Writing</a>
       <a href="contact.html">Contact</a>
       <a href="https://howtoreachjkelly.substack.com" target="_blank" rel="noopener">Substack</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="page-head s-peach">
+  <div class="inner"><h1>Projects</h1></div>
+</section>
+
+<section class="project s-navy" id="shared-air-check">
+  <div class="inner">
+    <div class="project-top">
+      <svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="240" fill="#ffece3"/><rect y="206" width="400" height="34" fill="#3049c6"/><rect x="26" y="30" width="78" height="86" fill="#fdfeff"/><rect x="33" y="37" width="64" height="72" fill="#ffd9c7"/><path d="M65 37v72M33 73h64" stroke="#fdfeff" stroke-width="5"/><rect x="136" y="30" width="160" height="88" rx="4" fill="#14206b"/><path d="M156 58h72M156 76h112M156 94h50" stroke="#ffece3" stroke-width="5" stroke-linecap="round"/><g transform="translate(322 0)"><path d="M-10.799999999999999 135.2V210M10.799999999999999 135.2V210" stroke="#14206b" stroke-width="13.2"/></g><g transform="translate(322 92) scale(1.2)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#ff7f66"/><circle cx="0" cy="-5" r="12" fill="#7a4a33"/></g><g transform="translate(62 146) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#3049c6"/><circle cx="0" cy="-5" r="12" fill="#f0c3a0"/></g><rect x="30" y="176" width="64" height="9" rx="3" fill="#ff7f66"/><path d="M38 185v28M86 185v28" stroke="#14206b" stroke-width="5"/><g transform="translate(142 146) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#ffb8a4"/><circle cx="0" cy="-5" r="12" fill="#4f2f22"/></g><rect x="110" y="176" width="64" height="9" rx="3" fill="#ff7f66"/><path d="M118 185v28M166 185v28" stroke="#14206b" stroke-width="5"/><g transform="translate(222 146) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#14206b"/><circle cx="0" cy="-5" r="12" fill="#d99f78"/></g><rect x="190" y="176" width="64" height="9" rx="3" fill="#ff7f66"/><path d="M198 185v28M246 185v28" stroke="#14206b" stroke-width="5"/><g transform="translate(352 152)"><rect x="0" y="0" width="34" height="52" rx="8" fill="#fdfeff"/><path d="M8 14h18M8 21h18M8 28h18" stroke="#46508a" stroke-width="2.5"/><circle cx="17" cy="41" r="4" fill="#ff7f66"/></g></svg>
+      <div class="stack">
+        <p class="small"><strong>Talk ready for test events</strong></p>
+        <h2>Shared Air Check</h2>
+        <p class="lead">A volunteer-run, nonpartisan community talk on the air we share indoors. Every talk ends with a two-step ask: request your school or workplace's air quality plan, then start a clean-air pilot in one room.</p>
+        <a class="btn" href="SAC/index.html" target="_blank" rel="noopener">View the Shared Air Check site</a>
+      </div>
     </div>
-  </nav>
-
-  <header class="page-head">
-    <h1>Projects</h1>
-  </header>
-
-  <div class="chips" id="chips">
-    <button class="chip active" data-filter="all">All</button>
-    <button class="chip" data-filter="org">Organizational</button>
-    <button class="chip" data-filter="operational">Operational</button>
-    <button class="chip" data-filter="tech">Technical</button>
-    <button class="chip" data-filter="media">Media</button>
+    <details class="fold" data-case>
+      <summary>Read the case study</summary>
+      <div class="case">
+        <div class="case-cols">
+          <div><h4>Situation</h4><p>We spend about 90% of our time indoors, yet the air in shared rooms (classrooms, libraries, offices, community centers) is rarely measured or cleaned. Proven, low-cost fixes exist, and cleaner indoor air means fewer sick days, clearer thinking and readiness for the next outbreak. Most people have never heard it put that way: pandemic defense still reads as masks and mandates, some of the most polarized topics in American life. In November 2026, AI Reality Check showed that volunteers can deliver one shared talk in dozens of cities in a single weekend.</p></div>
+          <div><h4>Challenge</h4><p>Awareness alone rarely changes anything: education seldom shifts behavior without a concrete local ask. Post-COVID fatigue is high, and anything that sounds partisan loses half the room. The talk also has to stay inside the evidence: filtration works now, while far-UVC still needs field data.</p></div>
+          <div><h4>Solution</h4><p>One standard 25-minute talk, delivered by trained volunteers at schools, libraries, workplaces and community centers, with a full presenter deck and speaker notes. Every talk ends with a two-step ask: request the indoor air quality plan, then run a one-room pilot. For the pilot: measure with a CO2 monitor for two to four weeks, fix with a store-bought HEPA purifier, and share the before-and-after numbers, for about $200-$350 per room. In Los Angeles the local hook is simple: LAUSD's Know Your Air network already measures outdoor air near every school, so why not the air inside?</p></div>
+        </div>
+        <h3>Theory of change</h3>
+        <a class="chart" href="img/toc-shared-air-check.png" target="_blank" rel="noopener"><img src="img/toc-shared-air-check.png" alt="Shared Air Check theory of change flowchart: activities, outputs, outcomes, impact and riskiest assumptions" loading="lazy"></a>
+        <p class="small">Click to open the full-size chart.</p>
+        <div class="case-cols">
+          <div><h4>Goal</h4><p>Clean indoor air is treated like clean water: every room people share is measured and cleaned, so people get sick less, think more clearly, and are ready for the next pandemic.</p></div>
+          <div><h4>My role</h4><p>Designing the campaign and running the operation: the talk and presenter materials, the volunteer network, and the pilot kit.</p></div>
+          <div><h4>Outcome chain</h4>
+            <ol>
+              <li>The talk is fact-checked, reviewed by people in the field, and tested with audiences across the political spectrum. Volunteer presenters are recruited and trained.</li>
+              <li>Talks run at national scale through local hosts, and attendees leave able to explain why shared air matters and what works.</li>
+              <li>Attendees ask their school or workplace for its air quality plan, room owners start one-room pilots and share their before-and-after data, and clean indoor air becomes an expected standard in shared spaces.</li>
+            </ol>
+          </div>
+          <div><h4>Assumptions I'm testing first</h4>
+            <ul>
+              <li>Awareness turns into action: a talk only matters if attendees act on it. Test: at least 15% ask their school or workplace for its air quality plan within 30 days. Stretch: 25% or more sign up for a pilot.</li>
+              <li>The frame survives polarization: credibility has to hold across political lean. Test: test events with audiences of different leanings.</li>
+              <li>Claims stay inside the evidence: filtration leads, and far-UVC is presented as the next phase, not the ask.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
   </div>
+</section>
 
-  <p class="section-label">Biosecurity and AI safety</p>
-  <div class="grid" id="gridPivot"></div>
-
-  <p class="section-label">Builds and explorations</p>
-  <div class="grid" id="grid"></div>
-</div>
-
-<div class="logo-footer">
-  <picture>
-    <source srcset="img/zentropic-logo-dark-mode.png" media="(prefers-color-scheme: dark)">
-    <img src="img/zentropic-logo-light-mode.png" alt="Zentropic">
-  </picture>
-</div>
-
-<div class="overlay" id="overlay" role="presentation">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <button class="close-btn" id="closeBtn" aria-label="Close">&#10005;</button>
-    <div class="tags" id="modalTags"></div>
-    <h2 id="modal-title"></h2>
-    <div class="media" id="modalMedia"></div>
-    <p class="scs-label">Situation</p>
-    <p class="scs-text" id="modalSituation"></p>
-    <p class="scs-label">Challenge</p>
-    <p class="scs-text" id="modalChallenge"></p>
-    <p class="scs-label">Solution</p>
-    <p class="scs-text" id="modalSolution"></p>
-    <div id="modalToc"></div>
-    <p id="modalLink" style="margin: 14px 0 0;"></p>
+<section class="project s-blue" id="la28-clean-air">
+  <div class="inner">
+    <div class="project-top">
+      <svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="240" fill="#ffb8a4"/><rect y="206" width="400" height="34" fill="#14206b"/><path d="M0 0h400v52H0z" fill="#3049c6"/><path d="M0 52l25 20 25-20 25 20 25-20 25 20 25-20 25 20 25-20 25 20 25-20 25 20 25-20 25 20 25-20 25 20 25-20z" fill="#fdfeff"/><rect x="24" y="112" width="70" height="92" rx="5" fill="#fdfeff"/><path d="M59 112v92" stroke="#14206b" stroke-width="3"/><circle cx="51" cy="158" r="3.5" fill="#14206b"/><circle cx="67" cy="158" r="3.5" fill="#14206b"/><rect x="128" y="176" width="190" height="12" rx="4" fill="#fdfeff"/><path d="M144 188v24M302 188v24" stroke="#fdfeff" stroke-width="7"/><g transform="translate(166 132) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#ffd9c7"/><circle cx="0" cy="-5" r="12" fill="#4f2f22"/></g><g transform="translate(222 132) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#3049c6"/><circle cx="0" cy="-5" r="12" fill="#7a4a33"/></g><g transform="translate(278 132) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#fdfeff"/><circle cx="0" cy="-5" r="12" fill="#a86a48"/></g><circle cx="116" cy="198" r="13" fill="#ff7f66"/><path d="M103 198h26M116 185v26" stroke="#14206b" stroke-width="2"/><g transform="translate(344 154)"><rect x="0" y="0" width="34" height="52" rx="8" fill="#fdfeff"/><path d="M8 14h18M8 21h18M8 28h18" stroke="#46508a" stroke-width="2.5"/><circle cx="17" cy="41" r="4" fill="#ff7f66"/></g></svg>
+      <div class="stack">
+        <p class="small"><strong>In discovery</strong></p>
+        <h2>Clean air for LA28</h2>
+        <p class="lead">Using the 2028 Games to deliver clean indoor air at scale, prove what works, and leave it behind for Los Angeles.</p>
+        <a class="btn" href="LA28/index.html" target="_blank" rel="noopener">View the LA28 clean air proposal</a>
+      </div>
+    </div>
+    <details class="fold" data-case>
+      <summary>Read the case study</summary>
+      <div class="case">
+        <div class="case-cols">
+          <div><h4>Situation</h4><p>The tools that clean indoor air already exist: portable HEPA filtration, CO2 monitoring, better HVAC filters, and far-UVC. ASHRAE 241 now gives buildings a clean-air standard to meet. They protect against wildfire smoke and everyday illness as well as the next pandemic. What the field lacks is large, visible deployments in occupied spaces, with data showing how well they work in practice.</p></div>
+          <div><h4>Challenge</h4><p>The LA 2028 Olympic and Paralympic Games will pack athletes, workers, volunteers and media into indoor spaces for weeks. Los Angeles has major public commitments on outdoor air, and LAUSD's Know Your Air network tracks outdoor pollution near every school, but nothing measures air or ventilation indoors. I haven't found anyone who owns clean indoor air in the non-competition spaces where people work, eat and sleep; confirming that is part of discovery. Without an outside driver, the likely result is no systematic clean-air layer at all.</p></div>
+          <div><h4>Solution</h4><p>A three-layer program, paid for by outside funders. The operational core puts low-construction measures (portable HEPA filtration, CO2 monitoring, MERV-13 filters where HVAC allows, and ventilation checks) into priority Games spaces, verified against ASHRAE 241-aligned targets. Afterward the equipment moves to permanent community spaces: schools without filtration, cooling centers, transit and housing. Two optional layers build the evidence base: a pilot layer that tests emerging technology such as upper-room germicidal UV (GUV), far-UVC and indoor air sensors, and an evaluation layer that measures real-world performance. The Games' many near-identical spaces suit that kind of study.</p></div>
+        </div>
+        <h3>Theory of change</h3>
+        <a class="chart" href="img/toc-la28.png" target="_blank" rel="noopener"><img src="img/toc-la28.png" alt="LA28 clean air theory of change flowchart: activities, short-, medium- and long-term outcomes, and impact" loading="lazy"></a>
+        <p class="small">Click to open the full-size chart.</p>
+        <div class="case-cols">
+          <div><h4>Goal</h4><p>Priority indoor spaces at the LA28 Games, and a set of permanent LA community spaces, meet verified clean-air targets aligned with ASHRAE 241, with published results that make the model repeatable for other cities and events.</p></div>
+          <div><h4>My role</h4><p>Convening the partners, writing the proposal and budget, running the baseline survey and the venue spec, and managing delivery through vendor partners. This is the same work I did when deploying regulated, occupied buildings at Cassette.</p></div>
+          <div><h4>Outcome chain</h4>
+            <ol>
+              <li>A cleantech partner and the local health authority co-own the initiative, and a research partner and funder commit to the evaluation.</li>
+              <li>Funding is committed, venue operators write clean-air measures into their operations plans, and post-Games owners agree to take on the equipment.</li>
+              <li>Priority Games spaces run at verified targets during the Games, trained staff keep the equipment running afterward in schools, cooling centers, transit and housing, and the evaluation is published.</li>
+            </ol>
+          </div>
+          <div><h4>Assumptions I'm testing first</h4>
+            <ul>
+              <li>The local health authority will co-own a program that adds no cost to its budget, and has the standing to bring venue operators along.</li>
+              <li>Athlete health and performance will motivate funding.</li>
+              <li>Filtering indoor air helps athletes perform. I haven't found a study that tests this directly, so the evidence still has to be built.</li>
+              <li>Upper-room GUV can be designed and certified safe for Games spaces.</li>
+              <li>Philanthropy will fund equipment and evaluation on a timeline of about 20 months.</li>
+              <li>Venue operations will accept equipment and access this late in planning.</li>
+              <li>A post-Games owner will pay for filters and maintenance, so the equipment stays in service.</li>
+            </ul>
+          </div>
+          <div><h4>What would change my mind</h4><p>If someone already owns clean indoor air in Games spaces, my counterfactual impact drops and I'd support their effort rather than run a parallel one. If the local health authority won't co-own it, the project stops.</p></div>
+          <div><h4>Status</h4><p>Discovery, with go/no-go checks at the end of January, March and June 2027. December 2026: first conversations with clean-air funders and an LA climate-tech incubator. Target milestones: funding committed by Q2 2027, a clean-air spec in venue operations plans by Q4 2027, the Games in July-August 2028, and an evaluation preprint in mid-2029.</p></div>
+        </div>
+      </div>
+    </details>
   </div>
-</div>
+</section>
 
-<script>
-// ---- Case study data ----
-// "media" is a placeholder. Replace with: { type: "image", src: "/images/your-photo.jpg", alt: "..." }
-// once real photos or diagrams are ready.
-const TAG_LABELS = {
-  org: "Organizational", operational: "Operational", tech: "Technical", media: "Media"
-};
+<section class="project s-peach" id="governance-hub">
+  <div class="inner">
+    <div class="project-top">
+      <svg class="scene" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="240" fill="#f4f8ff"/><rect y="206" width="400" height="34" fill="#3049c6"/><rect x="30" y="26" width="212" height="104" rx="5" fill="#ffd9c7"/><rect x="46" y="40" width="52" height="76" rx="3" fill="#fdfeff"/><path d="M54 54h34M54 64h26" stroke="#14206b" stroke-width="4"/><rect x="54" y="76" width="30" height="7" fill="#ff7f66"/><rect x="54" y="88" width="18" height="7" fill="#3049c6"/><rect x="54" y="100" width="34" height="7" fill="#14206b"/><rect x="110" y="40" width="52" height="76" rx="3" fill="#fdfeff"/><path d="M118 54h34M118 64h26" stroke="#14206b" stroke-width="4"/><rect x="118" y="76" width="20" height="7" fill="#ff7f66"/><rect x="118" y="88" width="34" height="7" fill="#3049c6"/><rect x="118" y="100" width="12" height="7" fill="#14206b"/><rect x="174" y="40" width="52" height="76" rx="3" fill="#fdfeff"/><path d="M182 54h34M182 64h26" stroke="#14206b" stroke-width="4"/><rect x="182" y="76" width="34" height="7" fill="#ff7f66"/><rect x="182" y="88" width="28" height="7" fill="#3049c6"/><rect x="182" y="100" width="24" height="7" fill="#14206b"/><path d="M320 26v30" stroke="#14206b" stroke-width="4"/><path d="M290 78a30 24 0 0 1 60 0z" fill="#ff7f66"/><g transform="translate(118 144) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#14206b"/><circle cx="0" cy="-5" r="12" fill="#d99f78"/></g><g transform="translate(206 144) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#ff7f66"/><circle cx="0" cy="-5" r="12" fill="#7a4a33"/></g><g transform="translate(294 144) scale(1)"><path d="M-17 46v-20a17 17 0 0 1 34 0v20z" fill="#3049c6"/><circle cx="0" cy="-5" r="12" fill="#f0c3a0"/></g><rect x="72" y="178" width="270" height="12" rx="5" fill="#14206b"/><path d="M98 190v24M316 190v24" stroke="#14206b" stroke-width="7"/></svg>
+      <div class="stack">
+        <p class="small"><strong>Concept and scoping</strong></p>
+        <h2>Governance Hub</h2>
+        <p class="lead">A public clearinghouse where AI governance proposals are filed, compared side by side, and scored against a published rubric.</p>
+      </div>
+    </div>
+    <details class="fold" data-case>
+      <summary>Read the case study</summary>
+      <div class="case">
+        <div class="case-cols">
+          <div><h4>Situation</h4><p>Frontier AI governance proposals now come from think tanks, academics, labs, governments and informal posts, with no common format or standard of evaluation. Many proposed structures rest on analogy (a "FINRA for AI") rather than evidence. Existing trackers, such as CSET's AGORA, cover laws and official documents, not the proposals competing to become them.</p></div>
+          <div><h4>Challenge</h4><p>A staffer weighing governance options can't easily compare proposals on the same terms. Authors get little structured feedback on whether their ideas are specific, enforceable or verifiable. The result is a field that produces more proposals than it can evaluate.</p></div>
+          <div><h4>Solution</h4><p>A maintained public hub. Proposals are coded on a common schema: what mechanism, which institution, which risks. They are then scored on dimensions such as specificity, enforceability, verifiability and feasibility. The rubric is published and reviewed by people from across policy camps, and authors can submit proposals and respond to their scores.</p></div>
+        </div>
+        <h3>Theory of change</h3>
+        <a class="chart" href="img/toc-governance-hub.png" target="_blank" rel="noopener"><img src="img/toc-governance-hub.png" alt="Governance Hub theory of change flowchart: activities, short-, medium- and long-term outcomes, goal and riskiest assumptions" loading="lazy"></a>
+        <p class="small">Click to open the full-size chart.</p>
+        <div class="case-cols">
+          <div><h4>Goal</h4><p>Frontier AI governance proposals are filed in one public, maintained hub and scored against a credible rubric. Decision-makers use the comparisons, and authors write sharper proposals as a result.</p></div>
+          <div><h4>My role</h4><p>Program builder and operator: running the scoping conversations, standing up the coding operation and review board, and finding a long-term host. The rubric's authority comes from its cross-camp reviewers, not from me.</p></div>
+          <div><h4>Outcome chain</h4>
+            <ol>
+              <li>Conversations with existing trackers and target users confirm the gap, and the schema and rubric are piloted with measured agreement between independent coders.</li>
+              <li>The rubric is seen as fair across policy camps, coverage is complete enough to be the default reference, and authors submit and respond.</li>
+              <li>A host institution maintains the hub with recurring funding, and decision-makers cite its comparisons.</li>
+            </ol>
+          </div>
+          <div><h4>Assumptions I'm testing first</h4>
+            <ul>
+              <li>Decision-makers and their staff will use an outside comparison hub rather than relying on trusted advisors.</li>
+              <li>A scoring rubric can be built that people across policy camps accept as fair.</li>
+              <li>No existing group is about to build this.</li>
+            </ul>
+          </div>
+          <div><h4>What would change my mind</h4><p>If an existing tracker plans to add proposals, I'd partner with it rather than build a competitor. If user interviews show staff won't use outside comparisons, the hub doesn't get built.</p></div>
+          <div><h4>Status</h4><p>Concept and scoping. First conversations planned for winter 2026-27.</p></div>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
 
-const CASE_STUDIES = [
-  {
-    slug: "airtable-hiring-workflow-tutorial",
-    title: "Building an enterprise hiring workflow in Airtable",
-    tags: ["org", "operational", "tech"],
-    summary: "A full build manual for a requisition-to-offer hiring pipeline in Airtable \u2014 tables, automations, and a real approval chain, built without code.",
-    situation: "Wanted to demonstrate building a real enterprise-grade hiring workflow using only no-code tools, not custom software.",
-    challenge: "Most Airtable guides stop at a single table \u2014 there wasn't a clear walkthrough of a full multi-table system with automations and a genuine sequential approval chain.",
-    solution: "Wrote a complete build manual covering all 8 tables, the automation logic, and the hardest part \u2014 a true multi-step approval chain \u2014 as a teaching artifact.",
-    links: [
-      { url: "airtable-hiring-workflow-tutorialv2.html", label: "View the tutorial" },
-      { url: "https://airtable.com/appNpvKWT79JxFkiM/pagu3ZRva85dxQxxO", label: "View the live demo" }
-    ],
-    media: { type: "image", src: "img/airtable_preview.png", alt: "Media library" }
-  },
-  {
-    slug: "shared-air-check",
-    group: "pivot",
-    title: "Shared Air Check",
-    tags: ["media", "org"],
-    summary: "A volunteer-run, nonpartisan community talk on the air we share indoors. Every talk ends with a two-step ask: request your school or workplace's air quality plan, then start a clean-air pilot in one room.",
-    situation: "We spend about 90% of our time indoors, yet the air in shared rooms (classrooms, libraries, offices, community centers) is rarely measured or cleaned. Proven, low-cost fixes exist, and cleaner indoor air means fewer sick days, clearer thinking and readiness for the next outbreak. Most people have never heard it put that way: pandemic defense still reads as masks and mandates, some of the most polarized topics in American life. In November 2026, AI Reality Check showed that volunteers can deliver one shared talk in dozens of cities in a single weekend.",
-    challenge: "Awareness alone rarely changes anything: education seldom shifts behavior without a concrete local ask. Post-COVID fatigue is high, and anything that sounds partisan loses half the room. The talk also has to stay inside the evidence: filtration works now, while far-UVC still needs field data.",
-    solution: "One standard 25-minute talk, delivered by trained volunteers at schools, libraries, workplaces and community centers, with a full presenter deck and speaker notes. Every talk ends with a two-step ask: request the indoor air quality plan, then run a one-room pilot. For the pilot: measure with a CO2 monitor for two to four weeks, fix with a store-bought HEPA purifier, and share the before-and-after numbers, for about $200-$350 per room. In Los Angeles the local hook is simple: LAUSD's Know Your Air network already measures outdoor air near every school, so why not the air inside?",
-    link: { url: "SAC/index.html", label: "View the Shared Air Check site" },
-    tocImage: { src: "img/toc-shared-air-check.png", alt: "Shared Air Check theory of change flowchart: activities, outputs, outcomes, impact and riskiest assumptions" },
-    toc: {
-      goal: "Clean indoor air is treated like clean water: every room people share is measured and cleaned, so people get sick less, think more clearly, and are ready for the next pandemic.",
-      chain: ["The talk is fact-checked, reviewed by people in the field, and tested with audiences across the political spectrum. Volunteer presenters are recruited and trained.", "Talks run at national scale through local hosts, and attendees leave able to explain why shared air matters and what works.", "Attendees ask their school or workplace for its air quality plan, room owners start one-room pilots and share their before-and-after data, and clean indoor air becomes an expected standard in shared spaces."],
-      role: "Designing the campaign and running the operation: the talk and presenter materials, the volunteer network, and the pilot kit.",
-      assumptions: ["Awareness turns into action: a talk only matters if attendees act on it. Test: at least 15% ask their school or workplace for its air quality plan within 30 days. Stretch: 25% or more sign up for a pilot.", "The frame survives polarization: credibility has to hold across political lean. Test: test events with audiences of different leanings.", "Claims stay inside the evidence: filtration leads, and far-UVC is presented as the next phase, not the ask."]
-    }
-  },
-  {
-    slug: "la28-clean-air",
-    group: "pivot",
-    title: "Clean air for LA28",
-    tags: ["operational"],
-    summary: "Using the 2028 Games to deliver clean indoor air at scale, prove what works, and leave it behind for Los Angeles.",
-    situation: "The tools that clean indoor air already exist: portable HEPA filtration, CO2 monitoring, better HVAC filters, and far-UVC. ASHRAE 241 now gives buildings a clean-air standard to meet. They protect against wildfire smoke and everyday illness as well as the next pandemic. What the field lacks is large, visible deployments in occupied spaces, with data showing how well they work in practice.",
-    challenge: "The LA 2028 Olympic and Paralympic Games will pack athletes, workers, volunteers and media into indoor spaces for weeks. Los Angeles has major public commitments on outdoor air, and LAUSD's Know Your Air network tracks outdoor pollution near every school, but nothing measures air or ventilation indoors. I haven't found anyone who owns clean indoor air in the non-competition spaces where people work, eat and sleep; confirming that is part of discovery. Without an outside driver, the likely result is no systematic clean-air layer at all.",
-    solution: "A three-layer program, paid for by outside funders. The operational core puts low-construction measures (portable HEPA filtration, CO2 monitoring, MERV-13 filters where HVAC allows, and ventilation checks) into priority Games spaces, verified against ASHRAE 241-aligned targets. Afterward the equipment moves to permanent community spaces: schools without filtration, cooling centers, transit and housing. Two optional layers build the evidence base: a pilot layer that tests emerging technology such as upper-room germicidal UV (GUV), far-UVC and indoor air sensors, and an evaluation layer that measures real-world performance. The Games' many near-identical spaces suit that kind of study.",
-    link: { url: "LA28/index.html", label: "View the LA28 clean air proposal" },
-    tocImage: { src: "img/toc-la28.png", alt: "LA28 clean air theory of change flowchart: activities, short-, medium- and long-term outcomes, and impact" },
-    toc: {
-      goal: "Priority indoor spaces at the LA28 Games, and a set of permanent LA community spaces, meet verified clean-air targets aligned with ASHRAE 241, with published results that make the model repeatable for other cities and events.",
-      chain: [
-        "A cleantech partner and the local health authority co-own the initiative, and a research partner and funder commit to the evaluation.",
-        "Funding is committed, venue operators write clean-air measures into their operations plans, and post-Games owners agree to take on the equipment.",
-        "Priority Games spaces run at verified targets during the Games, trained staff keep the equipment running afterward in schools, cooling centers, transit and housing, and the evaluation is published."
-      ],
-      role: "Convening the partners, writing the proposal and budget, running the baseline survey and the venue spec, and managing delivery through vendor partners. This is the same work I did when deploying regulated, occupied buildings at Cassette.",
-      assumptions: [
-        "The local health authority will co-own a program that adds no cost to its budget, and has the standing to bring venue operators along.",
-        "Athlete health and performance will motivate funding.",
-        "Filtering indoor air helps athletes perform. I haven't found a study that tests this directly, so the evidence still has to be built.",
-        "Upper-room GUV can be designed and certified safe for Games spaces.",
-        "Philanthropy will fund equipment and evaluation on a timeline of about 20 months.",
-        "Venue operations will accept equipment and access this late in planning.",
-        "A post-Games owner will pay for filters and maintenance, so the equipment stays in service."
-      ],
-      change: "If someone already owns clean indoor air in Games spaces, my counterfactual impact drops and I'd support their effort rather than run a parallel one. If the local health authority won't co-own it, the project stops.",
-      status: "Discovery, with go/no-go checks at the end of January, March and June 2027. December 2026: first conversations with clean-air funders and an LA climate-tech incubator. Target milestones: funding committed by Q2 2027, a clean-air spec in venue operations plans by Q4 2027, the Games in July-August 2028, and an evaluation preprint in mid-2029."
-    }
-  },
-  {
-    slug: "governance-hub",
-    group: "pivot",
-    title: "Governance Hub",
-    tags: ["org"],
-    summary: "A public clearinghouse where AI governance proposals are filed, compared side by side, and scored against a published rubric.",
-    situation: "Frontier AI governance proposals now come from think tanks, academics, labs, governments and informal posts, with no common format or standard of evaluation. Many proposed structures rest on analogy (a \"FINRA for AI\") rather than evidence. Existing trackers, such as CSET's AGORA, cover laws and official documents, not the proposals competing to become them.",
-    challenge: "A staffer weighing governance options can't easily compare proposals on the same terms. Authors get little structured feedback on whether their ideas are specific, enforceable or verifiable. The result is a field that produces more proposals than it can evaluate.",
-    solution: "A maintained public hub. Proposals are coded on a common schema: what mechanism, which institution, which risks. They are then scored on dimensions such as specificity, enforceability, verifiability and feasibility. The rubric is published and reviewed by people from across policy camps, and authors can submit proposals and respond to their scores.",
-    tocImage: { src: "img/toc-governance-hub.png", alt: "Governance Hub theory of change flowchart: activities, short-, medium- and long-term outcomes, goal and riskiest assumptions" },
-    toc: {
-      goal: "Frontier AI governance proposals are filed in one public, maintained hub and scored against a credible rubric. Decision-makers use the comparisons, and authors write sharper proposals as a result.",
-      chain: [
-        "Conversations with existing trackers and target users confirm the gap, and the schema and rubric are piloted with measured agreement between independent coders.",
-        "The rubric is seen as fair across policy camps, coverage is complete enough to be the default reference, and authors submit and respond.",
-        "A host institution maintains the hub with recurring funding, and decision-makers cite its comparisons."
-      ],
-      role: "Program builder and operator: running the scoping conversations, standing up the coding operation and review board, and finding a long-term host. The rubric's authority comes from its cross-camp reviewers, not from me.",
-      assumptions: [
-        "Decision-makers and their staff will use an outside comparison hub rather than relying on trusted advisors.",
-        "A scoring rubric can be built that people across policy camps accept as fair.",
-        "No existing group is about to build this."
-      ],
-      change: "If an existing tracker plans to add proposals, I'd partner with it rather than build a competitor. If user interviews show staff won't use outside comparisons, the hub doesn't get built.",
-      status: "Concept and scoping. First conversations planned for winter 2026-27."
-    }
-  },
-  {
-    slug: "ai-video-production-upskilling",
-    title: "AI video production upskilling",
-    tags: ["media"],
-    summary: "A self-directed course built to figure out which AI-enabled video production tools are actually worth learning.",
-    situation: "Need to learn the most AI-enabled, commonly used tools in video production to keep up with current practitioner knowledge.",
-    challenge: "There are dozens of tools on the market, and no clear way to tell which are genuinely relevant versus a waste of time.",
-    solution: "Worked with Claude to create a guided three-day course.",
-    link: { url: "ai_video_course.html", label: "View the course" },
-    media: { type: "image", src: "img/videocourse.png", alt: "Media library" }
-  },
-  {
-    slug: "media-library",
-    title: "Media library",
-    tags: ["media"],
-    summary: "Finding a cost-effective, user-friendly way to host years of music and video from produced and engineered performances.",
-    situation: "Need somewhere to host all the music and video from every performance I've produced and engineered.",
-    challenge: "A wide range of hosting options exist, but not all of them are cost-effective or user-friendly.",
-    solution: "TBD.",
-    links: [
-      { url: "media-library-tutorial.html", label: "View the tutorial" },
-      { url: "medialibrary/library.html", label: "View the live library" }
-    ],
-    media: { type: "image", src: "img/medialib.png", alt: "Media library" }
-  }
-];
+<section class="band s-paper">
+  <div class="inner stack-lg">
+    <h2>Builds and explorations</h2>
+    <div class="cols-3">
+      <article class="card" id="airtable-hiring-workflow-tutorial">
+        <div class="shot peek s-blush"><img src="img/airtable_preview.png" alt="Airtable hiring pipeline dashboard" loading="lazy"></div>
+        <p class="small soft">Organizational · Operational · Technical</p>
+        <h3>Building an enterprise hiring workflow in Airtable</h3>
+        <p>A full build manual for a requisition-to-offer hiring pipeline in Airtable - tables, automations, and a real approval chain, built without code.</p>
+        <p class="row"><a class="text-link" href="airtable-hiring-workflow-tutorialv2.html" target="_blank" rel="noopener">View the tutorial</a> <a class="text-link" href="https://airtable.com/appNpvKWT79JxFkiM/pagu3ZRva85dxQxxO" target="_blank" rel="noopener">View the live demo</a></p>
+        <details data-case>
+          <summary><span class="more">Read more</span></summary>
+          <div class="case-text">
+            <div><h4>Situation</h4><p>Wanted to demonstrate building a real enterprise-grade hiring workflow using only no-code tools, not custom software.</p></div>
+            <div><h4>Challenge</h4><p>Most Airtable guides stop at a single table - there wasn't a clear walkthrough of a full multi-table system with automations and a genuine sequential approval chain.</p></div>
+            <div><h4>Solution</h4><p>Wrote a complete build manual covering all 8 tables, the automation logic, and the hardest part - a true multi-step approval chain - as a teaching artifact.</p></div>
+          </div>
+        </details>
+      </article>
+      <article class="card" id="ai-video-production-upskilling">
+        <div class="shot peek s-blush"><img src="img/videocourse.png" alt="AI video production course page" loading="lazy"></div>
+        <p class="small soft">Media</p>
+        <h3>AI video production upskilling</h3>
+        <p>A self-directed course built to figure out which AI-enabled video production tools are actually worth learning.</p>
+        <p class="row"><a class="text-link" href="ai_video_course.html" target="_blank" rel="noopener">View the course</a></p>
+        <details data-case>
+          <summary><span class="more">Read more</span></summary>
+          <div class="case-text">
+            <div><h4>Situation</h4><p>Need to learn the most AI-enabled, commonly used tools in video production to keep up with current practitioner knowledge.</p></div>
+            <div><h4>Challenge</h4><p>There are dozens of tools on the market, and no clear way to tell which are genuinely relevant versus a waste of time.</p></div>
+            <div><h4>Solution</h4><p>Worked with Claude to create a guided three-day course.</p></div>
+          </div>
+        </details>
+      </article>
+      <article class="card" id="media-library">
+        <div class="shot peek s-blush"><img src="img/medialib.png" alt="Media library page listing music sessions" loading="lazy"></div>
+        <p class="small soft">Media</p>
+        <h3>Media library</h3>
+        <p>Finding a cost-effective, user-friendly way to host years of music and video from produced and engineered performances.</p>
+        <p class="row"><a class="text-link" href="media-library-tutorial.html" target="_blank" rel="noopener">View the tutorial</a> <a class="text-link" href="medialibrary/library.html" target="_blank" rel="noopener">View the live library</a></p>
+        <details data-case>
+          <summary><span class="more">Read more</span></summary>
+          <div class="case-text">
+            <div><h4>Situation</h4><p>Need somewhere to host all the music and video from every performance I've produced and engineered.</p></div>
+            <div><h4>Challenge</h4><p>A wide range of hosting options exist, but not all of them are cost-effective or user-friendly.</p></div>
+            <div><h4>Solution</h4><p>TBD.</p></div>
+          </div>
+        </details>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
 
-// ---- Render cards ----
-const grid = document.getElementById("grid");
-const gridPivot = document.getElementById("gridPivot");
-CASE_STUDIES.forEach(cs => {
-  const card = document.createElement("button");
-  card.className = "card";
-  card.dataset.tags = cs.tags.join(" ");
-  card.dataset.slug = cs.slug;
-  const textHtml = `
-    <div class="tags">${cs.tags.map(t => `<span class="tag" style="background:var(--tag-${t}-bg);color:var(--tag-${t}-text)">${TAG_LABELS[t]}</span>`).join("")}</div>
-    <h3>${cs.title}</h3>
-    <p>${cs.summary}</p>
-  `;
-  const hasMedia = cs.media && cs.media.type === "image";
-  const thumbSrc = hasMedia ? cs.media.src : (cs.tocImage ? cs.tocImage.src : null);
-  if (thumbSrc) {
-    card.classList.add("has-thumb");
-    // Flowchart thumbnails are shown whole (contain) rather than cropped, so the diagram stays recognizable
-    const thumbClass = hasMedia ? "card-thumb" : "card-thumb card-thumb-diagram";
-    card.innerHTML = `<div class="card-text">${textHtml}</div><img class="${thumbClass}" src="${thumbSrc}" alt="" loading="lazy">`;
-  } else {
-    card.innerHTML = textHtml;
-  }
-  card.addEventListener("click", () => openCase(cs.slug, true));
-  (cs.group === "pivot" ? gridPivot : grid).appendChild(card);
-});
-
-// ---- Filtering ----
-document.querySelectorAll(".chip").forEach(chip => {
-  chip.addEventListener("click", () => {
-    document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
-    chip.classList.add("active");
-    const f = chip.dataset.filter;
-    document.querySelectorAll(".card").forEach(card => {
-      const tags = card.dataset.tags.split(" ");
-      card.style.display = (f === "all" || tags.includes(f)) ? "" : "none";
-    });
-  });
-});
-
-// ---- Modal + hash routing ----
-const overlay = document.getElementById("overlay");
-const modalTitle = document.getElementById("modal-title");
-const modalTags = document.getElementById("modalTags");
-const modalMedia = document.getElementById("modalMedia");
-const modalSituation = document.getElementById("modalSituation");
-const modalChallenge = document.getElementById("modalChallenge");
-const modalSolution = document.getElementById("modalSolution");
-const modalLink = document.getElementById("modalLink");
-const modalToc = document.getElementById("modalToc");
-
-function el(tag, cls, text) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (text) e.textContent = text;
-  return e;
-}
-
-function renderToc(toc, img) {
-  modalToc.innerHTML = "";
-  if (!toc) return;
-  const box = el("div", "toc-block");
-  box.appendChild(el("h3", "", "Theory of change"));
-  if (img) {
-    const a = el("a", "toc-figure");
-    a.href = img.src; a.target = "_blank"; a.rel = "noopener";
-    const i = el("img"); i.src = img.src; i.alt = img.alt; i.loading = "lazy";
-    a.appendChild(i);
-    box.appendChild(a);
-    box.appendChild(el("p", "toc-caption", "Click to open the full-size chart."));
-  }
-  box.appendChild(el("p", "scs-label", "Goal"));
-  box.appendChild(el("p", "scs-text", toc.goal));
-  box.appendChild(el("p", "scs-label", "Outcome chain"));
-  const ol = el("ol");
-  toc.chain.forEach(t => ol.appendChild(el("li", "", t)));
-  box.appendChild(ol);
-  box.appendChild(el("p", "scs-label", "My role"));
-  box.appendChild(el("p", "scs-text", toc.role));
-  box.appendChild(el("p", "scs-label", "Assumptions I'm testing first"));
-  const ul = el("ul");
-  toc.assumptions.forEach(t => ul.appendChild(el("li", "", t)));
-  box.appendChild(ul);
-  if (toc.change) {
-    box.appendChild(el("p", "scs-label", "What would change my mind"));
-    box.appendChild(el("p", "scs-text", toc.change));
-  }
-  if (toc.status) box.appendChild(el("p", "toc-status", "Status: " + toc.status));
-  modalToc.appendChild(box);
-}
-const closeBtn = document.getElementById("closeBtn");
-
-function openCase(slug, pushHash) {
-  const cs = CASE_STUDIES.find(c => c.slug === slug);
-  if (!cs) return;
-  modalTitle.textContent = cs.title;
-  modalTags.innerHTML = cs.tags.map(t => `<span class="tag" style="background:var(--tag-${t}-bg);color:var(--tag-${t}-text)">${TAG_LABELS[t]}</span>`).join("");
-  modalSituation.textContent = cs.situation;
-  modalChallenge.textContent = cs.challenge;
-  modalSolution.textContent = cs.solution;
-  renderToc(cs.toc, cs.tocImage);
-
-  if (cs.links && cs.links.length) {
-    modalLink.innerHTML = cs.links.map(l =>
-      `<a href="${l.url}" target="_blank" rel="noopener" style="font-size:13px; color:var(--text-accent); text-decoration:underline; margin-right:16px;">${l.label}</a>`
-    ).join("");
-  } else if (cs.link) {
-    modalLink.innerHTML = `<a href="${cs.link.url}" target="_blank" rel="noopener" style="font-size:13px; color:var(--text-accent); text-decoration:underline; margin-right:16px;">${cs.link.label}</a>`;
-  } else {
-    modalLink.innerHTML = "";
-  }
-
-  modalMedia.style.display = "";
-  if (cs.media && cs.media.type === "image") {
-    modalMedia.innerHTML = `<img src="${cs.media.src}" alt="${cs.media.alt || ""}">`;
-  } else if (cs.toc) {
-    modalMedia.innerHTML = "";
-    modalMedia.style.display = "none";
-  } else {
-    modalMedia.innerHTML = `<i class="ti ti-photo" style="font-size:26px;" aria-hidden="true"></i><span>Photo or diagram placeholder</span>`;
-  }
-
-  overlay.classList.add("open");
-  if (pushHash) {
-    history.pushState({ slug }, "", `#${slug}`);
-  }
-}
-
-function closeCase(clearHash) {
-  overlay.classList.remove("open");
-  if (clearHash && location.hash) {
-    history.pushState({}, "", location.pathname + location.search);
-  }
-}
-
-closeBtn.addEventListener("click", () => closeCase(true));
-overlay.addEventListener("click", (e) => { if (e.target === overlay) closeCase(true); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.classList.contains("open")) closeCase(true); });
-window.addEventListener("popstate", () => checkHash());
-
-function checkHash() {
-  const aliases = { "biosec-check": "shared-air-check" };
-  const raw = location.hash.replace("#", "");
-  const slug = aliases[raw] || raw;
-  if (slug && CASE_STUDIES.some(c => c.slug === slug)) {
-    openCase(slug, false);
-  } else {
-    overlay.classList.remove("open");
-  }
-}
-
-// Support direct links like projects.html#hatch-escapes on page load
-checkHash();
-</script>
+<footer class="site-footer s-navy">
+  <div class="inner">
+    <img src="img/zentropic-logo-dark-mode.png" alt="Zentropic" width="1041" height="270">
+    <p>James Kelly · Los Angeles, CA</p>
+  </div>
+</footer>
 
 </body>
 </html>

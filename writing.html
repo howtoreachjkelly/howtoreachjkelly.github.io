@@ -15,185 +15,84 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zentropic logo with the words Steady change">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css">
-<script src="nav.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 <script data-goatcounter="https://howtoreachjkelly.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
-<div class="wrap">
-  <nav class="site-nav">
+<header class="site-header s-blush">
+  <div class="inner">
     <a class="brand" href="index.html">James Kelly</a>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-links">
-      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links">
+      <span>Menu</span>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
-    <div class="links" id="site-links">
+    <nav class="site-links" id="site-links" aria-label="Main">
       <a href="about.html">About</a>
       <a href="ai-safety.html">Biosecurity &amp; AI Safety</a>
       <a href="projects.html">Projects</a>
       <a href="work.html">Experience</a>
-      <a href="writing.html" class="active">Writing</a>
+      <a href="writing.html" aria-current="page">Writing</a>
       <a href="contact.html">Contact</a>
       <a href="https://howtoreachjkelly.substack.com" target="_blank" rel="noopener">Substack</a>
-    </div>
-  </nav>
-
-  <header class="page-head">
-    <h1>Writing</h1>
-    <p>Operations, AI, and the job market — as it looks from the inside.</p>
-  </header>
-
-  <div class="chips" id="wchips">
-    <button class="chip active" data-filter="all">All</button>
-    <button class="chip" data-filter="aisafety">AI safety &amp; governance</button>
-    <button class="chip" data-filter="ops">Operations &amp; management</button>
-    <button class="chip" data-filter="jobs">Job search &amp; career</button>
-    <button class="chip" data-filter="personal">Personal</button>
+    </nav>
   </div>
+</header>
 
-  <div class="row-stack" id="wlist" style="padding-bottom: 2rem;">
-
-    <a class="wpost writing-item" href="https://howtoreachjkelly.substack.com/p/ive-been-enough-told-i-need-to-write" target="_blank" rel="noopener" data-tags="personal" style="text-decoration: none; color: inherit; display: block;">
-      <div class="writing-row">
-        <div>
-          <span class="pill-published">Published</span>
-          <p class="title">I've been told enough I need to write. . .</p>
-        </div>
-        <span class="tag-label">Personal</span>
-      </div>
-    </a>
-
-    <a class="wpost writing-item" href="https://howtoreachjkelly.substack.com/p/some-things-to-think-about-when-scaling" target="_blank" rel="noopener" data-tags="ops" style="text-decoration: none; color: inherit; display: block;">
-      <div class="writing-row">
-        <div>
-          <span class="pill-published">Published</span>
-          <p class="title">Some things to think about when scaling. . .</p>
-        </div>
-        <span class="tag-label">Operations &amp; management</span>
-      </div>
-    </a>
-
-    <a class="wpost writing-item" href="https://howtoreachjkelly.substack.com/p/leadershipping" target="_blank" rel="noopener" data-tags="ops jobs" style="text-decoration: none; color: inherit; display: block;">
-      <div class="writing-row">
-        <div>
-          <span class="pill-published">Published</span>
-          <p class="title">Managering</p>
-        </div>
-        <div class="tag-group">
-          <span class="tag-label">Operations &amp; management</span>
-          <span class="tag-label">Job search &amp; career</span>
-        </div>
-      </div>
-    </a>
-
-    <a class="wpost writing-item" href="https://howtoreachjkelly.substack.com/p/why-frodo-needed-a-publicist" target="_blank" rel="noopener" data-tags="aisafety" style="text-decoration: none; color: inherit; display: block;">
-      <div class="writing-row">
-        <div>
-          <span class="pill-published">Published</span>
-          <p class="title">Why Frodo needed a marketing team</p>
-        </div>
-        <span class="tag-label">AI safety &amp; governance</span>
-      </div>
-    </a>
-
-    <a class="wpost writing-item" href="https://howtoreachjkelly.substack.com/p/claude-is-ai-and-can-make-mistakes" target="_blank" rel="noopener" data-tags="aisafety" style="text-decoration: none; color: inherit; display: block;">
-      <div class="writing-row">
-        <div>
-          <span class="pill-published">Published</span>
-          <p class="title">Claude is AI and can make mistakes. Please double-check responses.</p>
-        </div>
-        <span class="tag-label">AI safety &amp; governance</span>
-      </div>
-    </a>
-
-    <a class="wpost writing-item" href="https://howtoreachjkelly.substack.com/p/recursive-enshittification" target="_blank" rel="noopener" data-tags="aisafety" style="text-decoration: none; color: inherit; display: block;">
-      <div class="writing-row">
-        <div>
-          <span class="pill-published">Published</span>
-          <p class="title">Recursive Enshittification</p>
-        </div>
-        <span class="tag-label">AI safety &amp; governance</span>
-      </div>
-    </a>
-
-    <a class="wpost writing-item" href="AI/govproposal.html" target="_blank" rel="noopener" data-tags="aisafety" style="text-decoration: none; color: inherit; display: block;">
-      <div class="writing-row">
-        <div>
-          <span class="pill-published">Published</span>
-          <p class="title">What AI Governance Needs to Survive the Intelligence Explosion</p>
-        </div>
-        <span class="tag-label">AI safety &amp; governance</span>
-      </div>
-    </a>
-
-    <a class="wpost writing-item" href="https://howtoreachjkelly.substack.com/p/pitching-into-the-vacuum-of-space" target="_blank" rel="noopener" data-tags="aisafety" style="text-decoration: none; color: inherit; display: block;">
-      <div class="writing-row">
-        <div>
-          <span class="pill-published">Published</span>
-          <p class="title">Pitching myself into the vacuum of space</p>
-        </div>
-        <span class="tag-label">AI safety &amp; governance</span>
-      </div>
-    </a>
-
-    <div class="wpost writing-item" data-tags="aisafety">
-      <div class="writing-row">
-        <div>
-          <span class="pill-progress">In progress</span>
-          <p class="title">Single Origin vs Blended</p>
-        </div>
-        <span class="tag-label">AI safety &amp; governance</span>
-      </div>
+<main>
+<section class="page-head s-blush">
+  <div class="inner">
+    <div class="title">
+      <h1>Writing</h1>
+      <p class="lead">Operations, AI, and the job market - as it looks from the inside.</p>
     </div>
-
-    <div class="wpost writing-item" data-tags="ops">
-      <div class="writing-row">
-        <div>
-          <span class="pill-progress">In progress</span>
-          <p class="title">How Operators Hire Operators</p>
-        </div>
-        <span class="tag-label">Operations &amp; management</span>
-      </div>
+    <div class="chips" id="wchips" role="group" aria-label="Filter">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" type="button" data-filter="aisafety" aria-pressed="false">AI safety &amp; governance</button>
+      <button class="chip" type="button" data-filter="ops" aria-pressed="false">Operations &amp; management</button>
+      <button class="chip" type="button" data-filter="jobs" aria-pressed="false">Job search &amp; career</button>
+      <button class="chip" type="button" data-filter="personal" aria-pressed="false">Personal</button>
     </div>
-
-    <div class="wpost writing-item" data-tags="jobs">
-      <div class="writing-row">
-        <div>
-          <span class="pill-progress">In progress</span>
-          <p class="title">What It's Like to Travel to the Future</p>
-        </div>
-        <span class="tag-label">Job search &amp; career</span>
-      </div>
-    </div>
-
   </div>
-</div>
+</section>
 
-<div class="logo-footer">
-  <picture>
-    <source srcset="img/zentropic-logo-dark-mode.png" media="(prefers-color-scheme: dark)">
-    <img src="img/zentropic-logo-light-mode.png" alt="Zentropic">
-  </picture>
-</div>
+<section class="band s-paper">
+  <div class="inner writing">
+    <div class="posts stack" data-group>
+      <h2>Published</h2>
+      <div>
+        <a class="post" href="https://howtoreachjkelly.substack.com/p/ive-been-enough-told-i-need-to-write" target="_blank" rel="noopener" data-tags="personal"><strong>I've been told enough I need to write. . .</strong> <span>Personal</span></a>
+        <a class="post" href="https://howtoreachjkelly.substack.com/p/some-things-to-think-about-when-scaling" target="_blank" rel="noopener" data-tags="ops"><strong>Some things to think about when scaling. . .</strong> <span>Operations &amp; management</span></a>
+        <a class="post" href="https://howtoreachjkelly.substack.com/p/leadershipping" target="_blank" rel="noopener" data-tags="ops jobs"><strong>Managering</strong> <span>Operations &amp; management · Job search &amp; career</span></a>
+        <a class="post" href="https://howtoreachjkelly.substack.com/p/why-frodo-needed-a-publicist" target="_blank" rel="noopener" data-tags="aisafety"><strong>Why Frodo needed a marketing team</strong> <span>AI safety &amp; governance</span></a>
+        <a class="post" href="https://howtoreachjkelly.substack.com/p/claude-is-ai-and-can-make-mistakes" target="_blank" rel="noopener" data-tags="aisafety"><strong>Claude is AI and can make mistakes. Please double-check responses.</strong> <span>AI safety &amp; governance</span></a>
+        <a class="post" href="https://howtoreachjkelly.substack.com/p/recursive-enshittification" target="_blank" rel="noopener" data-tags="aisafety"><strong>Recursive Enshittification</strong> <span>AI safety &amp; governance</span></a>
+        <a class="post" href="AI/govproposal.html" target="_blank" rel="noopener" data-tags="aisafety"><strong>What AI Governance Needs to Survive the Intelligence Explosion</strong> <span>AI safety &amp; governance</span></a>
+        <a class="post" href="https://howtoreachjkelly.substack.com/p/pitching-into-the-vacuum-of-space" target="_blank" rel="noopener" data-tags="aisafety"><strong>Pitching myself into the vacuum of space</strong> <span>AI safety &amp; governance</span></a>
+      </div>
+    </div>
+    <div class="drafts stack panel s-cobalt" data-group>
+      <h2>In progress</h2>
+      <div>
+        <div class="post" data-tags="aisafety"><strong>Single Origin vs Blended</strong> <span>AI safety &amp; governance</span></div>
+        <div class="post" data-tags="ops"><strong>How Operators Hire Operators</strong> <span>Operations &amp; management</span></div>
+        <div class="post" data-tags="jobs"><strong>What It's Like to Travel to the Future</strong> <span>Job search &amp; career</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
 
-<footer class="site-footer">
-  <div class="wrap">James Kelly · Los Angeles, CA</div>
+<footer class="site-footer s-navy">
+  <div class="inner">
+    <img src="img/zentropic-logo-dark-mode.png" alt="Zentropic" width="1041" height="270">
+    <p>James Kelly · Los Angeles, CA</p>
+  </div>
 </footer>
-
-<script>
-document.querySelectorAll('#wchips .chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('#wchips .chip').forEach(c => c.classList.remove('active'));
-    chip.classList.add('active');
-    const f = chip.dataset.filter;
-    document.querySelectorAll('.wpost').forEach(post => {
-      const tags = post.dataset.tags.split(' ');
-      post.style.display = (f === 'all' || tags.includes(f)) ? '' : 'none';
-    });
-  });
-});
-</script>
 
 </body>
 </html>

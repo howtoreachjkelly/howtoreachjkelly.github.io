@@ -4,104 +4,115 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About — James Kelly</title>
-<meta name="description" content="Twenty years of building the infrastructure behind other people's best work.">
+<meta name="description" content="Twenty years of building the infrastructure and operations behind great work.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="James Kelly">
 <meta property="og:title" content="About — James Kelly">
-<meta property="og:description" content="Twenty years of building the infrastructure behind other people's best work.">
+<meta property="og:description" content="Twenty years of building the infrastructure and operations behind great work.">
 <meta property="og:url" content="https://zentropic.co/about.html">
 <meta property="og:image" content="https://zentropic.co/img/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zentropic logo with the words Steady change">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
-<script src="nav.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 <script data-goatcounter="https://howtoreachjkelly.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
-<div class="wrap">
-  <nav class="site-nav">
+<header class="site-header s-navy">
+  <div class="inner">
     <a class="brand" href="index.html">James Kelly</a>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-links">
-      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links">
+      <span>Menu</span>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
-    <div class="links" id="site-links">
-      <a href="about.html" class="active">About</a>
+    <nav class="site-links" id="site-links" aria-label="Main">
+      <a href="about.html" aria-current="page">About</a>
       <a href="ai-safety.html">Biosecurity &amp; AI Safety</a>
       <a href="projects.html">Projects</a>
       <a href="work.html">Experience</a>
       <a href="writing.html">Writing</a>
       <a href="contact.html">Contact</a>
       <a href="https://howtoreachjkelly.substack.com" target="_blank" rel="noopener">Substack</a>
-    </div>
-  </nav>
-
-  <div class="about-header">
-    <div class="intro-text">
-      <p class="name-title">Twenty years of building the infrastructure behind other people's best work.</p>
-    </div>
-    <img class="profile-photo" src="img/about.webp" alt="James Kelly" width="120" height="150">
+    </nav>
   </div>
+</header>
 
-  <section class="block">
-    <p class="section-label">Where this started</p>
-    <p class="section-body">
-      Before the executive titles, I was a creator - a sound editor, music producer and engineer who spent thousands of hours on the floor at Skywalker Sound and Yahoo Music. That work taught me what pressure, craft, and quality actually feel like from inside a session, not from an org chart above it.
-    </p>
-    <p class="section-body">
-      I've since built studios and innovation labs for Verizon, navigated the MBA-level complexities of enterprise business operations, and co-founded two startups in live entertainment and regulated housing. Throughout this arc, I've managed the full spectrum of talent - creatives, engineers, finance, and business professionals - and learned how to build resilient organizations from the ground up.
-    </p>
-    <p class="section-body">
-      My leadership approach is defined by two principles: I balance a rigorous systems-thinking framework with a human instinct for the room. I've learned that "structure" isn't bureaucracy - it removes the friction that kills creative momentum. When you build the right systems, you don't box in creativity; you unlock it, ensuring teams have the roadmap they need while preserving their flexibility and culture.
-    </p>
-    <p class="section-body">
-      Today, we are moving through a period of profound change driven by AI. I believe these shifts bring both deep risks and transformative opportunities, and that our humanity - our ability to listen, to build trust, and to foster true collaboration - is exactly what will guide us safely through it.
-    </p>
-    <p class="section-body">
-      For me, that work now starts with something concrete: the air we share indoors. Making it measurably cleaner protects people from wildfire smoke, everyday illness and the next pandemic, and it is where I'm putting my own projects.
-    </p>
-  </section>
+<main>
+<section class="hero s-navy">
+  <div class="inner about-hero">
+    <img class="headshot" src="img/about.webp" alt="James Kelly" width="120" height="120">
+    <h1 class="statement">Twenty years of building the infrastructure and operations behind great work.</h1>
+  </div>
+</section>
 
-  <section class="block">
-    <div class="quote-block">
-      <p class="quote-text">"What set James apart was his rare ability to hold the big picture and the fine details at the same time. He understood how content, operations, and people all connect, and he built workflows and team cultures that reflected that understanding. Nothing fell through the cracks on his watch, not a process, not a deadline, and certainly not a person on his team."</p>
-      <p class="quote-attr">— Former Manager</p>
+<section class="band s-paper">
+  <div class="inner cols">
+    <div class="stack">
+      <h2>Where this started</h2>
+      <p class="lead strong">Before the executive titles, I was a creator - a sound editor, music producer and engineer who spent thousands of hours on the floor at Skywalker Sound and Yahoo Music. That work taught me what pressure, craft, and quality actually feel like from inside a session, not from an org chart above it.</p>
+      <p>I've since built studios and innovation labs for Verizon, navigated the MBA-level complexities of enterprise business operations, and co-founded two startups in live entertainment and regulated housing. Throughout this arc, I've managed the full spectrum of talent - creatives, engineers, finance, and business professionals - and learned how to build resilient organizations from the ground up.</p>
     </div>
-  </section>
+    <div class="stack panel s-mist">
+      <p>My leadership approach is defined by two principles: I balance a rigorous systems-thinking framework with a human instinct for the room. I've learned that "structure" isn't bureaucracy - it removes the friction that kills creative momentum. When you build the right systems, you don't box in creativity; you unlock it, ensuring teams have the roadmap they need while preserving their flexibility and culture.</p>
+      <p>Today, we are moving through a period of profound change driven by AI. I believe these shifts bring both deep risks and transformative opportunities, and that our humanity - our ability to listen, to build trust, and to foster true collaboration - is exactly what will guide us safely through it.</p>
+    </div>
+  </div>
+</section>
 
-  <section class="block">
-    <p class="section-label">The same instinct, twice</p>
-    <div class="proof-grid">
-      <div class="proof-card">
-        <p class="title">Built inside the enterprise</p>
-        <p class="desc">Yahoo, Verizon Media, RYOT — 300+ person teams, multi-site operations, post-acquisition integration at scale.</p>
+<section class="band s-blush">
+  <div class="inner stack-lg">
+    <h2>The same instinct, twice</h2>
+    <div class="cols">
+      <div class="proof">
+        <img src="img/studio3.webp" alt="RYOT and Yahoo Playa Vista studio build" loading="lazy" style="object-position: 50% 22%;">
+        <div>
+          <h3>Built inside the enterprise</h3>
+          <p>Yahoo, Verizon Media, RYOT - 300+ person teams, multi-site operations, post-acquisition integration at scale.</p>
+        </div>
       </div>
-      <div class="proof-card">
-        <p class="title">Built from zero</p>
-        <p class="desc">Hatch Escapes, Cassette Systems — founder-built infrastructure in unfamiliar, regulated, or physical domains.</p>
+      <div class="proof">
+        <img src="img/hatch.webp" alt="Hatch Escapes entrance at night" loading="lazy" style="object-position: 50% 40%;">
+        <div>
+          <h3>Built from zero</h3>
+          <p>Hatch Escapes, Cassette Systems - founder-built infrastructure in unfamiliar, regulated, or physical domains.</p>
+        </div>
       </div>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
-<a class="footer-teaser" href="ai-safety.html" style="border-radius: 0;">
-  <p>Where the instinct is pointed now: biosecurity and AI safety</p>
-  <span class="see-more">See more <i class="ti ti-arrow-right" style="font-size:14px;" aria-hidden="true"></i></span>
-</a>
+<section class="vision s-cobalt">
+  <div class="inner strip">
+    <p class="lead strong">For me, that work now starts with something concrete: the air we share indoors. Making it measurably cleaner protects people from wildfire smoke, everyday illness and the next pandemic, and it is where I'm putting my own projects.</p>
+    <a class="btn" href="projects.html">See the projects</a>
+  </div>
+</section>
 
-<div class="logo-footer">
-  <picture>
-    <source srcset="img/zentropic-logo-dark-mode.png" media="(prefers-color-scheme: dark)">
-    <img src="img/zentropic-logo-light-mode.png" alt="Zentropic">
-  </picture>
-</div>
+<section class="halves wide-left">
+  <div class="s-paper">
+    <blockquote class="quote">
+      <p>"What set James apart was his rare ability to hold the big picture and the fine details at the same time. He understood how content, operations, and people all connect, and he built workflows and team cultures that reflected that understanding. Nothing fell through the cracks on his watch, not a process, not a deadline, and certainly not a person on his team."</p>
+      <footer>Former Manager</footer>
+    </blockquote>
+  </div>
+  <div class="s-coral">
+    <p class="ask">Where the instinct is pointed now: biosecurity and AI safety</p>
+    <a class="btn btn-solid" href="ai-safety.html">See more</a>
+  </div>
+</section>
+</main>
 
-<footer class="site-footer">
-  <div class="wrap">James Kelly · Los Angeles, CA</div>
+<footer class="site-footer s-navy">
+  <div class="inner">
+    <img src="img/zentropic-logo-dark-mode.png" alt="Zentropic" width="1041" height="270">
+    <p>James Kelly · Los Angeles, CA</p>
+  </div>
 </footer>
 
 </body>

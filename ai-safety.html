@@ -15,227 +15,169 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Zentropic logo with the words Steady change">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css">
-<style>
-  /* AI Safety-page-specific: section labels black in light mode; dark mode keeps the site-wide muted color */
-  .section-label { color: #000000; }
-  @media (prefers-color-scheme: dark) {
-    .section-label { color: var(--text-muted); }
-  }
-</style>
-<script src="nav.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="site.css">
+<script src="site.js"></script>
 <script data-goatcounter="https://howtoreachjkelly.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
-<div class="wrap">
-  <nav class="site-nav">
+<header class="site-header s-blue">
+  <div class="inner">
     <a class="brand" href="index.html">James Kelly</a>
-    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-links">
-      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links">
+      <span>Menu</span>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
-    <div class="links" id="site-links">
+    <nav class="site-links" id="site-links" aria-label="Main">
       <a href="about.html">About</a>
-      <a href="ai-safety.html" class="active">Biosecurity &amp; AI Safety</a>
+      <a href="ai-safety.html" aria-current="page">Biosecurity &amp; AI Safety</a>
       <a href="projects.html">Projects</a>
       <a href="work.html">Experience</a>
       <a href="writing.html">Writing</a>
       <a href="contact.html">Contact</a>
       <a href="https://howtoreachjkelly.substack.com" target="_blank" rel="noopener">Substack</a>
-    </div>
-  </nav>
+    </nav>
+  </div>
+</header>
 
-  <header class="page-head">
+<main>
+<section class="page-head s-blue">
+  <div class="inner title">
     <h1>Biosecurity &amp; AI Safety</h1>
-    <p>Where twenty years of building operational infrastructure is headed next.</p>
-  </header>
+    <p class="lead">Where twenty years of building operational infrastructure is headed next.</p>
+  </div>
+</section>
 
-  <section class="block" id="positioning">
-    <p class="section-label">Positioning: Operations Experience &rarr; Biosecurity &amp; AI Safety</p>
-    <p class="section-body">
-      I come to AI safety and biosecurity as an operator, not a researcher. As such, my value is building programs, process, infrastructure, and institutional systems. In biosecurity, the defenses that work against the next airborne pandemic already exist: filtration, ventilation standards like ASHRAE 241, and far-UVC. What's missing is the execution to deploy them, the evidence that they work in real occupied spaces, and the public will to pay for them. That bottleneck is operational, not scientific, and it's where I can contribute most. AI raises the stakes on both fronts. It widens the gap between capability and our ability to measure it, concentrates advanced development inside a small number of labs, and lowers the barrier to engineered pathogens faster than our defenses are spreading. Twenty years running large diverse teams, managing hiring pipelines, building and navigating federated ecosystems, carrying regulatory responsibility for occupied buildings, and producing public facing content at scale gives me concrete, non-metaphorical experience relevant to each.
-    </p>
+<section class="band s-navy">
+  <div class="inner intro">
+    <p>I come to AI safety and biosecurity as an operator, not a researcher. As such, my value is building programs, process, infrastructure, and institutional systems.</p>
+    <div>
+      <p>In biosecurity, the defenses that work against the next airborne pandemic already exist: filtration, ventilation standards like ASHRAE 241, and far-UVC. What's missing is the execution to deploy them, the evidence that they work in real occupied spaces, and the public will to pay for them. That bottleneck is operational, not scientific, and it's where I can contribute most.</p>
+      <p>AI raises the stakes on both fronts. It widens the gap between capability and our ability to measure it, concentrates advanced development inside a small number of labs, and lowers the barrier to engineered pathogens faster than our defenses are spreading. Twenty years running large diverse teams, managing hiring pipelines, building and navigating federated ecosystems, carrying regulatory responsibility for occupied buildings, and producing public facing content at scale gives me concrete, non-metaphorical experience relevant to each.</p>
+    </div>
+  </div>
+</section>
 
-    <p class="section-label" style="margin-top: 1.75rem;">Deploying physical systems in regulated spaces</p>
-    <p class="section-body">
-      <strong>Carrying regulatory responsibility for occupied structures.</strong> As co-founder and COO of Cassette Systems, I personally hold the California HCD dealer-of-record license, which makes me accountable for compliance on homes people actually live in. Built-environment biosecurity runs on the same mechanics: codes, inspections, procurement, installation, and verifying that a system performs once people are inside. I know how to move a physical system from spec to occupied space without cutting corners.
-    </p>
-    <p class="section-body">
-      <strong>Turning a plan into a deployment.</strong> At Cassette I take homes from design through sourcing, permitting, and installation, delivered through vendor partners rather than in-house crews. Clean indoor air needs exactly that: a credible plan, partners who own the space, and someone accountable for delivery. My LA28 clean-air project applies the same approach at event scale.
-    </p>
-
-    <p class="section-label" style="margin-top: 1.75rem;">Managing diverse, cross-disciplinary teams</p>
-    <p class="section-body">
-      <strong>Evaluating work you don't personally practice.</strong> At Yahoo Studios I managed producers, engineers, and creative talent under one P&amp;L, and had to judge whether a technical pipeline was worth the investment, or a creative deliverable met the quality bar without being the practitioner myself. AI safety and biosecurity work constantly require the same judgment: sitting between researchers and non-technical stakeholders, internalizing and translating between them, and making a defensible call without deferring blindly to either side.
-    </p>
-    <p class="section-body">
-      <strong>Operating inside federated structures.</strong> RYOT ran with its own culture and mission inside Verizon Media's much larger infrastructure, with no monoculture imposed in either direction. Safety, governance, and biosecurity organizations sit in a structurally similar position, whether they are semi-autonomous inside labs, discrete organizations pursuing a niche goal, coalitions of health departments and community partners, or funders investing in multi-stakeholder efforts. I have a specific, lived answer to how you run something with real autonomy inside a bigger governing structure. As individual enterprises take shape, consolidate, and build steam, it is critical to architect operations to maintain the autonomy of their ideas without compromising their ability to collaborate and co-exist.
-    </p>
-
-    <p class="section-label" style="margin-top: 1.75rem;">Business analysis &amp; process development</p>
-    <p class="section-body">
-      <strong>Building measurement into fast-moving systems.</strong> The fixed/variable cost model I designed at Yahoo (lean central core, variable costs billed to business units) came from a need to accurately measure and allocate resources across output that was scaling faster than our ability to track it. That is the same operating discipline the field needs applied to model capability itself: making a fast-moving, under-measured system legible before it outruns oversight. Biosecurity has the same gap in a different form. Interventions that work in the lab have little measured evidence from real occupied spaces, and generating that evidence is an operations problem as much as a research one.
-    </p>
-    <p class="section-body">
-      <strong>Building infrastructure for research-first organizations.</strong> I took RYOT, a brilliant but disorganized organization, and built the contracting, reporting, budgeting, and process structure that let it survive inside a much larger enterprise, saving $10M annually while positioning it for future sustainable growth. Safety and biosecurity orgs are frequently mission-driven and research-first but operationally underbuilt. My role is building the operating infrastructure (recruiting, financial, reporting, project management, communications) so the mission-critical work doesn't have to compete against operational fires.
-    </p>
-
-    <p class="section-label" style="margin-top: 1.75rem;">Media &amp; production experience</p>
-    <p class="section-body">
-      <strong>Making complex material legible to a general audience.</strong> My career has been producing editorial, branded, and live content for public consumption at scale. I know what makes a complicated topic land with a non-expert audience and what a creator or journalist actually needs to cover something accurately. That is directly relevant to closing the public understanding gap in AI governance and biosecurity, whether through creator engagement, field-building, or public campaigns like <a href="projects.html#shared-air-check">Shared Air Check</a>.
-    </p>
-    <p class="section-body">
-      <strong>Framing risk so it survives polarization.</strong> Post-COVID, pandemic defense is tangled up with masks and mandates, and anything that sounds partisan loses half the room before it starts. Clean air in schools and keeping kids in class is a different conversation, one that people across political lines can say yes to. Finding and testing that framing, without overclaiming the science or giving away anything hazardous about AI and biology, is media work as much as policy work. <a href="projects.html#shared-air-check">Shared Air Check</a> is built on that framing: a nonpartisan talk that leads with clean air and ends with one small, practical ask.
-    </p>
-    <p class="section-body">
-      <strong>Operating under time-boxed, irreversible pressure.</strong> Live production means real-time decisions with no undo, made alongside technical people I don't fully control. Pre-deployment evaluation, incident response, and outbreak response share that shape: bounded time, real technical uncertainty, consequences that can't be walked back. This ability cannot be taught, but can only be learned through actual trial by fire experience.
-    </p>
-  </section>
-
-  <section class="block">
-    <p class="section-label">What I'm focused on: biosecurity</p>
-    <div class="focus-grid">
-      <div class="focus-card">
-        <i class="ti ti-wind icon" aria-hidden="true"></i>
-        <p class="title">Undeployed defenses</p>
-        <p class="desc">Proven clean-air tools that rarely get installed.</p>
+<section class="band s-paper" id="positioning">
+  <div class="inner stack-lg">
+    <h2>Operations experience, applied to biosecurity and AI safety</h2>
+    <div class="cols">
+      <div class="group">
+        <h3>Deploying physical systems in regulated spaces</h3>
+        <details class="fold">
+          <summary>Carrying regulatory responsibility for occupied structures</summary>
+          <p>As co-founder and COO of Cassette Systems, I personally hold the California HCD dealer-of-record license, which makes me accountable for compliance on homes people actually live in. Built-environment biosecurity runs on the same mechanics: codes, inspections, procurement, installation, and verifying that a system performs once people are inside. I know how to move a physical system from spec to occupied space without cutting corners.</p>
+        </details>
+        <details class="fold">
+          <summary>Turning a plan into a deployment</summary>
+          <p>At Cassette I take homes from design through sourcing, permitting, and installation, delivered through vendor partners rather than in-house crews. Clean indoor air needs exactly that: a credible plan, partners who own the space, and someone accountable for delivery. My LA28 clean-air project applies the same approach at event scale.</p>
+        </details>
       </div>
-      <div class="focus-card">
-        <i class="ti ti-chart-dots icon" aria-hidden="true"></i>
-        <p class="title">The evidence gap</p>
-        <p class="desc">Little real-world data from occupied spaces.</p>
+      <div class="group">
+        <h3>Managing diverse, cross-disciplinary teams</h3>
+        <details class="fold">
+          <summary>Evaluating work you don't personally practice</summary>
+          <p>At Yahoo Studios I managed producers, engineers, and creative talent under one P&amp;L, and had to judge whether a technical pipeline was worth the investment, or a creative deliverable met the quality bar without being the practitioner myself. AI safety and biosecurity work constantly require the same judgment: sitting between researchers and non-technical stakeholders, internalizing and translating between them, and making a defensible call without deferring blindly to either side.</p>
+        </details>
+        <details class="fold">
+          <summary>Operating inside federated structures</summary>
+          <p>RYOT ran with its own culture and mission inside Verizon Media's much larger infrastructure, with no monoculture imposed in either direction. Safety, governance, and biosecurity organizations sit in a structurally similar position, whether they are semi-autonomous inside labs, discrete organizations pursuing a niche goal, coalitions of health departments and community partners, or funders investing in multi-stakeholder efforts. I have a specific, lived answer to how you run something with real autonomy inside a bigger governing structure. As individual enterprises take shape, consolidate, and build steam, it is critical to architect operations to maintain the autonomy of their ideas without compromising their ability to collaborate and co-exist.</p>
+        </details>
       </div>
-      <div class="focus-card">
-        <i class="ti ti-arrows-split icon" aria-hidden="true"></i>
-        <p class="title">Polarized readiness</p>
-        <p class="desc">Pandemic defense stuck in the culture war.</p>
+      <div class="group">
+        <h3>Business analysis &amp; process development</h3>
+        <details class="fold">
+          <summary>Building measurement into fast-moving systems</summary>
+          <p>The fixed/variable cost model I designed at Yahoo (lean central core, variable costs billed to business units) came from a need to accurately measure and allocate resources across output that was scaling faster than our ability to track it. That is the same operating discipline the field needs applied to model capability itself: making a fast-moving, under-measured system legible before it outruns oversight. Biosecurity has the same gap in a different form. Interventions that work in the lab have little measured evidence from real occupied spaces, and generating that evidence is an operations problem as much as a research one.</p>
+        </details>
+        <details class="fold">
+          <summary>Building infrastructure for research-first organizations</summary>
+          <p>I took RYOT, a brilliant but disorganized organization, and built the contracting, reporting, budgeting, and process structure that let it survive inside a much larger enterprise, saving $10M annually while positioning it for future sustainable growth. Safety and biosecurity orgs are frequently mission-driven and research-first but operationally underbuilt. My role is building the operating infrastructure (recruiting, financial, reporting, project management, communications) so the mission-critical work doesn't have to compete against operational fires.</p>
+        </details>
       </div>
-      <div class="focus-card">
-        <i class="ti ti-dna icon" aria-hidden="true"></i>
-        <p class="title">AI-bio convergence</p>
-        <p class="desc">AI lowering the barrier to engineered pathogens.</p>
+      <div class="group">
+        <h3>Media &amp; production experience</h3>
+        <details class="fold">
+          <summary>Making complex material legible to a general audience</summary>
+          <p>My career has been producing editorial, branded, and live content for public consumption at scale. I know what makes a complicated topic land with a non-expert audience and what a creator or journalist actually needs to cover something accurately. That is directly relevant to closing the public understanding gap in AI governance and biosecurity, whether through creator engagement, field-building, or public campaigns like <a href="projects.html#shared-air-check">Shared Air Check</a>.</p>
+        </details>
+        <details class="fold">
+          <summary>Framing risk so it survives polarization</summary>
+          <p>Post-COVID, pandemic defense is tangled up with masks and mandates, and anything that sounds partisan loses half the room before it starts. Clean air in schools and keeping kids in class is a different conversation, one that people across political lines can say yes to. Finding and testing that framing, without overclaiming the science or giving away anything hazardous about AI and biology, is media work as much as policy work. <a href="projects.html#shared-air-check">Shared Air Check</a> is built on that framing: a nonpartisan talk that leads with clean air and ends with one small, practical ask.</p>
+        </details>
+        <details class="fold">
+          <summary>Operating under time-boxed, irreversible pressure</summary>
+          <p>Live production means real-time decisions with no undo, made alongside technical people I don't fully control. Pre-deployment evaluation, incident response, and outbreak response share that shape: bounded time, real technical uncertainty, consequences that can't be walked back. This ability cannot be taught, but can only be learned through actual trial by fire experience.</p>
+        </details>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="block">
-    <p class="section-label">What I'm focused on: AI safety</p>
-    <div class="focus-grid">
-      <div class="focus-card">
-        <i class="ti ti-users-group icon" aria-hidden="true"></i>
-        <p class="title">The understanding deficit</p>
-        <p class="desc">Public grasp of AI governance lags the stakes.</p>
-      </div>
-      <div class="focus-card">
-        <i class="ti ti-eye-off icon" aria-hidden="true"></i>
-        <p class="title">The opacity gap</p>
-        <p class="desc">Capability outpacing safety measurement.</p>
-      </div>
-      <div class="focus-card">
-        <i class="ti ti-building-bank icon" aria-hidden="true"></i>
-        <p class="title">Concentration of power</p>
-        <p class="desc">Among a handful of private developers.</p>
-      </div>
-      <div class="focus-card">
-        <i class="ti ti-brain icon" aria-hidden="true"></i>
-        <p class="title">Cognitive enfeeblement</p>
-        <p class="desc">What reliance on AI does to human judgment.</p>
-      </div>
+<section class="halves">
+  <div class="s-peach">
+    <h2>What I'm focused on: biosecurity</h2>
+    <ul class="focus">
+      <li><strong>Undeployed defenses</strong> Proven clean-air tools that rarely get installed.</li>
+      <li><strong>The evidence gap</strong> Little real-world data from occupied spaces.</li>
+      <li><strong>Polarized readiness</strong> Pandemic defense stuck in the culture war.</li>
+      <li><strong>AI-bio convergence</strong> AI lowering the barrier to engineered pathogens.</li>
+    </ul>
+  </div>
+  <div class="s-cobalt">
+    <h2>What I'm focused on: AI safety</h2>
+    <ul class="focus">
+      <li><strong>The understanding deficit</strong> Public grasp of AI governance lags the stakes.</li>
+      <li><strong>The opacity gap</strong> Capability outpacing safety measurement.</li>
+      <li><strong>Concentration of power</strong> Among a handful of private developers.</li>
+      <li><strong>Cognitive enfeeblement</strong> What reliance on AI does to human judgment.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band s-mist">
+  <div class="inner cols">
+    <div class="stack">
+      <h2>Coursework</h2>
+      <ul class="courses">
+        <li><span><strong>Biosecurity</strong> BlueDot Impact</span> <img src="img/bluedotbadge.png" alt="BlueDot Impact badge" width="44" height="42" loading="lazy"></li>
+        <li><span><strong>AGI Safety Fundamentals</strong> BlueDot Impact</span> <img src="img/bluedotbadge.png" alt="BlueDot Impact badge" width="44" height="42" loading="lazy"></li>
+        <li><span><strong>AGI Strategy</strong> BlueDot Impact</span> <img src="img/bluedotbadge.png" alt="BlueDot Impact badge" width="44" height="42" loading="lazy"></li>
+        <li><span><strong>Frontier AI Governance</strong> BlueDot Impact</span> <img src="img/bluedotbadge.png" alt="BlueDot Impact badge" width="44" height="42" loading="lazy"></li>
+      </ul>
     </div>
-  </section>
-
-  <section class="block">
-    <p class="section-label">Coursework</p>
-    <div class="row-stack">
-      <div class="list-row" style="justify-content: space-between;">
-        <span style="display: flex; align-items: center; gap: 10px;">
-          <i class="ti ti-circle-check icon" style="color:var(--tag-financial-text);" aria-hidden="true"></i>
-          <span>BlueDot Impact — Biosecurity</span>
-        </span>
-        <img src="img/bluedotbadge.png" alt="BlueDot Impact badge" style="width: 28px; height: 28px; object-fit: contain; flex-shrink: 0;">
-      </div>
-      <div class="list-row" style="justify-content: space-between;">
-        <span style="display: flex; align-items: center; gap: 10px;">
-          <i class="ti ti-circle-check icon" style="color:var(--tag-financial-text);" aria-hidden="true"></i>
-          <span>BlueDot Impact — AGI Safety Fundamentals</span>
-        </span>
-        <img src="img/bluedotbadge.png" alt="BlueDot Impact badge" style="width: 28px; height: 28px; object-fit: contain; flex-shrink: 0;">
-      </div>
-      <div class="list-row" style="justify-content: space-between;">
-        <span style="display: flex; align-items: center; gap: 10px;">
-          <i class="ti ti-circle-check icon" style="color:var(--tag-financial-text);" aria-hidden="true"></i>
-          <span>BlueDot Impact — AGI Strategy</span>
-        </span>
-        <img src="img/bluedotbadge.png" alt="BlueDot Impact badge" style="width: 28px; height: 28px; object-fit: contain; flex-shrink: 0;">
-      </div>
-      <div class="list-row" style="justify-content: space-between;">
-        <span style="display: flex; align-items: center; gap: 10px;">
-          <i class="ti ti-circle-check icon" style="color:var(--tag-financial-text);" aria-hidden="true"></i>
-          <span>BlueDot Impact — Frontier AI Governance</span>
-        </span>
-        <img src="img/bluedotbadge.png" alt="BlueDot Impact badge" style="width: 28px; height: 28px; object-fit: contain; flex-shrink: 0;">
-      </div>
+    <div class="stack">
+      <h2>The governance landscape</h2>
+      <h3>Mapping the AI Governance Ecosystem</h3>
+      <p>How policy, oversight, and power intersect across labs, safety researchers, evaluators, capital, and watchdogs.</p>
+      <div><a class="btn btn-solid" href="img/AIGovEcosystemMap.pdf" target="_blank" rel="noopener">Open the map (PDF)</a></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="block">
-    <p class="section-label">The governance landscape</p>
-    <!-- Ecosystem map PDF: img/AIGovEcosystemMap.pdf -->
-    <div class="feature-card">
-      <i class="ti ti-affiliate icon" aria-hidden="true"></i>
-      <div>
-        <p class="title"><a href="img/AIGovEcosystemMap.pdf" target="_blank" rel="noopener" style="color: inherit; text-decoration: underline;">Mapping the AI Governance Ecosystem</a></p>
-        <p class="desc">How policy, oversight, and power intersect across labs, safety researchers, evaluators, capital, and watchdogs.</p>
-      </div>
+<section class="band s-paper">
+  <div class="inner stack-lg">
+    <h2>Writing on this</h2>
+    <div class="post-cols">
+      <a class="post" href="https://howtoreachjkelly.substack.com/p/why-frodo-needed-a-publicist" target="_blank" rel="noopener"><strong>Why Frodo needed a marketing team</strong> <span>Substack, August 2026</span></a>
+      <a class="post" href="https://howtoreachjkelly.substack.com/p/claude-is-ai-and-can-make-mistakes" target="_blank" rel="noopener"><strong>Claude is AI and can make mistakes. Please double-check responses.</strong> <span>Substack, June 2026</span></a>
+      <a class="post" href="https://howtoreachjkelly.substack.com/p/recursive-enshittification" target="_blank" rel="noopener"><strong>Recursive Enshittification</strong> <span>Substack, June 2026</span></a>
+      <a class="post" href="AI/govproposal.html" target="_blank" rel="noopener"><strong>What AI Governance Needs to Survive the Intelligence Explosion</strong> <span>Published</span></a>
+      <a class="post" href="https://howtoreachjkelly.substack.com/p/pitching-into-the-vacuum-of-space" target="_blank" rel="noopener"><strong>Pitching myself into the vacuum of space</strong> <span>Substack, August 2026</span></a>
+      <div class="post"><strong>Single Origin vs Blended</strong> <span>In progress</span></div>
     </div>
-  </section>
+  </div>
+</section>
+</main>
 
-  <section class="block">
-    <p class="section-label">Writing on this</p>
-    <div class="row-stack">
-      <a class="writing-item" href="https://howtoreachjkelly.substack.com/p/why-frodo-needed-a-publicist" target="_blank" rel="noopener" style="text-decoration: none; color: inherit; display: block;">
-        <span class="pill-published">Published</span>
-        <p class="title">Why Frodo needed a marketing team</p>
-        <p class="note">Substack — August 2026</p>
-      </a>
-      <a class="writing-item" href="https://howtoreachjkelly.substack.com/p/claude-is-ai-and-can-make-mistakes" target="_blank" rel="noopener" style="text-decoration: none; color: inherit; display: block;">
-        <span class="pill-published">Published</span>
-        <p class="title">Claude is AI and can make mistakes. Please double-check responses.</p>
-        <p class="note">Substack — June 2026</p>
-      </a>
-      <a class="writing-item" href="https://howtoreachjkelly.substack.com/p/recursive-enshittification" target="_blank" rel="noopener" style="text-decoration: none; color: inherit; display: block;">
-        <span class="pill-published">Published</span>
-        <p class="title">Recursive Enshittification</p>
-        <p class="note">Substack — June 2026</p>
-      </a>
-      <a class="writing-item" href="AI/govproposal.html" target="_blank" rel="noopener" style="text-decoration: none; color: inherit; display: block;">
-        <span class="pill-published">Published</span>
-        <p class="title">What AI Governance Needs to Survive the Intelligence Explosion</p>
-      </a>
-      <a class="writing-item" href="https://howtoreachjkelly.substack.com/p/pitching-into-the-vacuum-of-space" target="_blank" rel="noopener" style="text-decoration: none; color: inherit; display: block;">
-        <span class="pill-published">Published</span>
-        <p class="title">Pitching myself into the vacuum of space</p>
-        <p class="note">Substack — August 2026</p>
-      </a>
-      <div class="writing-item">
-        <span class="pill-progress">In progress</span>
-        <p class="title">Single Origin vs Blended</p>
-      </div>
-    </div>
-  </section>
-</div>
-
-<div class="logo-footer">
-  <picture>
-    <source srcset="img/zentropic-logo-dark-mode.png" media="(prefers-color-scheme: dark)">
-    <img src="img/zentropic-logo-light-mode.png" alt="Zentropic">
-  </picture>
-</div>
-
-<footer class="site-footer">
-  <div class="wrap">James Kelly · Los Angeles, CA</div>
+<footer class="site-footer s-navy">
+  <div class="inner">
+    <img src="img/zentropic-logo-dark-mode.png" alt="Zentropic" width="1041" height="270">
+    <p>James Kelly · Los Angeles, CA</p>
+  </div>
 </footer>
 
 </body>
