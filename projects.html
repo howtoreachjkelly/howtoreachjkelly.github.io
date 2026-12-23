@@ -152,7 +152,7 @@ const CASE_STUDIES = [
     challenge: "The LA 2028 Olympic and Paralympic Games will pack athletes, workers, volunteers and media into indoor spaces for weeks. Los Angeles has major public commitments on outdoor air, and LAUSD's Know Your Air network tracks outdoor pollution near every school, but nothing measures air or ventilation indoors. I haven't found anyone who owns clean indoor air in the non-competition spaces where people work, eat and sleep; confirming that is part of discovery. Without an outside driver, the likely result is no systematic clean-air layer at all.",
     solution: "A three-layer program, paid for by outside funders. The operational core puts low-construction measures (portable HEPA filtration, CO2 monitoring, MERV-13 filters where HVAC allows, and ventilation checks) into priority Games spaces, verified against ASHRAE 241-aligned targets. Afterward the equipment moves to permanent community spaces: schools without filtration, cooling centers, transit and housing. Two optional layers build the evidence base: a pilot layer that tests emerging technology such as far-UVC and indoor air sensors, and an evaluation layer that measures real-world performance. The Games' many near-identical spaces suit that kind of study.",
     link: { url: "LA28/index.html", label: "View the LA28 clean air proposal" },
-    tocImage: { src: "img/toc-la28.png", alt: "LA28 clean air theory of change flowchart: activities, short-, medium- and long-term outcomes, and impact" },
+    tocImage: { src: "img/toc-la28.png", bg: "#191919", alt: "LA28 clean air theory of change flowchart: activities, short-, medium- and long-term outcomes, and impact" },
     toc: {
       goal: "Priority indoor spaces at the LA28 Games, and a set of permanent LA community spaces, meet verified clean-air targets aligned with ASHRAE 241, with published results that make the model repeatable for other cities and events.",
       chain: [
@@ -245,6 +245,8 @@ CASE_STUDIES.forEach(cs => {
     // Flowchart thumbnails are shown whole (contain) rather than cropped, so the diagram stays recognizable
     const thumbClass = hasMedia ? "card-thumb" : "card-thumb card-thumb-diagram";
     card.innerHTML = `<div class="card-text">${textHtml}</div><img class="${thumbClass}" src="${thumbSrc}" alt="" loading="lazy">`;
+    // Charts with a dark background set bg, so the thumbnail has no white bars
+    if (!hasMedia && cs.tocImage.bg) card.querySelector(".card-thumb").style.background = cs.tocImage.bg;
   } else {
     card.innerHTML = textHtml;
   }
