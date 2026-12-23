@@ -20,8 +20,8 @@ Nav order, identical on every main page: About, Biosecurity & AI Safety, Project
 | `about.html` | About | |
 | `ai-safety.html` | Biosecurity & AI Safety | Positioning, focus areas, coursework, writing |
 | `projects.html` | Projects | Case studies in a `CASE_STUDIES` array, opened in a modal |
-| `work.html` | Experience | Filename stays `work.html`. Same modal pattern |
-| `writing.html` | Writing | Mirrors Substack titles |
+| `work.html` | Experience | Filename stays `work.html`. Page heading stays "Selected work", on purpose. Same modal pattern |
+| `writing.html` | Writing | Mirrors the headline shown on each Substack post, not its URL or preview title. Same titles in `ai-safety.html` |
 | `contact.html` | Contact | Email and LinkedIn. No resume download until the new PDF is ready |
 | `SAC/index.html` | Shared Air Check microsite | Self-contained, own design. Linked from Projects |
 | `LA28/index.html` | LA28 microsite | Self-contained, own design. `noindex`, not linked from the main pages |
@@ -63,7 +63,5 @@ When a project changes, update all of these together: its case study, its chart 
 ## Open questions for James
 - [ ] Resume: James is supplying a new PDF. When it arrives, add it to `img/` and put the "Download resume" button (`btn-primary`) back on Contact.
 - [ ] LA28 microsite: keep unlisted, or link it from the case study?
-- [ ] One essay has two titles: "Why Frodo needed a publicist" (`ai-safety.html`) and "Why Frodo needed a marketing team" (`writing.html`).
-- [ ] The Experience page heading still says "Selected work".
 - [ ] Files not linked from the main pages - keep or remove: `airtable-hiring-workflow-tutorial.html` (v1), `RYOTGreenlightFlow.html`, `Docs/`, `medialibrary/test`.
 - [ ] Several images in `img/` are 2-4 MB and should be compressed.
