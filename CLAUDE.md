@@ -29,8 +29,8 @@ Nav order, identical on every main page: About, Biosecurity & AI Safety, Project
 Tutorials and explorations linked from Projects: `ai_video_course.html`, `airtable-hiring-workflow-tutorialv2.html`, `media-library-tutorial.html`, `medialibrary/`. They have their own styling; leave it alone unless asked.
 
 ## Projects
-- **Shared Air Check** - formerly "Biosecurity Reality Check", then "Biosec Check". Use only the current name. Keep the `biosec-check` alias in `projects.html` so old links work. One standard 25-minute talk, nonpartisan, ending in one ask: a one-room pilot.
-- **Clean air for LA28** - in discovery. Don't state as fact that nobody owns indoor air at the Games; say it is still being confirmed. Refer to "a public health partner" rather than naming an agency.
+- **Shared Air Check** - formerly "Biosecurity Reality Check", then "Biosec Check". Use only the current name. Keep the `biosec-check` alias in `projects.html` so old links work. One standard 25-minute talk, nonpartisan, ending in a two-step ask: request the air quality plan, then run a one-room pilot. Main test: 15% ask for the plan within 30 days. Stretch: 25% sign up for a pilot.
+- **Clean air for LA28** - in discovery. Don't state as fact that nobody owns indoor air at the Games; say it is still being confirmed. Planned co-owners are a cleantech partner and "the local health authority"; don't name the agency or partner.
 - **Governance Hub** - concept and scoping.
 
 When a project changes, update all of these together: its case study, its chart in `img/toc-*.png`, the "Currently building" and "Latest" lines on Home, mentions in `ai-safety.html`, and its microsite.
