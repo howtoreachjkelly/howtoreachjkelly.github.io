@@ -65,7 +65,7 @@ function page(title, intro, back, ...body) {
   document.title = title;
   app.replaceChildren(
     h('header', { class: 'band' }, h('div', { class: 'wrap' },
-      back && h('a', { class: 'back', href: '#' }, 'All polls'),
+      back && h('a', { class: 'back', href: back === true ? '#' : back }, back === true ? 'All polls' : 'Back to poll'),
       h('h1', {}, title), ...[].concat(intro || []).filter(Boolean).map(t => h('p', {}, t)))),
     h('div', { class: 'wrap body' }, ...body));
 }
@@ -248,7 +248,9 @@ async function guestPage(id, token) {
   const { poll, me, others, counts } = await api('view', { poll: id, token });
   if (poll.final) return finalPage(poll);
 
-  const avail = me.avail ? [...me.avail] : poll.slots.map(() => 'n');
+  // 'u' marks a time that was added after this person answered.
+  const isNew = poll.slots.map((s, i) => me.avail?.[i] === 'u'), timesAdded = isNew.includes(true);
+  const avail = me.avail ? [...me.avail].map(a => a === 'u' ? 'n' : a) : poll.slots.map(() => 'n');
   let brush = 'y', showOthers = false, dirty = false, answered = !!me.avail, grid;
   const holder = h('div');
   const save = h('button', { class: 'btn primary', type: 'button' });
@@ -262,8 +264,8 @@ async function guestPage(id, token) {
     grid = buildGrid(poll.slots, {
       cell(el, i) {
         if (avail[i] !== 'n') el.classList.add(avail[i]);
-        el.textContent = showOthers && counts[i] ? counts[i] : '';
-        el.setAttribute('aria-label', `${el.name12}, ${words[avail[i]]}${showOthers ? `, ${plural(counts[i], 'other person', 'other people')} free` : ''}`);
+        el.textContent = showOthers ? counts[i] || '' : isNew[i] && avail[i] === 'n' ? 'New' : '';
+        el.setAttribute('aria-label', `${el.name12}, ${words[avail[i]]}${isNew[i] ? ', new time' : ''}${showOthers ? `, ${plural(counts[i], 'other person', 'other people')} free` : ''}`);
       },
       day(idx) {
         const value = idx.every(i => avail[i] === brush) ? 'n' : brush;
@@ -279,18 +281,20 @@ async function guestPage(id, token) {
   save.addEventListener('click', async () => {
     error.textContent = '';
     try {
-      await busy(save, 'Sending…', () => api('respond', { poll: id, token, name: name.value, avail: avail.join(''), tz: zone }));
+      await busy(save, 'Sending…', () => api('respond', { poll: id, token, rev: poll.rev, name: name.value, avail: avail.join(''), tz: zone }));
       dirty = false; answered = true;
       page('Thanks, your answer is in', [`${poll.organizer} will pick a time for ${poll.title} and email you when it's settled.`], false,
         h('button', { class: 'btn', type: 'button', onclick: route }, 'Change my answer'));
       window.onbeforeunload = null; app.focus(); scrollTo(0, 0);
     } catch (err) {
       if (err.code === 'final') { dirty = false; return route(); }
+      if (err.code === 'changed') { dirty = false; await route(); return toast('The times just changed. Please check them and send your answer again.'); }
       error.textContent = err.message;
     } finally { if (!answered || dirty) label(); }
   });
 
   page(poll.title, [`${poll.organizer} is looking for ${lengthText(poll.duration)} that works for everyone.`, poll.note, poll.location && `Where: ${poll.location}`], false,
+    timesAdded && h('div', { class: 'panel' }, h('p', {}, h('strong', {}, 'New times were added since you answered.')), h('p', {}, 'Your earlier answers are still here. Mark the new times that work for you, then send your answer again.')),
     h('h2', {}, 'When are you free?'),
     h('p', {}, matchMedia('(pointer: coarse)').matches
       ? 'Tap the times that work for you. To mark several at once, press and hold, then drag. Tap a date to mark the whole day.'
@@ -354,46 +358,91 @@ function parsePeople(text) {
   return people;
 }
 
+// The length, dates and hours part of the form, shared by a new poll and changing an existing one.
+function timeFields(tz, now) {
+  const today = parts(Math.floor(Date.now() / 60000), tz).date;
+  const f = {
+    duration: h('select', {}, [30, 45, 60, 90, 120, 180].map(m => h('option', { value: m, selected: m === now.duration }, lengthText(m)))),
+    from: h('input', { type: 'date', required: true, value: now.from, min: now.from < today ? now.from : today }),
+    to: h('input', { type: 'date', required: true, value: now.to, min: now.to < today ? now.to : today }),
+    start: h('select', {}), end: h('select', {}),
+    weekends: h('input', { type: 'checkbox', checked: now.weekends })
+  };
+  for (let t = 0; t <= 1440; t += STEP) {
+    if (t < 1440) f.start.append(h('option', { value: t, selected: t === now.start }, clock(t)));
+    if (t) f.end.append(h('option', { value: t, selected: t === now.end }, t === 1440 ? 'Midnight' : clock(t)));
+  }
+  return {
+    length: field('Length', f.duration),
+    rest: [
+      h('div', { class: 'pair' }, field('First day', f.from), field('Last day', f.to)),
+      h('div', { class: 'pair' }, field('No earlier than', f.start), field('No later than', f.end)),
+      h('p', { class: 'soft small' }, `Times are in ${tz.replace(/_/g, ' ')}. Each person sees them in their own time zone.`),
+      h('label', { class: 'check' }, f.weekends, 'Include weekends')],
+    read() {
+      const a = +f.start.value, b = +f.end.value, duration = +f.duration.value;
+      if (f.to.value < f.from.value) throw new Error('The last day is before the first day.');
+      if (b - a < duration) throw new Error(`The daily hours need to fit a meeting of ${lengthText(duration)}.`);
+      const slots = new Set(), minNow = Date.now() / 60000, last = Date.parse(f.to.value + 'T12:00Z');
+      let days = 0;
+      for (let ms = Date.parse(f.from.value + 'T12:00Z'); ms <= last; ms += 864e5) {
+        const wd = new Date(ms).getUTCDay();
+        if (!f.weekends.checked && (wd === 0 || wd === 6)) continue;
+        if (++days > 31) throw new Error('Choose 31 days or fewer.');
+        for (let t = a; t < b; t += STEP) { const s = toEpochMin(new Date(ms).toISOString().slice(0, 10), t, tz); if (s > minNow) slots.add(s); }
+      }
+      if (!slots.size) throw new Error('Those dates leave no times to choose from. Check the days and whether weekends are included.');
+      return { duration, slots: [...slots].sort((x, y) => x - y) };
+    }
+  };
+}
+
+async function editPage(id) {
+  const { poll, people } = await api('results', { poll: id });
+  if (poll.final) { location.hash = 'poll=' + id; return; }
+  const at = poll.slots.map(s => parts(s, poll.tz)), dates = at.map(p => p.date).sort(), tods = at.map(p => p.tod);
+  const times = timeFields(poll.tz, {
+    duration: poll.duration, from: dates[0], to: dates[dates.length - 1], start: Math.min(...tods), end: Math.max(...tods) + STEP,
+    weekends: dates.some(d => [0, 6].includes(new Date(d + 'T12:00Z').getUTCDay()))
+  });
+  const others = people.filter(p => p.avail && !p.isOrganizer).length;
+  const notify = h('input', { type: 'checkbox', checked: true });
+  const error = h('p', { class: 'error', role: 'alert' });
+  const go = h('button', { class: 'btn primary' }, 'Save changes');
+  page('Change dates and times', poll.title, `#poll=${id}`,
+    h('form', { class: 'stack', onsubmit: async e => {
+      e.preventDefault(); error.textContent = '';
+      try {
+        const r = await busy(go, 'Saving…', () => api('reschedule', { poll: id, ...times.read(), notify: others > 0 && notify.checked }));
+        toast('Dates and times changed.' + (r.sent ? ` Emailed ${plural(r.sent, 'person', 'people')}.` : ''), r.failed);
+        location.hash = 'poll=' + id;
+      } catch (err) { error.textContent = err.message; }
+    } }, times.length, times.rest,
+    h('p', {}, 'Links stay the same. Answers are kept for times you still offer, and deleted for times you take away.'),
+    others > 0 && h('label', { class: 'check' }, notify, 'If I add times, email people who already answered and ask them to check the new ones'),
+    error, h('div', { class: 'row' }, go, h('a', { class: 'btn', href: `#poll=${id}` }, 'Cancel'))));
+}
+
 function newPage() {
   const day = n => parts(Math.floor(Date.now() / 60000) + n * 1440, localZone).date;
+  const times = timeFields(localZone, { duration: 60, from: day(1), to: day(7), start: 540, end: 1020, weekends: false });
   const f = {
     title: h('input', { required: true, maxlength: 120 }),
-    duration: h('select', {}, [30, 45, 60, 90, 120, 180].map(m => h('option', { value: m, selected: m === 60 }, lengthText(m)))),
-    from: h('input', { type: 'date', required: true, value: day(1), min: day(0) }),
-    to: h('input', { type: 'date', required: true, value: day(7), min: day(0) }),
-    start: h('select', {}), end: h('select', {}),
-    weekends: h('input', { type: 'checkbox' }),
     people: h('textarea', { placeholder: 'ana@example.com\nSam Lee <sam@example.com>' }),
     location: h('input', { maxlength: 300 }), note: h('textarea', { maxlength: 1000 }),
     organizer: h('input', { required: true, maxlength: 80, value: store.get('name'), autocomplete: 'name' }),
     me: h('input', { type: 'checkbox', checked: true })
   };
-  for (let t = 0; t <= 1440; t += STEP) {
-    if (t < 1440) f.start.append(h('option', { value: t, selected: t === 540 }, clock(t)));
-    if (t) f.end.append(h('option', { value: t, selected: t === 1020 }, t === 1440 ? 'Midnight' : clock(t)));
-  }
   const error = h('p', { class: 'error', role: 'alert' });
   const go = h('button', { class: 'btn primary' }, 'Create poll');
 
   const submit = async e => {
     e.preventDefault(); error.textContent = '';
     try {
-      const people = parsePeople(f.people.value);
-      const a = +f.start.value, b = +f.end.value, duration = +f.duration.value;
-      if (f.to.value < f.from.value) throw new Error('The last day is before the first day.');
-      if (b - a < duration) throw new Error(`The daily hours need to fit a meeting of ${lengthText(duration)}.`);
-      const slots = new Set(), now = Date.now() / 60000, last = Date.parse(f.to.value + 'T12:00Z');
-      let days = 0;
-      for (let ms = Date.parse(f.from.value + 'T12:00Z'); ms <= last; ms += 864e5) {
-        const wd = new Date(ms).getUTCDay();
-        if (!f.weekends.checked && (wd === 0 || wd === 6)) continue;
-        if (++days > 31) throw new Error('Choose 31 days or fewer.');
-        for (let t = a; t < b; t += STEP) { const s = toEpochMin(new Date(ms).toISOString().slice(0, 10), t, localZone); if (s > now) slots.add(s); }
-      }
-      if (!slots.size) throw new Error('Those dates leave no times to choose from. Check the days and whether weekends are included.');
+      const people = parsePeople(f.people.value), when = times.read();
       store.set('name', f.organizer.value.trim());
       const out = await busy(go, 'Creating…', () => api('create', {
-        title: f.title.value, duration, slots: [...slots].sort((x, y) => x - y), tz: localZone, people,
+        title: f.title.value, ...when, tz: localZone, people,
         location: f.location.value, note: f.note.value, organizer: f.organizer.value, includeMe: f.me.checked,
         siteUrl: location.origin + location.pathname
       }));
@@ -405,11 +454,7 @@ function newPage() {
   };
   page('New poll', null, true,
     h('form', { class: 'stack', onsubmit: submit },
-      field('Meeting name', f.title), field('Length', f.duration),
-      h('div', { class: 'pair' }, field('First day', f.from), field('Last day', f.to)),
-      h('div', { class: 'pair' }, field('No earlier than', f.start), field('No later than', f.end)),
-      h('p', { class: 'soft small' }, `Times are in ${localZone.replace(/_/g, ' ')}. Each person sees them in their own time zone.`),
-      h('label', { class: 'check' }, f.weekends, 'Include weekends'),
+      field('Meeting name', f.title), times.length, times.rest,
       field('Email invitations to (optional)', f.people, 'Separate addresses with commas or new lines. You also get a link to share with anyone.'),
       field('Where (optional)', f.location, 'An address or a video link.'),
       field('Message (optional)', f.note),
@@ -423,8 +468,8 @@ function rankTimes(poll, people) {
   return poll.slots.map(start => {
     const idx = Array.from({ length: need }, (_, k) => index.get(start + k * STEP));
     if (idx.includes(undefined)) return null;
-    const w = { start, y: [], m: [], n: [] };
-    people.forEach(p => { const a = idx.map(i => p.avail[i]); w[a.includes('n') ? 'n' : a.includes('m') ? 'm' : 'y'].push(p.name); });
+    const w = { start, y: [], m: [], n: [], u: [] };
+    people.forEach(p => { const a = idx.map(i => p.avail[i]); w[a.includes('n') ? 'n' : a.includes('u') ? 'u' : a.includes('m') ? 'm' : 'y'].push(p.name); });
     return w;
   }).filter(Boolean);
 }
@@ -434,23 +479,24 @@ async function resultsPage(id, host) {
   const call = (action, body) => api(action, { poll: id, host: host || undefined, ...body });
   const reload = () => resultsPage(id, host);
   const { poll, people, remindedAt, myToken, hosts } = await call('results');
-  const answered = people.filter(p => p.avail), waiting = people.filter(p => !p.avail);
+  const answered = people.filter(p => p.avail), waiting = people.filter(p => !p.avail || p.avail.includes('u'));
+  const toCheck = answered.filter(p => p.avail.includes('u')).length;
   const windows = rankTimes(poll, answered);
   // Suggest separate alternatives rather than one good stretch shifted by half an hour.
   const best = [];
   windows.filter(w => w.start * 60000 > Date.now() && w.y.length + w.m.length)
-    .sort((a, b) => a.n.length - b.n.length || a.m.length - b.m.length || a.start - b.start)
+    .sort((a, b) => (b.y.length + b.m.length) - (a.y.length + a.m.length) || a.n.length - b.n.length || a.m.length - b.m.length || a.start - b.start)
     .forEach(w => { if (best.length < 5 && best.every(b => Math.abs(b.start - w.start) >= poll.duration)) best.push(w); });
   const body = h('div');
 
   const who = w => [
-    !w.n.length ? `Everyone who answered can make it (${answered.length})` : `${w.y.length + w.m.length} of ${answered.length} can make it`,
-    w.m.length && `If needed: ${w.m.join(', ')}`, w.n.length && `Can't: ${w.n.join(', ')}`].filter(Boolean).join('. ') + '.';
+    !w.n.length && !w.u.length ? `Everyone who answered can make it (${answered.length})` : `${w.y.length + w.m.length} of ${answered.length} can make it`,
+    w.m.length && `If needed: ${w.m.join(', ')}`, w.n.length && `Can't: ${w.n.join(', ')}`, w.u.length && `Haven't marked this time yet: ${w.u.join(', ')}`].filter(Boolean).join('. ') + '.';
   const choose = w => {
     const place = h('input', { value: poll.location, maxlength: 300 });
     ask({
       title: whenText(w.start, poll.duration),
-      text: `Everyone on the poll gets an email with this time and a calendar file.${waiting.length ? ` ${plural(waiting.length, 'person has', 'people have')} not answered yet.` : ''}`,
+      text: `Everyone on the poll gets an email with this time and a calendar file.${waiting.length ? ` ${plural(waiting.length, 'person has', 'people have')} not answered${toCheck ? ' or checked the new times' : ''} yet.` : ''}`,
       content: field('Where (optional)', place, 'An address or a video link.'), action: poll.final ? 'Change time and email everyone' : 'Set time and email everyone',
       run: async () => { const r = await call('finalize', { start: w.start, location: place.value }); await reload(); toast('Time set.', r.failed); }
     });
@@ -460,7 +506,7 @@ async function resultsPage(id, host) {
     let picked = null;
     const grid = answered.length && buildGrid(poll.slots, {
       cell(el, i) {
-        const n = answered.filter(p => p.avail[i] !== 'n').length, share = n / answered.length;
+        const n = answered.filter(p => 'ym'.includes(p.avail[i])).length, share = n / answered.length;
         el.classList.add('heat'); el.style.setProperty('--heat', `${Math.round(share * 100)}%`);
         el.classList.toggle('strong', share > .6); el.classList.toggle('picked', picked === i);
         el.textContent = n || '';
@@ -500,7 +546,7 @@ async function resultsPage(id, host) {
     catch { linkBox.focus(); linkBox.select(); toast('Press Cmd+C or Ctrl+C to copy the link.'); }
   };
 
-  page(poll.title, [`${lengthText(poll.duration)}. ${people.length ? `${answered.length} of ${people.length} answered.` : 'No answers yet.'}`, host && `You're a co-organizer. ${poll.organizer} created this poll.`], !host,
+  page(poll.title, [`${lengthText(poll.duration)}. ${people.length ? `${answered.length} of ${people.length} answered.${toCheck ? ` ${plural(toCheck, 'person still needs', 'people still need')} to check the new times.` : ''}` : 'No answers yet.'}`, host && `You're a co-organizer. ${poll.organizer} created this poll.`], !host,
     !poll.final && h('div', { class: 'panel share' },
       field('Link to share', linkBox, 'Anyone with this link can enter their email address and answer. They don\'t need an account.'),
       h('button', { class: 'btn primary', type: 'button', onclick: copy }, 'Copy link')),
@@ -508,12 +554,13 @@ async function resultsPage(id, host) {
     body,
     people.length > 0 && h('h2', {}, 'People'),
     people.length > 0 && h('ul', { class: 'list' }, people.map(p => h('li', {}, h('div', {}, h('strong', {}, p.name + (p.isMe ? ' (you)' : p.isOrganizer ? ' (organizer)' : '')), h('br'), h('span', { class: 'soft' }, p.email)),
-      h('span', { class: 'soft' }, !p.avail ? 'Waiting' : /[ym]/.test(p.avail) ? 'Answered' : 'No times work'),
+      h('span', { class: 'soft' }, !p.avail ? 'Waiting' : p.avail.includes('u') ? 'New times to check' : /[ym]/.test(p.avail) ? 'Answered' : 'No times work'),
       !host && !p.isOrganizer && !poll.final && h('button', { class: 'btn slim', type: 'button', 'aria-label': `Remove ${p.name}`, onclick: () => ask({
         title: `Remove ${p.name}?`, text: 'Their answer is deleted and their link stops working. They are not emailed.', action: 'Remove',
         run: async () => { await call('drop', { email: p.email }); await reload(); toast(`${p.name} removed.`); } }) }, 'Remove')))),
     h('div', { class: 'row', style: 'margin-top:20px' },
       canRemind && h('button', { class: 'btn', type: 'button', onclick: e => act(e.target, 'Sending…', async () => { const r = await call('remind'); await reload(); toast(`Reminder sent to ${plural(r.sent, 'person', 'people')}.`, r.failed); }) }, 'Remind people who haven\'t answered'),
+      !host && !poll.final && h('a', { class: 'btn', href: `#poll=${id}&edit` }, 'Change dates and times'),
       !poll.final && h('button', { class: 'btn', type: 'button', onclick: () => {
         const box = h('textarea', { required: true });
         ask({ title: 'Invite more people', content: field('Email addresses', box, 'Separated by commas or new lines.'), action: 'Send invitations',
@@ -550,6 +597,7 @@ async function route() {
     else if (id && me) await guestPage(id, me);
     else if (id && q.get('host')) await resultsPage(id, q.get('host'));
     else if (!store.get('key')) keyPage();
+    else if (id && q.has('edit')) await editPage(id);
     else if (id) await resultsPage(id);
     else if (q.has('new')) newPage();
     else await homePage();
