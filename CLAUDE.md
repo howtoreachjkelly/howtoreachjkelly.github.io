@@ -5,7 +5,7 @@ James Kelly's professional website. This file is the single record of decisions 
 **This repo and everything in it is public.** Never commit interview prep, application or grant status, contact names from conversations, or notes about a specific employer. That applies to this file, commit messages and pull request descriptions too.
 
 ## Audience and positioning
-- **For:** biosecurity and AI safety organizations hiring for operations and program roles, plus collaborators and funders for James's projects.
+- **For:** biosecurity and AI safety organizations hiring for operations and program roles, plus collaborators and funders for James's projects. Not aimed at media or general operations employers (confirmed Dec 2026). Every page, Contact included, is written for this audience.
 - **Core line:** "I build the operations that turn biosecurity and AI safety ideas into deployed reality."
 - **Stance:** an operator, not a researcher. The bottleneck is execution, not science.
 - **Vision line:** clean indoor air should be treated like clean water.
@@ -22,7 +22,7 @@ Nav order, identical on every main page: About, Biosecurity & AI Safety, Project
 | `projects.html` | Projects | Case studies in a `CASE_STUDIES` array, opened in a modal |
 | `work.html` | Experience | Filename stays `work.html`. Same modal pattern |
 | `writing.html` | Writing | Mirrors Substack titles |
-| `contact.html` | Contact | Links to `img/JamesKelly_Resume_2026.pdf` |
+| `contact.html` | Contact | Email and LinkedIn. No resume download until the new PDF is ready |
 | `SAC/index.html` | Shared Air Check microsite | Self-contained, own design. Linked from Projects |
 | `LA28/index.html` | LA28 microsite | Self-contained, own design. `noindex`, not linked from the main pages |
 
@@ -43,6 +43,7 @@ When a project changes, update all of these together: its case study, its chart 
 - Nonpartisan framing. Lead with clean air, not masks or mandates.
 - Copy James supplies goes in verbatim unless he asks for edits.
 - Cassette title stays "Co-Founder & Chief Operating Officer", and the dealer-of-record license is described as current.
+- The public resume lists email, not a phone number.
 
 ## Technical
 - Plain HTML, CSS and JavaScript on GitHub Pages. No build step. Merging to `main` publishes the site.
@@ -58,11 +59,9 @@ When a project changes, update all of these together: its case study, its chart 
 1. Start from the latest `main`. James sometimes edits directly on GitHub.
 2. Work on a branch and open a pull request. James reviews and merges.
 3. Record any new decision in this file in the same pull request.
-4. `others/Website_Handoff_2026-08-03.md` is history. Where it disagrees with this file, this file wins.
 
 ## Open questions for James
-- [ ] Audience: is the line above still right, or should the site also serve media and general operations roles? Contact currently reads broader than Home.
-- [ ] Resume: there are two PDFs, one linked from Contact and `JamesKelly_Resume_AIOperations_2026.pdf`, which is linked nowhere. Which one is current?
+- [ ] Resume: James is supplying a new PDF. When it arrives, add it to `img/` and put the "Download resume" button (`btn-primary`) back on Contact.
 - [ ] LA28 microsite: keep unlisted, or link it from the case study?
 - [ ] One essay has two titles: "Why Frodo needed a publicist" (`ai-safety.html`) and "Why Frodo needed a marketing team" (`writing.html`).
 - [ ] The Experience page heading still says "Selected work".
