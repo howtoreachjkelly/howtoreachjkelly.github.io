@@ -17,19 +17,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..500&amp;family=Instrument+Sans:wght@400..600&amp;display=swap">
 <link rel="stylesheet" href="site.css">
 <script src="site.js"></script>
 <script data-goatcounter="https://howtoreachjkelly.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
-<header class="site-header s-blush">
+<header class="site-header">
   <div class="inner">
     <a class="brand" href="index.html">James Kelly</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links">
       <span>Menu</span>
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
     <nav class="site-links" id="site-links" aria-label="Main">
       <a href="about.html">About</a>
@@ -44,12 +43,10 @@
 </header>
 
 <main>
-<section class="page-head s-blush">
+<section class="page-head">
   <div class="inner">
-    <div class="title">
-      <h1>Writing</h1>
-      <p class="lead">Operations, AI, and the job market - as it looks from the inside.</p>
-    </div>
+    <h1>Writing</h1>
+    <p class="lead soft">Operations, AI, and the job market - as it looks from the inside.</p>
     <div class="chips" id="wchips" role="group" aria-label="Filter">
       <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
       <button class="chip" type="button" data-filter="aisafety" aria-pressed="false">AI safety &amp; governance</button>
@@ -60,36 +57,41 @@
   </div>
 </section>
 
-<section class="band s-paper">
-  <div class="inner writing">
-    <div class="posts stack" data-group>
-      <h2>Published</h2>
-      <div>
-        <a class="post" href="https://howtoreachjkelly.substack.com/p/ive-been-enough-told-i-need-to-write" target="_blank" rel="noopener" data-tags="personal"><strong>I've been told enough I need to write. . .</strong> <span>Personal</span></a>
-        <a class="post" href="https://howtoreachjkelly.substack.com/p/some-things-to-think-about-when-scaling" target="_blank" rel="noopener" data-tags="ops"><strong>Some things to think about when scaling. . .</strong> <span>Operations &amp; management</span></a>
-        <a class="post" href="https://howtoreachjkelly.substack.com/p/leadershipping" target="_blank" rel="noopener" data-tags="ops jobs"><strong>Managering</strong> <span>Operations &amp; management · Job search &amp; career</span></a>
-        <a class="post" href="https://howtoreachjkelly.substack.com/p/why-frodo-needed-a-publicist" target="_blank" rel="noopener" data-tags="aisafety"><strong>Why Frodo needed a marketing team</strong> <span>AI safety &amp; governance</span></a>
-        <a class="post" href="https://howtoreachjkelly.substack.com/p/claude-is-ai-and-can-make-mistakes" target="_blank" rel="noopener" data-tags="aisafety"><strong>Claude is AI and can make mistakes. Please double-check responses.</strong> <span>AI safety &amp; governance</span></a>
-        <a class="post" href="https://howtoreachjkelly.substack.com/p/recursive-enshittification" target="_blank" rel="noopener" data-tags="aisafety"><strong>Recursive Enshittification</strong> <span>AI safety &amp; governance</span></a>
-        <a class="post" href="AI/govproposal.html" target="_blank" rel="noopener" data-tags="aisafety"><strong>What AI Governance Needs to Survive the Intelligence Explosion</strong> <span>AI safety &amp; governance</span></a>
-        <a class="post" href="https://howtoreachjkelly.substack.com/p/pitching-into-the-vacuum-of-space" target="_blank" rel="noopener" data-tags="aisafety"><strong>Pitching myself into the vacuum of space</strong> <span>AI safety &amp; governance</span></a>
+<section class="band">
+  <div class="inner rule">
+    <div class="writing">
+      <div data-group>
+        <h2>Published</h2>
+        <div class="posts">
+          <a class="post" href="https://howtoreachjkelly.substack.com/p/ive-been-enough-told-i-need-to-write" target="_blank" rel="noopener" data-tags="personal"><strong>I've been told enough I need to write. . .</strong> <span>Personal</span></a>
+          <a class="post" href="https://howtoreachjkelly.substack.com/p/some-things-to-think-about-when-scaling" target="_blank" rel="noopener" data-tags="ops"><strong>Some things to think about when scaling. . .</strong> <span>Operations &amp; management</span></a>
+          <a class="post" href="https://howtoreachjkelly.substack.com/p/leadershipping" target="_blank" rel="noopener" data-tags="ops jobs"><strong>Managering</strong> <span>Operations &amp; management · Job search &amp; career</span></a>
+          <a class="post" href="https://howtoreachjkelly.substack.com/p/why-frodo-needed-a-publicist" target="_blank" rel="noopener" data-tags="aisafety"><strong>Why Frodo needed a marketing team</strong> <span>AI safety &amp; governance</span></a>
+          <a class="post" href="https://howtoreachjkelly.substack.com/p/claude-is-ai-and-can-make-mistakes" target="_blank" rel="noopener" data-tags="aisafety"><strong>Claude is AI and can make mistakes. Please double-check responses.</strong> <span>AI safety &amp; governance</span></a>
+          <a class="post" href="https://howtoreachjkelly.substack.com/p/recursive-enshittification" target="_blank" rel="noopener" data-tags="aisafety"><strong>Recursive Enshittification</strong> <span>AI safety &amp; governance</span></a>
+          <a class="post" href="AI/govproposal.html" target="_blank" rel="noopener" data-tags="aisafety"><strong>What AI Governance Needs to Survive the Intelligence Explosion</strong> <span>AI safety &amp; governance</span></a>
+          <a class="post" href="https://howtoreachjkelly.substack.com/p/pitching-into-the-vacuum-of-space" target="_blank" rel="noopener" data-tags="aisafety"><strong>Pitching myself into the vacuum of space</strong> <span>AI safety &amp; governance</span></a>
+        </div>
       </div>
-    </div>
-    <div class="drafts stack panel s-cobalt" data-group>
-      <h2>In progress</h2>
-      <div>
-        <div class="post" data-tags="aisafety"><strong>Single Origin vs Blended</strong> <span>AI safety &amp; governance</span></div>
-        <div class="post" data-tags="ops"><strong>How Operators Hire Operators</strong> <span>Operations &amp; management</span></div>
-        <div class="post" data-tags="jobs"><strong>What It's Like to Travel to the Future</strong> <span>Job search &amp; career</span></div>
+      <div data-group>
+        <h2>In progress</h2>
+        <div class="posts">
+          <div class="post" data-tags="aisafety"><strong>Single Origin vs Blended</strong> <span>AI safety &amp; governance</span></div>
+          <div class="post" data-tags="ops"><strong>How Operators Hire Operators</strong> <span>Operations &amp; management</span></div>
+          <div class="post" data-tags="jobs"><strong>What It's Like to Travel to the Future</strong> <span>Job search &amp; career</span></div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 </main>
 
-<footer class="site-footer s-navy">
-  <div class="inner">
-    <img src="img/zentropic-logo-dark-mode.png" alt="Zentropic" width="1041" height="270">
+<footer class="site-footer">
+  <div class="inner rule">
+    <picture>
+      <source srcset="img/zentropic-logo-dark-mode.png" media="(prefers-color-scheme: dark)">
+      <img src="img/zentropic-logo-light-mode.png" alt="Zentropic" width="1041" height="270">
+    </picture>
     <p>James Kelly · Los Angeles, CA</p>
   </div>
 </footer>
