@@ -25,7 +25,7 @@ Nav order, identical on every main page: About, Biosecurity & AI Safety, Project
 | `contact.html` | Contact | Email and LinkedIn. No resume download until the new PDF is ready |
 | `SAC/index.html` | Shared Air Check microsite | Self-contained, own design - leave the design as it is. Linked from Projects |
 | `LA28/index.html` | LA28 microsite | Self-contained, own design - leave the design as it is. Linked from its case study on Projects. Still `noindex` |
-| `meet/index.html` | Meeting polls | Group scheduling tool. Self-contained files in `meet/`, using the earlier cobalt and peach colors and font. `noindex`, and not linked from any page |
+| `meet/index.html` | Meeting polls | Group scheduling tool. Self-contained files in `meet/`, using the main site's colors and fonts. `meet/style.css` has its own copy of them, so change both. `noindex`, and not linked from any page |
 
 Tutorials and explorations linked from Projects: `ai_video_course.html`, `airtable-hiring-workflow-tutorialv2.html`, `media-library-tutorial.html`, `medialibrary/`. They have their own styling; leave it alone unless asked.
 
@@ -43,7 +43,7 @@ When a project changes, update all of these together: its case study, its chart 
 - No large photo of James on any page. The only one is the small round headshot on About.
 - Keep it compact: no big empty areas.
 - Light and dark follow the visitor's device. There is no switch on the page. Dark mode is deep navy.
-- `SAC/`, `LA28/`, `meet/`, the tutorials and `AI/` keep their own looks.
+- `SAC/`, `LA28/`, the tutorials and `AI/` keep their own looks.
 
 ## Writing rules
 - Plain and direct. No hype.

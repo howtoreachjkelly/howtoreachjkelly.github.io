@@ -525,7 +525,8 @@ async function resultsPage(id, host) {
     const grid = answered.length && buildGrid(poll.slots, {
       cell(el, i) {
         const n = answered.filter(p => 'ym'.includes(p.avail[i])).length, share = n / answered.length;
-        el.classList.add('heat'); el.style.setProperty('--heat', `${Math.round(share * 100)}%`);
+        // Skips the middle tones, where neither dark nor light numbers are easy to read.
+        el.classList.add('heat'); el.style.setProperty('--heat', `${Math.round(share > .6 ? 40 + share * 60 : share * 70)}%`);
         el.classList.toggle('strong', share > .6); el.classList.toggle('picked', picked === i);
         el.textContent = n || '';
         el.setAttribute('aria-label', `${el.name12}, ${n} of ${answered.length} free`);
