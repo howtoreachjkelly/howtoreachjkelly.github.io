@@ -17,19 +17,18 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..500&amp;family=Instrument+Sans:wght@400..600&amp;display=swap">
 <link rel="stylesheet" href="site.css">
 <script src="site.js"></script>
 <script data-goatcounter="https://howtoreachjkelly.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 
-<header class="site-header s-coral">
+<header class="site-header">
   <div class="inner">
     <a class="brand" href="index.html">James Kelly</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-links">
       <span>Menu</span>
-      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="bars" d="M3 6h18M3 12h18M3 18h18"/><path class="x" d="M5 5l14 14M19 5L5 19"/></svg>
     </button>
     <nav class="site-links" id="site-links" aria-label="Main">
       <a href="about.html">About</a>
@@ -44,12 +43,10 @@
 </header>
 
 <main>
-<section class="page-head s-coral">
+<section class="page-head">
   <div class="inner">
-    <div class="title">
-      <h1>Selected work</h1>
-      <p class="lead">Organized by the kind of infrastructure built - not by employer.</p>
-    </div>
+    <h1>Selected work</h1>
+    <p class="lead soft">Organized by the kind of infrastructure built - not by employer.</p>
     <div class="chips" id="chips" role="group" aria-label="Filter">
       <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
       <button class="chip" type="button" data-filter="org" aria-pressed="false">Organizational</button>
@@ -62,17 +59,19 @@
   </div>
 </section>
 
-<section class="band s-navy" data-group>
-  <div class="inner stack-lg">
+<section class="band" data-group>
+  <div class="inner rule">
     <h2>Entrepreneurial</h2>
     <div class="cols">
-      <article class="card" id="hatch-escapes" data-tags="founder operational">
-        <div class="shot wide s-blue"><img src="img/hatch.webp" alt="Hatch Escapes escape room" style="object-position: 50% 25%;"></div>
-        <p class="small soft">Founder-built · Operational</p>
-        <h3>Hatch Escapes - concept to execution</h3>
-        <p>Full arc from concept to physical build for an internationally ranked escape room, bootstrapped and fully owned.</p>
-        <details data-case>
-          <summary><span class="btn">Read the case study</span></summary>
+      <article class="work" id="hatch-escapes" data-tags="founder operational">
+        <div class="shot"><img src="img/hatch.webp" alt="Hatch Escapes escape room" style="object-position: 50% 36%;"></div>
+        <div>
+          <h3>Hatch Escapes - concept to execution</h3>
+          <p class="status">Founder-built · Operational</p>
+          <p class="soft">Full arc from concept to physical build for an internationally ranked escape room, bootstrapped and fully owned.</p>
+        </div>
+        <details class="fold" data-case>
+          <summary>Read the case study</summary>
           <div class="case-text">
             <div><h4>Situation</h4><p>Wanted to build an escape room business with no existing playbook to follow, fully bootstrapped.</p></div>
             <div><h4>Challenge</h4><p>Every part of the business - concept, design, physical construction, and day-to-day operations - had to be built from zero, with no outside funding.</p></div>
@@ -81,13 +80,15 @@
           </div>
         </details>
       </article>
-      <article class="card" id="cassette-housing-pm" data-tags="operational legal founder">
-        <div class="shot wide framed s-blush"><img src="img/merlin.webp" alt="Cassette Systems housing project"></div>
-        <p class="small soft">Operational · Legal · Founder-built</p>
-        <h3>Cassette Systems - housing PM plan</h3>
-        <p>Dual-track management across HCD-regulated and general contracting workstreams.</p>
-        <details data-case>
-          <summary><span class="btn">Read the case study</span></summary>
+      <article class="work" id="cassette-housing-pm" data-tags="operational legal founder">
+        <div class="shot"><img src="img/merlin.webp" alt="Cassette Systems housing project"></div>
+        <div>
+          <h3>Cassette Systems - housing PM plan</h3>
+          <p class="status">Operational · Legal · Founder-built</p>
+          <p class="soft">Dual-track management across HCD-regulated and general contracting workstreams.</p>
+        </div>
+        <details class="fold" data-case>
+          <summary>Read the case study</summary>
           <div class="case-text">
             <div><h4>Situation</h4><p>Cassette Systems' modular housing projects require two parallel workstreams: CA HCD-regulated manufacturing contracts and traditional general contracting.</p></div>
             <div><h4>Challenge</h4><p>The two workstreams run on different rules and timelines, and letting them drift out of sync risks delays or compliance failures.</p></div>
@@ -100,17 +101,19 @@
   </div>
 </section>
 
-<section class="band s-paper" data-group>
-  <div class="inner stack-lg">
+<section class="band" data-group>
+  <div class="inner rule">
     <h2>Enterprise</h2>
-    <div class="cols-3">
-      <article class="card" id="aol-yahoo-consolidation" data-tags="org financial">
-        <div class="shot framed whole s-blue"><img src="img/integration.png" alt="AOL/Yahoo/RYOT consolidation" loading="lazy"></div>
-        <p class="small soft">Organizational · Financial</p>
-        <h3>AOL/Yahoo consolidation to RYOT integration</h3>
-        <p>Three-stage M&amp;A consolidation combining AOL, Yahoo, and RYOT Studios. Delivered $10M in annual savings, while setting the stage for rapid technical growth and the launch of an industry leading innovation lab.</p>
-        <details data-case>
-          <summary><span class="btn btn-solid">Read the case study</span></summary>
+    <div class="cols">
+      <article class="work" id="aol-yahoo-consolidation" data-tags="org financial">
+        <div class="shot whole"><img src="img/integration.png" alt="AOL/Yahoo/RYOT consolidation" loading="lazy"></div>
+        <div>
+          <h3>AOL/Yahoo consolidation to RYOT integration</h3>
+          <p class="status">Organizational · Financial</p>
+          <p class="soft">Three-stage M&amp;A consolidation combining AOL, Yahoo, and RYOT Studios. Delivered $10M in annual savings, while setting the stage for rapid technical growth and the launch of an industry leading innovation lab.</p>
+        </div>
+        <details class="fold" data-case>
+          <summary>Read the case study</summary>
           <div class="case-text">
             <div><h4>Situation</h4><p>AOL and Yahoo's studio operations existed as separate organizations after the corporate merger, each with its own leadership, tools, and processes. RYOT joined later as an independent innovation studio.</p></div>
             <div><h4>Challenge</h4><p>Duplicate infrastructure and reporting lines were driving unnecessary cost, and there was no consolidated leadership to run the combined organization - while RYOT's creative autonomy needed to survive whatever structure came next.</p></div>
@@ -119,13 +122,15 @@
           </div>
         </details>
       </article>
-      <article class="card" id="ryot-greenlight-process" data-tags="operational">
-        <div class="shot framed whole s-blush"><img src="img/ryotflow.png" alt="RYOT greenlight process flowchart" loading="lazy"></div>
-        <p class="small soft">Operational</p>
-        <h3>RYOT greenlight process</h3>
-        <p>The governance system for moving projects from concept through production approval.</p>
-        <details data-case>
-          <summary><span class="btn btn-solid">Read the case study</span></summary>
+      <article class="work" id="ryot-greenlight-process" data-tags="operational">
+        <div class="shot whole"><img src="img/ryotflow.png" alt="RYOT greenlight process flowchart" loading="lazy"></div>
+        <div>
+          <h3>RYOT greenlight process</h3>
+          <p class="status">Operational</p>
+          <p class="soft">The governance system for moving projects from concept through production approval.</p>
+        </div>
+        <details class="fold" data-case>
+          <summary>Read the case study</summary>
           <div class="case-text">
             <div><h4>Situation</h4><p>RYOT needed a way to move projects from pitch to production without every decision becoming an ad hoc negotiation.</p></div>
             <div><h4>Challenge</h4><p>No formal governance existed for how projects got approved, who had decision rights, or how conflicting priorities got resolved.</p></div>
@@ -134,13 +139,15 @@
           </div>
         </details>
       </article>
-      <article class="card" id="studio-builds" data-tags="tech operational">
-        <div class="shot s-rose"><img src="img/studio3.webp" alt="RYOT and Yahoo Playa Vista studio build" loading="lazy" style="object-position: 50% 25%;"></div>
-        <p class="small soft">Technical · Operational</p>
-        <h3>Studio builds - RYOT &amp; Yahoo Playa Vista</h3>
-        <p>Facility design and buildout for two flagship physical production spaces.</p>
-        <details data-case>
-          <summary><span class="btn btn-solid">Read the case study</span></summary>
+      <article class="work" id="studio-builds" data-tags="tech operational">
+        <div class="shot"><img src="img/studio3.webp" alt="RYOT and Yahoo Playa Vista studio build" loading="lazy" style="object-position: 50% 25%;"></div>
+        <div>
+          <h3>Studio builds - RYOT &amp; Yahoo Playa Vista</h3>
+          <p class="status">Technical · Operational</p>
+          <p class="soft">Facility design and buildout for two flagship physical production spaces.</p>
+        </div>
+        <details class="fold" data-case>
+          <summary>Read the case study</summary>
           <div class="case-text">
             <div><h4>Situation</h4><p>RYOT needed a motion capture and innovation lab, and Yahoo/Verizon needed a flagship 5G lab studio in Playa Vista - both from the ground up.</p></div>
             <div><h4>Challenge</h4><p>Each build required technical infrastructure planning and vendor coordination under real timeline pressure, with no existing template to work from.</p></div>
@@ -149,13 +156,15 @@
           </div>
         </details>
       </article>
-      <article class="card" id="mocap-previs-pipeline" data-tags="tech org operational">
-        <div class="shot s-peach"><img src="img/mocap.webp" alt="Real-time motion capture previsualization pipeline" loading="lazy" style="object-position: 50% 12%;"></div>
-        <p class="small soft">Technical · Organizational · Operational</p>
-        <h3>Real-time motion capture previsualization pipeline</h3>
-        <p>Managed the team, funding, and procurement behind the technical pipeline connecting live motion capture, real-time previsualization, and production review for RYOT immersive shoots.</p>
-        <details data-case>
-          <summary><span class="btn btn-solid">Read the case study</span></summary>
+      <article class="work" id="mocap-previs-pipeline" data-tags="tech org operational">
+        <div class="shot"><img src="img/mocap.webp" alt="Real-time motion capture previsualization pipeline" loading="lazy" style="object-position: 50% 12%;"></div>
+        <div>
+          <h3>Real-time motion capture previsualization pipeline</h3>
+          <p class="status">Technical · Organizational · Operational</p>
+          <p class="soft">Managed the team, funding, and procurement behind the technical pipeline connecting live motion capture, real-time previsualization, and production review for RYOT immersive shoots.</p>
+        </div>
+        <details class="fold" data-case>
+          <summary>Read the case study</summary>
           <div class="case-text">
             <div><h4>Situation</h4><p>Motion capture data and previsualization output existed as disconnected steps in the production process.</p></div>
             <div><h4>Challenge</h4><p>Directors and producers couldn't evaluate shots until well after the shoot, since live capture, previs, and review weren't linked.</p></div>
@@ -164,13 +173,15 @@
           </div>
         </details>
       </article>
-      <article class="card" id="yahoo-hiring-pipeline" data-tags="operational org">
-        <div class="shot framed s-blue"><img src="img/monday.png" alt="Yahoo Media Group hiring pipeline in Monday.com" loading="lazy"></div>
-        <p class="small soft">Operational · Organizational</p>
-        <h3>Yahoo Media Group hiring pipeline</h3>
-        <p>Pipeline and process design supporting a 300+ person hybrid workforce build-out.</p>
-        <details data-case>
-          <summary><span class="btn btn-solid">Read the case study</span></summary>
+      <article class="work" id="yahoo-hiring-pipeline" data-tags="operational org">
+        <div class="shot"><img src="img/monday.png" alt="Yahoo Media Group hiring pipeline in Monday.com" loading="lazy"></div>
+        <div>
+          <h3>Yahoo Media Group hiring pipeline</h3>
+          <p class="status">Operational · Organizational</p>
+          <p class="soft">Pipeline and process design supporting a 300+ person hybrid workforce build-out.</p>
+        </div>
+        <details class="fold" data-case>
+          <summary>Read the case study</summary>
           <div class="case-text">
             <div><h4>Situation</h4><p>Yahoo Media Group needed to build a 300+ person hybrid workforce across four locations.</p></div>
             <div><h4>Challenge</h4><p>No consistent process existed for sourcing, panel structure, or onboarding at that scale across Los Angeles, Silicon Valley, New York, and London.</p></div>
@@ -179,13 +190,15 @@
           </div>
         </details>
       </article>
-      <article class="card" id="dam-systems-integration" data-tags="tech">
-        <div class="shot s-blush"><img src="img/dam.webp" alt="Distributed asset management deployment" loading="lazy"></div>
-        <p class="small soft">Technical</p>
-        <h3>DAM / systems integration</h3>
-        <p>Distributed asset management deployment across multi-site studio operations.</p>
-        <details data-case>
-          <summary><span class="btn btn-solid">Read the case study</span></summary>
+      <article class="work" id="dam-systems-integration" data-tags="tech">
+        <div class="shot"><img src="img/dam.webp" alt="Distributed asset management deployment" loading="lazy" style="object-position: 50% 50%;"></div>
+        <div>
+          <h3>DAM / systems integration</h3>
+          <p class="status">Technical</p>
+          <p class="soft">Distributed asset management deployment across multi-site studio operations.</p>
+        </div>
+        <details class="fold" data-case>
+          <summary>Read the case study</summary>
           <div class="case-text">
             <div><h4>Situation</h4><p>Media assets were stored locally, scattered across multiple studio sites with no shared system.</p></div>
             <div><h4>Challenge</h4><p>The organization had no scalable way to manage, access, or protect assets across sites as production volume grew.</p></div>
@@ -199,9 +212,12 @@
 </section>
 </main>
 
-<footer class="site-footer s-navy">
-  <div class="inner">
-    <img src="img/zentropic-logo-dark-mode.png" alt="Zentropic" width="1041" height="270">
+<footer class="site-footer">
+  <div class="inner rule">
+    <picture>
+      <source srcset="img/zentropic-logo-dark-mode.png" media="(prefers-color-scheme: dark)">
+      <img src="img/zentropic-logo-light-mode.png" alt="Zentropic" width="1041" height="270">
+    </picture>
     <p>James Kelly · Los Angeles, CA</p>
   </div>
 </footer>

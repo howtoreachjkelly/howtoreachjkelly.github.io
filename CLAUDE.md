@@ -6,7 +6,7 @@ James Kelly's professional website. This file is the single record of decisions 
 
 ## Audience and positioning
 - **For:** biosecurity and AI safety organizations hiring for operations and program roles, plus collaborators and funders for James's projects. Not aimed at media or general operations employers (confirmed Dec 2026). Every page, Contact included, is written for this audience.
-- **Core line:** "I build the operations that turn biosecurity and AI safety ideas into deployed reality."
+- **Core line:** "Building the operations that turn biosecurity and AI safety ideas into deployed reality."
 - **Stance:** an operator, not a researcher. The bottleneck is execution, not science.
 - **Vision line:** clean indoor air should be treated like clean water.
 - Biosecurity leads; AI safety follows. The section is called "Biosecurity & AI Safety" everywhere.
@@ -16,16 +16,16 @@ Nav order, identical on every main page: About, Biosecurity & AI Safety, Project
 
 | File | Page | Notes |
 |---|---|---|
-| `index.html` | Home | Headline, "Currently building" panel with a dated "Latest" line, vision line, four cards |
+| `index.html` | Home | Headline, "Current projects" list with the project drawings and a dated "Latest" line, vision line, four page links |
 | `about.html` | About | Small round headshot only (see Design) |
-| `ai-safety.html` | Biosecurity & AI Safety | Positioning, focus areas, coursework, writing. The nine explanations sit behind "+" and all start closed |
+| `ai-safety.html` | Biosecurity & AI Safety | Two opening paragraphs, focus areas, coursework, writing. The "operator, not a researcher" paragraph was removed on purpose, and the opening says "UV light technology", not "far-UVC". The nine explanations sit behind "+" and all start closed |
 | `projects.html` | Projects | Three project sections, then smaller builds. No filters. Case studies open in place |
 | `work.html` | Experience | Filename stays `work.html`. Page heading stays "Selected work", on purpose. Filters, and case studies that open in place |
 | `writing.html` | Writing | Mirrors the headline shown on each Substack post, not its URL or preview title. Same titles in `ai-safety.html` |
 | `contact.html` | Contact | Email and LinkedIn. No resume download until the new PDF is ready |
-| `SAC/index.html` | Shared Air Check microsite | Self-contained, own design. Linked from Projects |
-| `LA28/index.html` | LA28 microsite | Self-contained, own design. Linked from its case study on Projects. Still `noindex` |
-| `meet/index.html` | Meeting polls | Group scheduling tool. Self-contained files in `meet/`, using the site's colors and font. `noindex`, and not linked from any page |
+| `SAC/index.html` | Shared Air Check microsite | Self-contained, own design - leave the design as it is. Linked from Projects |
+| `LA28/index.html` | LA28 microsite | Self-contained, own design - leave the design as it is. Linked from its case study on Projects. Still `noindex` |
+| `meet/index.html` | Meeting polls | Group scheduling tool. Self-contained files in `meet/`, using the earlier cobalt and peach colors and font. `noindex`, and not linked from any page |
 
 Tutorials and explorations linked from Projects: `ai_video_course.html`, `airtable-hiring-workflow-tutorialv2.html`, `media-library-tutorial.html`, `medialibrary/`. They have their own styling; leave it alone unless asked.
 
@@ -34,13 +34,16 @@ Tutorials and explorations linked from Projects: `ai_video_course.html`, `airtab
 - **Clean air for LA28** - in discovery. Don't state as fact that nobody owns indoor air at the Games; say it is still being confirmed. Planned co-owners are a cleantech partner and "the local health authority"; don't name the agency or partner.
 - **Governance Hub** - concept and scoping.
 
-When a project changes, update all of these together: its case study, its chart in `img/toc-*.png`, the "Currently building" and "Latest" lines on Home, mentions in `ai-safety.html`, and its microsite.
+When a project changes, update all of these together: its case study, its chart in `img/toc-*.png`, the "Current projects" and "Latest" lines on Home, mentions in `ai-safety.html`, and its microsite.
 
-## Design (redesigned Dec 2026)
-- Cobalt, peach and coral, with bold bands of color and flat drawings. It is a relative of the Shared Air Check microsite, not a copy.
+## Design (second redesign, Dec 2026)
+- Quiet and refined. One light blue background (`#d3e3f7`) on every main page, Newsreader serif headlines, Instrument Sans text, thin rules between sections. White looked too plain; peach and sage were tried and not chosen.
+- No bands or blocks of color. The cobalt, peach and coral version had too much color blocking.
+- Color comes from the flat project drawings (Home and Projects) and small photos (About and Experience).
 - No large photo of James on any page. The only one is the small round headshot on About.
-- Keep it compact: no big empty areas. The six-room building drawing was tried on Home and rejected as too playful and busy.
-- Light and dark follow the visitor's device. There is no switch on the page.
+- Keep it compact: no big empty areas.
+- Light and dark follow the visitor's device. There is no switch on the page. Dark mode is deep navy.
+- `SAC/`, `LA28/`, `meet/`, the tutorials and `AI/` keep their own looks.
 
 ## Writing rules
 - Plain and direct. No hype.
@@ -56,7 +59,7 @@ When a project changes, update all of these together: its case study, its chart 
 - Plain HTML, CSS and JavaScript on GitHub Pages. No build step. Merging to `main` publishes the site.
 - The seven main pages share `site.css` and `site.js`. The nav markup is copied into each page, so change it in all seven.
 - `styles.css` and `nav.js` are the old design. Only `AI/govproposal.html` and `airtable-hiring-workflow-tutorial.html` still use them, so don't delete them.
-- Colors are variables at the top of `site.css`. Give a section its background with an `.s-*` class (`s-paper`, `s-navy`, `s-coral` and so on), which also sets readable text for light and dark mode. Check both.
+- Colors are variables at the top of `site.css`, with a second set for dark mode. Check both. A `rule` class draws the thin line above a section.
 - Case studies are plain HTML in `projects.html` and `work.html`: a block whose `id` is the slug, containing `<details data-case>`.
 - Filters on Experience and Writing use `data-tags` on each item. A `data-group` section hides when nothing in it matches.
 - Case studies deep-link by slug, e.g. `projects.html#shared-air-check`. Don't rename a slug without adding it to `SLUG_ALIASES` in `site.js`. `MOVED_TO_PROJECTS` there forwards old Experience links.
