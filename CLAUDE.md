@@ -54,8 +54,8 @@ When a project changes, update all of these together: its case study, its chart 
 
 ## Technical
 - Plain HTML, CSS and JavaScript on GitHub Pages. No build step. Merging to `main` publishes the site.
-- The seven main pages share `site.css` and `site.js`. So does the governance article, `AI/govproposal.html`, which adds a few styles of its own. The nav markup is copied into each page, so change it in all eight (the article's links start with `../`).
-- `styles.css` and `nav.js` are the old design. Only `airtable-hiring-workflow-tutorial.html` (v1) still uses them, so don't delete them.
+- The seven main pages share `site.css` and `site.js`. The nav markup is copied into each page, so change it in all seven.
+- `styles.css` and `nav.js` are the old design. Only `AI/govproposal.html` and `airtable-hiring-workflow-tutorial.html` still use them, so don't delete them.
 - Colors are variables at the top of `site.css`. Give a section its background with an `.s-*` class (`s-paper`, `s-navy`, `s-coral` and so on), which also sets readable text for light and dark mode. Check both.
 - Case studies are plain HTML in `projects.html` and `work.html`: a block whose `id` is the slug, containing `<details data-case>`.
 - Filters on Experience and Writing use `data-tags` on each item. A `data-group` section hides when nothing in it matches.

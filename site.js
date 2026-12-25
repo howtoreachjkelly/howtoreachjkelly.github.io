@@ -1,4 +1,4 @@
-// Main pages and the governance article. Loaded in <head> so the "js" class is set before first paint:
+// Main pages only. Loaded in <head> so the "js" class is set before first paint:
 // without JavaScript the menu links simply stay visible.
 document.documentElement.classList.add("js");
 
