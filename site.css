@@ -147,7 +147,7 @@ summary::-webkit-details-marker { display: none; }
 .fold[open] > summary::after { transform: rotate(45deg); }
 .fold > summary:hover { text-decoration: underline; text-underline-offset: 6px; }
 .fold > p { padding: 0 34px 20px 0; color: var(--soft); }
-.group .fold { font-size: 16px; }
+.group .fold { margin-left: 24px; font-size: 16px; }
 
 /* ---------- projects ---------- */
 .scene { width: 100%; height: auto; aspect-ratio: 5 / 3; border-radius: 4px; }
