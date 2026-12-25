@@ -36,7 +36,17 @@ function toast(msg, failed = []) {
   toastTimer = setTimeout(() => { s.textContent = ''; }, failed.length ? 30000 : 6000);
 }
 
+// Requests that only read are safe to send again when a reply gets lost.
+const READS = ['peek', 'view', 'list', 'results'];
 async function api(action, body) {
+  for (let left = READS.includes(action) ? 2 : 0; ; left--) {
+    try { return await send(action, body); } catch (err) {
+      if (err.code !== 'network' || left <= 0) throw err;
+      await new Promise(done => setTimeout(done, 600));
+    }
+  }
+}
+async function send(action, body) {
   if (!window.MEET_API_URL) throw new Error('This page is not connected yet. Add your Apps Script URL to config.js.');
   let out;
   try {
@@ -46,8 +56,11 @@ async function api(action, body) {
       body: JSON.stringify({ action, key: store.get('key') || undefined, ...body })
     });
     out = await res.json();
+    // A reply with no data is the script's greeting (doGet), not an answer to this request.
+    if (out.ok && !out.data) throw new Error('No data');
   } catch {
-    const e = new Error('No reply from the server. Check your connection, then try again.');
+    const e = new Error(READS.includes(action) ? 'No reply from the server. Check your connection, then try again.'
+      : 'The server did not confirm this, so it may or may not have gone through. Reload the page to check before trying again.');
     e.code = 'network';
     throw e;
   }
@@ -478,7 +491,11 @@ function rankTimes(poll, people) {
 // The main organizer gets here with their key. A co-organizer has a private link for this one poll (host).
 async function resultsPage(id, host) {
   const call = (action, body) => api(action, { poll: id, host: host || undefined, ...body });
-  const reload = () => resultsPage(id, host);
+  // The change is already saved here, so a failed refresh must not look like a failed change.
+  const done = async (msg, failed) => {
+    try { await resultsPage(id, host); } catch { msg += ' Reload the page to see the change.'; }
+    toast(msg, failed);
+  };
   const { poll, people, remindedAt, myToken, hosts } = await call('results');
   const answered = people.filter(p => p.avail), waiting = people.filter(p => !p.avail || p.avail.includes('u'));
   const toCheck = answered.filter(p => p.avail.includes('u')).length;
@@ -499,7 +516,7 @@ async function resultsPage(id, host) {
       title: whenText(w.start, poll.duration),
       text: `Everyone on the poll gets an email with this time and a calendar file.${waiting.length ? ` ${plural(waiting.length, 'person has', 'people have')} not answered${toCheck ? ' or checked the new times' : ''} yet.` : ''}`,
       content: field('Where (optional)', place, 'An address or a video link.'), action: poll.final ? 'Change time and email everyone' : 'Set time and email everyone',
-      run: async () => { const r = await call('finalize', { start: w.start, location: place.value }); await reload(); toast('Time set.', r.failed); }
+      run: async () => { const r = await call('finalize', { start: w.start, location: place.value }); await done('Time set.', r.failed); }
     });
   };
   const draw = () => {
@@ -558,20 +575,20 @@ async function resultsPage(id, host) {
       h('span', { class: 'soft' }, !p.avail ? 'Waiting' : p.avail.includes('u') ? 'New times to check' : /[ym]/.test(p.avail) ? 'Answered' : 'No times work'),
       !host && !p.isOrganizer && !poll.final && h('button', { class: 'btn slim', type: 'button', 'aria-label': `Remove ${p.name}`, onclick: () => ask({
         title: `Remove ${p.name}?`, text: 'Their answer is deleted and their link stops working. They are not emailed.', action: 'Remove',
-        run: async () => { await call('drop', { email: p.email }); await reload(); toast(`${p.name} removed.`); } }) }, 'Remove')))),
+        run: async () => { await call('drop', { email: p.email }); await done(`${p.name} removed.`); } }) }, 'Remove')))),
     h('div', { class: 'row', style: 'margin-top:20px' },
-      canRemind && h('button', { class: 'btn', type: 'button', onclick: e => act(e.target, 'Sending…', async () => { const r = await call('remind'); await reload(); toast(`Reminder sent to ${plural(r.sent, 'person', 'people')}.`, r.failed); }) }, 'Remind people who haven\'t answered'),
+      canRemind && h('button', { class: 'btn', type: 'button', onclick: e => act(e.target, 'Sending…', async () => { const r = await call('remind'); await done(`Reminder sent to ${plural(r.sent, 'person', 'people')}.`, r.failed); }) }, 'Remind people who haven\'t answered'),
       !host && h('button', { class: 'btn', type: 'button', onclick: () => {
         const name = h('input', { required: true, maxlength: 120, value: poll.title });
         ask({ title: 'Rename this poll', text: `Links stay the same and nobody is emailed. Emails${poll.final ? ' and calendar events' : ''} already sent keep the old name.`, content: field('Meeting name', name), action: 'Save name',
-          run: async () => { await call('rename', { title: name.value }); await reload(); toast('Poll renamed.'); } });
+          run: async () => { await call('rename', { title: name.value }); await done('Poll renamed.'); } });
         name.select();
       } }, 'Rename poll'),
       !host && !poll.final && h('a', { class: 'btn', href: `#poll=${id}&edit` }, 'Change dates and times'),
       !poll.final && h('button', { class: 'btn', type: 'button', onclick: () => {
         const box = h('textarea', { required: true });
         ask({ title: 'Invite more people', content: field('Email addresses', box, 'Separated by commas or new lines.'), action: 'Send invitations',
-          run: async () => { const r = await call('invite', { people: parsePeople(box.value) }); await reload(); toast(`Invited ${plural(r.sent, 'person', 'people')}.`, r.failed); } });
+          run: async () => { const r = await call('invite', { people: parsePeople(box.value) }); await done(`Invited ${plural(r.sent, 'person', 'people')}.`, r.failed); } });
       } }, 'Invite more people'),
       !host && h('button', { class: 'btn', type: 'button', onclick: () => ask({ title: 'Delete this poll?', text: 'The poll and every answer are removed for good, and the links stop working. Nobody is emailed.', action: 'Delete poll',
         run: async () => { await call('remove'); location.hash = ''; toast('Poll deleted.'); } }) }, 'Delete poll')),
@@ -581,11 +598,11 @@ async function resultsPage(id, host) {
     hosts?.length > 0 && h('ul', { class: 'list' }, hosts.map(o => h('li', {}, h('div', {}, h('strong', {}, o.name), h('br'), h('span', { class: 'soft' }, o.email)),
       h('button', { class: 'btn slim', type: 'button', 'aria-label': `Remove ${o.name} as co-organizer`, onclick: () => ask({
         title: `Remove ${o.name} as co-organizer?`, text: 'Their organizer link stops working. If they answered the poll, their availability stays. They are not emailed.', action: 'Remove',
-        run: async () => { await call('removeHost', { email: o.email }); await reload(); toast(`${o.name} is no longer a co-organizer.`); } }) }, 'Remove')))),
+        run: async () => { await call('removeHost', { email: o.email }); await done(`${o.name} is no longer a co-organizer.`); } }) }, 'Remove')))),
     hosts && h('div', { class: 'row', style: 'margin-top:20px' }, h('button', { class: 'btn', type: 'button', onclick: () => {
       const box = h('textarea', { required: true });
       ask({ title: 'Add co-organizers', text: 'Each person gets an email with a private link to manage this poll. To resend a link, enter the address again.', content: field('Email addresses', box, 'Separated by commas or new lines.'), action: 'Send organizer links',
-        run: async () => { const r = await call('addHosts', { people: parsePeople(box.value) }); await reload(); toast(`Sent ${plural(r.sent, 'organizer link', 'organizer links')}.`, r.failed); } });
+        run: async () => { const r = await call('addHosts', { people: parsePeople(box.value) }); await done(`Sent ${plural(r.sent, 'organizer link', 'organizer links')}.`, r.failed); } });
     } }, 'Add co-organizers')),
     error);
   draw();
