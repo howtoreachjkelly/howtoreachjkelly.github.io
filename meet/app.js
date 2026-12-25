@@ -561,6 +561,12 @@ async function resultsPage(id, host) {
         run: async () => { await call('drop', { email: p.email }); await reload(); toast(`${p.name} removed.`); } }) }, 'Remove')))),
     h('div', { class: 'row', style: 'margin-top:20px' },
       canRemind && h('button', { class: 'btn', type: 'button', onclick: e => act(e.target, 'Sending…', async () => { const r = await call('remind'); await reload(); toast(`Reminder sent to ${plural(r.sent, 'person', 'people')}.`, r.failed); }) }, 'Remind people who haven\'t answered'),
+      !host && h('button', { class: 'btn', type: 'button', onclick: () => {
+        const name = h('input', { required: true, maxlength: 120, value: poll.title });
+        ask({ title: 'Rename this poll', text: `Links stay the same and nobody is emailed. Emails${poll.final ? ' and calendar events' : ''} already sent keep the old name.`, content: field('Meeting name', name), action: 'Save name',
+          run: async () => { await call('rename', { title: name.value }); await reload(); toast('Poll renamed.'); } });
+        name.select();
+      } }, 'Rename poll'),
       !host && !poll.final && h('a', { class: 'btn', href: `#poll=${id}&edit` }, 'Change dates and times'),
       !poll.final && h('button', { class: 'btn', type: 'button', onclick: () => {
         const box = h('textarea', { required: true });
