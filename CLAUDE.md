@@ -18,7 +18,7 @@ Nav order, identical on every main page: About, Biosecurity & AI Safety, Project
 |---|---|---|
 | `index.html` | Home | Headline, "Current projects" list with the project drawings and a dated "Latest" line, vision line, four page links |
 | `about.html` | About | Small round headshot only (see Design) |
-| `ai-safety.html` | Biosecurity & AI Safety | Two opening paragraphs, focus areas, coursework, writing. The "operator, not a researcher" paragraph was removed on purpose, and the opening says "UV light technology", not "far-UVC". The nine explanations sit behind "+" and all start closed |
+| `ai-safety.html` | Biosecurity & AI Safety | Two opening paragraphs, focus areas, coursework, writing. The "operator, not a researcher" paragraph was removed on purpose, and the opening says "UV light technology", not "far-UVC". The nine explanations sit behind "+", indented under their four headings, and all start closed |
 | `projects.html` | Projects | Three project sections, then smaller builds. No filters. Case studies open in place |
 | `work.html` | Experience | Filename stays `work.html`. Page heading stays "Selected work", on purpose. Filters, and case studies that open in place |
 | `writing.html` | Writing | Mirrors the headline shown on each Substack post, not its URL or preview title. Same titles in `ai-safety.html` |
